@@ -1,5 +1,6 @@
 import { getServiceBySlug } from '@/lib/content/services';
 import { ServicePage } from '@/components/blocks/service-page';
+import { StaffCallout } from '@/components/team/staff';
 import { buildMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 
@@ -14,5 +15,5 @@ export const metadata = buildMetadata({
 export default function Page() {
   const service = getServiceBySlug(SLUG);
   if (!service) return notFound();
-  return <ServicePage service={service} />;
+  return <ServicePage service={service} afterHero={<StaffCallout slug="gunjan-soni" />} />;
 }

@@ -59,6 +59,9 @@ export default async function AboutPage() {
 
       <section id="anand-jim-john-sylem" aria-labelledby="persistent-pain-clinician" className="bg-slate-50 py-16 sm:py-20">
         <AnandProfile />
+        <div className="mx-auto mt-10 max-w-3xl px-6 lg:px-8">
+          <a href="/our-team" className="font-semibold text-aim-navy underline">Meet the rest of our team</a>
+        </div>
       </section>
 
       {transparencyReview && (

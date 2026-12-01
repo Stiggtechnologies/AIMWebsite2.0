@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
+import { StaffCallout } from '@/components/team/staff';
 import { generateServiceSchema, generateTherapeuticProcedureSchema, generateFAQPageSchema } from '@/lib/schema';
 import { ServiceCTA } from '@/components/cta/service-cta';
 import { ReviewBlock } from '@/components/reviews/review-block';
@@ -288,6 +289,8 @@ export default async function PhysiotherapyPage() {
         </div>
       </div>
 
+      <StaffCallout slug="gunjan-soni" />
+      <StaffCallout slug="anand-jim-john-sylem" profileHref="/persistent-pain-physiotherapy" />
       <LazyChatWidget />
     </>
   );
