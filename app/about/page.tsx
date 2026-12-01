@@ -6,7 +6,7 @@ import { AnandProfile } from '@/components/team/anand-profile';
 
 export const metadata = {
   title: 'About Us | Alberta Injury Management',
-  description: 'Learn about AIM mission, values, and commitment to outcome-based rehabilitation in Alberta.',
+  description: 'Learn about AIM mission, values, and approach to physiotherapy and rehabilitation in Edmonton.',
 };
 
 async function getTransparencyReview() {
@@ -30,7 +30,7 @@ export default async function AboutPage() {
               About AIM
             </h1>
             <p className="mt-6 text-lg leading-8 text-gray-300">
-              Alberta's trusted partner for outcome-based injury management and rehabilitation.
+              Physiotherapy, injury management and rehabilitation in Edmonton, built around your goals.
             </p>
           </div>
         </div>
@@ -41,17 +41,17 @@ export default async function AboutPage() {
           <div className="prose prose-lg max-w-none">
             <h2 className="text-3xl font-bold text-aim-navy mb-6">Our Mission</h2>
             <p className="text-lg text-aim-slate mb-8">
-              Alberta Injury Management provides evidence-based physiotherapy and rehabilitation services focused on measurable outcomes and lasting results. We specialize in helping Albertans recover from workplace injuries, motor vehicle accidents, and sports injuries through personalized, goal-oriented care.
+              Alberta Injury Management provides evidence-based physiotherapy and rehabilitation services focused on clear goals and regular progress tracking. We specialize in helping Albertans recover from workplace injuries, motor vehicle accidents, and sports injuries through personalized, goal-oriented care.
             </p>
 
             <h2 className="text-3xl font-bold text-aim-navy mb-6">Our Approach</h2>
             <p className="text-lg text-aim-slate mb-8">
-              We combine the latest research with hands-on clinical expertise to deliver treatment that works. Every patient receives a customized care plan with clear goals, regular progress tracking, and adjustments based on outcomes. Our team works collaboratively with employers, insurance providers, and other healthcare professionals to ensure comprehensive, coordinated care.
+              We combine current research with hands-on clinical care. Every patient receives an individualized care plan with clear goals, regular progress reviews, and adjustments along the way. Our team works collaboratively with employers, insurance providers, and other healthcare professionals to ensure comprehensive, coordinated care.
             </p>
 
             <h2 className="text-3xl font-bold text-aim-navy mb-6">Why Choose AIM</h2>
             <p className="text-lg text-aim-slate">
-              With fast access to care, direct insurance billing, and a commitment to getting you back to what matters most, AIM is your partner in recovery. We serve communities across Alberta with convenient locations and flexible scheduling to fit your life.
+              With fast access to care, direct insurance billing, and a commitment to getting you back to what matters most, AIM aims to support you through your recovery. We serve communities across Alberta with convenient locations and flexible scheduling to fit your life.
             </p>
           </div>
         </div>
