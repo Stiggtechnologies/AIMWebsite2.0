@@ -70,7 +70,7 @@ export const STAFF: StaffMember[] = [
       'Annice Pappu has been part of Alberta Injury Management since 2010. In more than 15 years at the clinic, she has helped shape the patient experience in many roles. As Clinic Manager, she leads the team behind the scenes and works to make sure every patient feels welcomed, heard and well cared for.',
       'Annice completed the Holistic Health Practitioner program at Grant MacEwan University and holds a Diploma in Manual Osteopathic Therapy from the Manual Osteopathic College of Canada. She is currently completing a Post-Degree Diploma in Pedorthics at Western University, which builds on her hands-on experience with gait assessment, foot scanning and custom orthotics.',
       'In treatment, Annice offers manual osteopathic therapy with a focus on fascia, along with acupressure and reflexology. Her approach is gentle and holistic: she looks at how the whole body works together, not just where the pain is. She also manages footwear and orthotics for the clinic, with additional training in Footmaxx foot scanning and orthotic prescription.',
-      'Manual osteopathic therapy, acupressure and reflexology are not physiotherapy services. Annice is not a registered physiotherapist in Alberta.',
+      'Manual osteopathic therapy, acupressure and reflexology are separate from physiotherapy services at AIM.',
     ],
     services: [
       { label: 'Manual osteopathic therapy', href: '/services/manual-osteopathy' },
