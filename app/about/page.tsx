@@ -2,6 +2,7 @@ import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 import { Card, CardContent } from '@/components/ui/card';
 import { AlertTriangle, Star } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { AnandProfile } from '@/components/team/anand-profile';
 
 export const metadata = {
   title: 'About Us | Alberta Injury Management',
@@ -55,6 +56,10 @@ export default async function AboutPage() {
           </div>
         </div>
       </div>
+
+      <section id="anand-jim-john-sylem" aria-labelledby="persistent-pain-clinician" className="bg-slate-50 py-16 sm:py-20">
+        <AnandProfile />
+      </section>
 
       {transparencyReview && (
         <div className="bg-aim-steel-blue py-16 sm:py-24">

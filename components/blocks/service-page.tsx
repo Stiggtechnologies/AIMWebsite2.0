@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { HeroBlock } from './hero-block';
 import { CtaStrip } from './cta-strip';
@@ -7,7 +8,7 @@ import type { Service } from '@/lib/content/services';
 import { locations } from '@/lib/content/locations';
 import { JsonLd, faqSchema } from '@/lib/seo';
 
-export function ServicePage({ service }: { service: Service }) {
+export function ServicePage({ service, afterHero }: { service: Service; afterHero?: ReactNode }) {
   const locationsOffering = locations.filter((l) => l.services.includes(service.slug));
   const usesQuickIntake = ['chiropractic-care', 'manual-osteopathy', 'orthotics'].includes(service.slug);
   const bookingHref = usesQuickIntake
@@ -38,6 +39,8 @@ export function ServicePage({ service }: { service: Service }) {
           </div>
         </section>
       )}
+
+      {afterHero}
 
       <Section heading="How we help" subheading={`Conditions and concerns ${service.name.toLowerCase()} at AIM can help with.`}>
         <FeatureList items={service.helps} columns={2} />

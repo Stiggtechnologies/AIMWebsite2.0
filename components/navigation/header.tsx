@@ -134,6 +134,11 @@ export function Header() {
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
+                <Link href="/persistent-pain-physiotherapy" className="w-full cursor-pointer">
+                  Persistent Pain Physiotherapy
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
                 <Link href="/services/mva-rehabilitation" className="w-full cursor-pointer">
                   MVA Rehabilitation
                 </Link>
