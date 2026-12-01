@@ -127,6 +127,11 @@ export function Footer() {
                     </Link>
                   </li>
                   <li>
+                    <Link href="/our-team" className="text-sm leading-6 text-gray-300 hover:text-aim-teal transition-colors">
+                      Our Team
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/for-employers" className="text-sm leading-6 text-gray-300 hover:text-aim-teal transition-colors">
                       For Employers
                     </Link>

@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
+import { StaffCallout } from '@/components/team/staff';
 import { generateServiceSchema, generateTherapeuticProcedureSchema, generateFAQPageSchema } from '@/lib/schema';
 import { ServiceCTA } from '@/components/cta/service-cta';
 import { ReviewBlock } from '@/components/reviews/review-block';
@@ -357,6 +358,7 @@ export default async function ManualOsteopathyPage() {
         </div>
       )}
 
+      <StaffCallout slug="annice-pappu" />
       <LazyChatWidget />
     </>
   );
