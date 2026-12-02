@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createServerSupabaseClient, supabase } from '@/lib/supabase';
+import { randomUUID } from 'crypto';
+import { createServerSupabaseClient } from '@/lib/supabase';
 import { checkRateLimit, getRateLimitHeaders } from '@/lib/rate-limiter';
 import { clinicIdForLocation } from '@/lib/clinic';
 import { notifyClinicAboutLead } from '@/lib/clinic-lead-notifications';
@@ -52,7 +53,7 @@ async function mirrorSubmittedIntakeToCRM(
   submissionId: string,
   body: Record<string, any>,
   request: NextRequest,
-): Promise<void> {
+): Promise<boolean> {
   const serverSupabase = createServerSupabaseClient();
   const patientData = body.patient_data || {};
   const firstName = String(patientData.first_name || '').trim() || 'Web';
@@ -79,7 +80,7 @@ async function mirrorSubmittedIntakeToCRM(
     .eq('notes', note)
     .limit(1);
 
-  if (existing?.length) return;
+  if (existing?.length) return true;
 
   const { data: lead, error } = await serverSupabase.from('crm_leads').insert({
     external_id: reference,
@@ -101,7 +102,7 @@ async function mirrorSubmittedIntakeToCRM(
     // The intake is already safely stored. Keep the patient-facing submission
     // successful while making the AIMOS mirror failure visible to operators.
     console.error('Failed to mirror submitted intake into AIMOS lead queue:', error);
-    return;
+    return false;
   }
 
   await notifyClinicAboutLead(serverSupabase, {
@@ -120,6 +121,7 @@ async function mirrorSubmittedIntakeToCRM(
   }).catch((notificationError) => {
     console.error('Intake lead notification failed unexpectedly:', notificationError);
   });
+  return true;
 }
 
 export async function POST(request: NextRequest) {
@@ -163,6 +165,11 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
+
+    // intake_submissions has RLS enabled with no anon policies (see
+    // supabase/migrations/20260901130000_create_intake_submissions.sql), so it
+    // must be written with the server (service-role) client.
+    const supabase = createServerSupabaseClient();
 
     if (submission_id) {
       const { data, error } = await supabase
@@ -224,6 +231,27 @@ export async function POST(request: NextRequest) {
 
       if (error) {
         console.error('Error creating intake:', error);
+        // Never lose a submitted enquiry because the PHI intake table is
+        // unavailable (it is missing in production: PGRST205).
+        // The CRM lead only carries contact details, so mirror it anyway and
+        // tell the patient the request was received.
+        if (status === 'submitted') {
+          const fallbackId = randomUUID();
+          const mirrored = await mirrorSubmittedIntakeToCRM(fallbackId, body, request);
+          if (mirrored) {
+            notifyClinic({
+              event: 'intake_submitted_degraded',
+              submission_id: fallbackId,
+              session_id,
+              preferred_location: preferred_location || null,
+              submitted_at: new Date().toISOString(),
+            });
+            return NextResponse.json(
+              { success: true, id: fallbackId, status, degraded: true },
+              { headers: getRateLimitHeaders(rateLimit) }
+            );
+          }
+        }
         return NextResponse.json(
           { error: 'Failed to create intake' },
           { status: 500 }

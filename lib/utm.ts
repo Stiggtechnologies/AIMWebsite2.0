@@ -93,15 +93,24 @@ export function mergeUtms(
   return out;
 }
 
+/**
+ * Columns for a crm_leads insert.
+ *
+ * utm_term is deliberately NOT included: production crm_leads has utm_source,
+ * utm_medium, utm_campaign and utm_content but no utm_term column. Sending it
+ * makes PostgREST reject the whole insert (PGRST204 "Could not find the
+ * 'utm_term' column"), which turned every /api/booking/confirm and every
+ * mirrored quick intake into a failed submission. The term is still captured
+ * client-side; add it here again only after a crm_leads.utm_term migration ships.
+ */
 export function utmsForCrmInsert(
   utms: UtmParams
-): Record<UtmKey, string | null> {
+): Record<Exclude<UtmKey, 'utm_term'>, string | null> {
   return {
     utm_source: utms.utm_source ?? null,
     utm_medium: utms.utm_medium ?? null,
     utm_campaign: utms.utm_campaign ?? null,
     utm_content: utms.utm_content ?? null,
-    utm_term: utms.utm_term ?? null,
   };
 }
 
