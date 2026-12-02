@@ -64,7 +64,6 @@ describe('UTM capture', () => {
       utm_medium: null,
       utm_campaign: null,
       utm_content: null,
-      utm_term: null,
     });
   });
 });
