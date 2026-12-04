@@ -127,9 +127,9 @@ export const services: Service[] = [
     helps: ['Persistent back or neck pain', 'Fibromyalgia', 'Long COVID with pain', 'Complex regional pain syndrome', 'Post-injury pain that won\'t resolve'],
     treatmentMay: ['Pain neuroscience education', 'Graded movement and exposure', 'Activity pacing', 'Strength and mobility work', 'Self-management coaching', 'Multidisciplinary coordination'],
     whoFor: ['Anyone with pain lasting longer than 3 months', 'People told "there\'s nothing more to do"', 'Patients interested in active self-management'],
-    whyAim: ['Pain-science informed clinicians', 'No quick-fix promises', 'Focus on function and life, not just pain scores', 'Coordination with physicians and psychologists'],
+    whyAim: ['Pain-science informed physiotherapists', 'Persistent pain physiotherapy following Cognitive Functional Therapy (CFT) principles', 'Focus on function and daily life, not just pain scores', 'Coordination with physicians and psychologists'],
     faqs: [
-      { q: 'Can physiotherapy help if my pain is chronic?', a: 'Yes. Chronic pain responds well to graded movement, education, and active rehabilitation — even when imaging looks unchanged.' },
+      { q: 'Can physiotherapy help if my pain is chronic?', a: 'Physiotherapy for persistent pain often includes graded movement, education, and active rehabilitation, and it can be worth exploring even when imaging looks unchanged. Your physiotherapist will discuss what may be appropriate for you after an assessment.' },
       { q: 'Will I be told to just "push through"?', a: 'No. Modern chronic pain care is paced, not punishing. We build capacity gradually within your tolerance.' },
     ],
     icon: 'HeartPulse',
