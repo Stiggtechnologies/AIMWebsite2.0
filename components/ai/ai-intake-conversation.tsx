@@ -9,6 +9,11 @@ import { Card } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useTracking } from '@/components/providers/tracking-provider';
 import { bookableLocations } from '@/lib/content/locations';
+import {
+  applyPrivateCoverageAnswer,
+  bookingPersonaForInsurance,
+  insuranceTypeFromInjuryDescription,
+} from '@/lib/insurance';
 import { getUtmsForPayload } from '@/lib/utm';
 
 interface Message {
@@ -153,7 +158,18 @@ export function AIIntakeConversation() {
     }));
   };
 
-  const saveProgress = async (status: 'draft' | 'submitted' = 'draft') => {
+  const saveProgress = async (status: 'draft' | 'submitted' = 'draft', patch?: Partial<IntakeData>) => {
+    // setState from this turn is not visible on intakeData yet. Callers that
+    // just classified an answer pass that answer in `patch` so the row written
+    // now matches what the patient said.
+    const payload: IntakeData = {
+      patient_data: { ...intakeData.patient_data, ...patch?.patient_data },
+      injury_data: { ...intakeData.injury_data, ...patch?.injury_data },
+      insurance_data: { ...intakeData.insurance_data, ...patch?.insurance_data },
+      medical_history: { ...intakeData.medical_history, ...patch?.medical_history },
+      consent_data: { ...intakeData.consent_data, ...patch?.consent_data },
+    };
+
     try {
       const response = await fetch('/api/intake/save', {
         method: 'POST',
@@ -163,7 +179,7 @@ export function AIIntakeConversation() {
         body: JSON.stringify({
           session_id: sessionId,
           submission_id: submissionId,
-          ...intakeData,
+          ...payload,
           status,
         }),
       });
@@ -219,24 +235,29 @@ export function AIIntakeConversation() {
         }
         break;
 
-      case 'injury_type':
+      case 'injury_type': {
+        const detectedInsurance = insuranceTypeFromInjuryDescription(userInput);
         updateIntakeData('injury_data', 'injury_type', userInput);
+        if (detectedInsurance) {
+          updateIntakeData('insurance_data', 'insurance_type', detectedInsurance);
+        }
 
-        if (normalizedInput.includes('work') || normalizedInput.includes('wcb') || normalizedInput.includes('workplace')) {
-          updateIntakeData('insurance_data', 'insurance_type', 'wcb');
-          setCurrentStep('injury_details');
+        setCurrentStep('injury_details');
+        if (detectedInsurance === 'wcb') {
           addMessage('assistant', 'I understand this is a work-related injury. When did this injury occur? (approximate date is fine)');
-        } else if (normalizedInput.includes('car') || normalizedInput.includes('mva') || normalizedInput.includes('accident') || normalizedInput.includes('vehicle')) {
-          updateIntakeData('insurance_data', 'insurance_type', 'mva');
-          setCurrentStep('injury_details');
+        } else if (detectedInsurance === 'mva') {
           addMessage('assistant', 'I understand this is from a motor vehicle accident. When did the accident occur? (approximate date is fine)');
         } else {
-          updateIntakeData('insurance_data', 'insurance_type', 'private');
-          setCurrentStep('injury_details');
           addMessage('assistant', 'Thank you for sharing. When did this injury or issue begin? (approximate date is fine)');
         }
-        await saveProgress();
+        await saveProgress('draft', {
+          injury_data: { ...intakeData.injury_data, injury_type: userInput },
+          insurance_data: detectedInsurance
+            ? { ...intakeData.insurance_data, insurance_type: detectedInsurance }
+            : intakeData.insurance_data,
+        });
         break;
+      }
 
       case 'injury_details':
         updateIntakeData('injury_data', 'injury_date', userInput);
@@ -252,16 +273,22 @@ export function AIIntakeConversation() {
         await saveProgress();
         break;
 
-      case 'insurance_details':
+      case 'insurance_details': {
+        let insuranceData = intakeData.insurance_data;
         if (intakeData.insurance_data.insurance_type === 'wcb') {
           updateIntakeData('insurance_data', 'wcb_claim', userInput);
+          insuranceData = { ...intakeData.insurance_data, wcb_claim: userInput };
         } else if (intakeData.insurance_data.insurance_type === 'mva') {
           updateIntakeData('insurance_data', 'mva_claim', userInput);
+          insuranceData = { ...intakeData.insurance_data, mva_claim: userInput };
         } else {
-          // For private/other cases, keep it simple in the AI-assisted flow.
-          // Full insurance details can be collected via secure intake form / AIMOS.
-          if (normalizedInput.includes('yes')) {
-            updateIntakeData('insurance_data', 'insurance_company', 'pending');
+          // Private coverage is recorded only from this answer. A no must
+          // replace any earlier assumption; full plan details stay on the
+          // secure intake form.
+          insuranceData = applyPrivateCoverageAnswer(intakeData.insurance_data, userInput);
+          updateIntakeData('insurance_data', 'insurance_type', insuranceData.insurance_type);
+          if (insuranceData.insurance_company) {
+            updateIntakeData('insurance_data', 'insurance_company', insuranceData.insurance_company);
           }
         }
 
@@ -271,8 +298,9 @@ export function AIIntakeConversation() {
           'assistant',
           'Almost done! I need your consent for two things:\n\n1. Privacy: We will handle your information according to privacy regulations\n2. Communication: We can contact you with appointment reminders\n\nDo you consent to the above? (Type "yes" to consent)'
         );
-        await saveProgress();
+        await saveProgress('draft', { insurance_data: insuranceData });
         break;
+      }
 
       case 'consent':
         if (normalizedInput.includes('yes') || normalizedInput.includes('consent') || normalizedInput.includes('agree')) {
@@ -342,7 +370,7 @@ export function AIIntakeConversation() {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                persona: intakeData.insurance_data.insurance_type === 'wcb' ? 'IW' : 'MVA',
+                persona: bookingPersonaForInsurance(intakeData.insurance_data.insurance_type),
                 location: selectedLocation,
                 contact_method: 'phone',
                 contact_value: intakeData.patient_data.phone,
