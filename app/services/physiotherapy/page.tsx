@@ -13,7 +13,7 @@ import { supabase } from '@/lib/supabase';
 
 export const metadata = {
   title: 'Physiotherapy in Edmonton | Alberta Injury Management',
-  description: 'Outcome-focused physiotherapy in Edmonton. Coordinated care for injured workers, seniors, and active individuals.',
+  description: 'Physiotherapy in Edmonton. Coordinated care for injured workers, seniors, and active individuals.',
 };
 
 async function getServiceReviews(serviceTag: string) {
@@ -32,12 +32,12 @@ export default async function PhysiotherapyPage() {
   const reviews = await getServiceReviews('physiotherapy');
   const serviceSchema = generateServiceSchema(
     'Physiotherapy',
-    'Outcome-focused physiotherapy in Edmonton. Coordinated care for injured workers, seniors, and active individuals focused on restoring function and supporting safe return to work, sport, or daily life.'
+    'Physiotherapy in Edmonton. Coordinated care for injured workers, seniors, and active individuals, with a plan aimed at function at work, in sport, or in daily life.'
   );
 
   const procedureSchema = generateTherapeuticProcedureSchema(
     'Physiotherapy Treatment',
-    'Case-based physiotherapy treatment focused on complete recovery journey including assessment, treatment planning, and functional goals.',
+    'Physiotherapy including assessment, treatment planning, and functional goals.',
     'Musculoskeletal injuries, work injuries, sports injuries, motor vehicle accidents, post-surgical rehabilitation'
   );
 
@@ -48,15 +48,15 @@ export default async function PhysiotherapyPage() {
     },
     {
       question: 'How quickly can I be seen?',
-      answer: 'Most appointments are available within 24-48 hours. We prioritize early intervention to prevent complications and support faster recovery.',
+      answer: 'Most appointments are available within 24-48 hours. We prioritize getting you in early.',
     },
     {
       question: 'What types of injuries do you treat?',
-      answer: 'We treat work injuries, sports injuries, motor vehicle accident injuries, and general musculoskeletal conditions. Our team specializes in outcome-focused rehabilitation for all injury types.',
+      answer: 'We treat work injuries, sports injuries, motor vehicle accident injuries, and general musculoskeletal conditions. Our team provides goal-focused rehabilitation for all injury types.',
     },
     {
       question: 'Will you work with my employer or insurer?',
-      answer: 'Yes. We coordinate directly with employers, WCB, and insurance providers to support your complete recovery and safe return to work or activities.',
+      answer: 'Yes. When it is part of the claim, we coordinate with employers, WCB, and insurance providers on your plan and on return to work or other activities.',
     },
   ]);
 
@@ -80,10 +80,10 @@ export default async function PhysiotherapyPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h1 className="text-4xl font-bold tracking-tight text-aim-navy sm:text-5xl">
-              Physiotherapy That Focuses on Outcomes — Not Just Appointments
+              Physiotherapy in Edmonton
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Restoring function, reducing downtime, and supporting safe return to work, sport, or daily life.
+              Care aimed at function at work, in sport, and in daily life, with the plan reviewed as you go.
             </p>
             <div className="mt-10">
               <ServiceCTA
@@ -138,7 +138,7 @@ export default async function PhysiotherapyPage() {
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Not visit-based. We focus on your complete recovery journey, not just individual sessions.
+                  Care is planned across visits, not as isolated sessions.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -146,11 +146,11 @@ export default async function PhysiotherapyPage() {
             <Card>
               <CardHeader>
                 <ArrowRight className="h-10 w-10 text-aim-teal mb-4" aria-hidden="true" />
-                <CardTitle>Outcome-Driven</CardTitle>
+                <CardTitle>Goal-Focused</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Treatment planning focused on measurable progress and functional goals.
+                  Treatment planning built around functional goals and regular progress reviews.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -174,7 +174,7 @@ export default async function PhysiotherapyPage() {
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Working with employers and insurers to support your complete recovery.
+                  Working with employers and insurers on your plan, when that coordination is part of the claim.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -216,7 +216,7 @@ export default async function PhysiotherapyPage() {
               What Our Patients Say
             </h2>
             <p className="mt-4 text-lg text-aim-slate">
-              Real experiences from people who chose outcome-focused care.
+              Reviews from people who have used this service.
             </p>
           </div>
           <ReviewBlock
@@ -246,21 +246,21 @@ export default async function PhysiotherapyPage() {
               <AccordionItem value="item-2">
                 <AccordionTrigger>How quickly can I be seen?</AccordionTrigger>
                 <AccordionContent>
-                  Most appointments are available within 24-48 hours. We prioritize early intervention to prevent complications and support faster recovery.
+                  Most appointments are available within 24-48 hours. We prioritize getting you in early.
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-3">
                 <AccordionTrigger>What types of injuries do you treat?</AccordionTrigger>
                 <AccordionContent>
-                  We treat work injuries, sports injuries, motor vehicle accident injuries, and general musculoskeletal conditions. Our team specializes in outcome-focused rehabilitation for all injury types.
+                  We treat work injuries, sports injuries, motor vehicle accident injuries, and general musculoskeletal conditions. Our team provides goal-focused rehabilitation for all injury types.
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-4">
                 <AccordionTrigger>Will you work with my employer or insurer?</AccordionTrigger>
                 <AccordionContent>
-                  Yes. We coordinate directly with employers, WCB, and insurance providers to support your complete recovery and safe return to work or activities.
+                  Yes. When it is part of the claim, we coordinate with employers, WCB, and insurance providers on your plan and on return to work or other activities.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

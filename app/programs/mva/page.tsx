@@ -6,7 +6,7 @@ import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 
 export const metadata = {
   title: 'MVA Recovery Program | Alberta Injury Management',
-  description: 'Expert motor vehicle accident recovery in Alberta. Direct insurance billing for whiplash, soft tissue injuries, and post-concussion care.',
+  description: 'Motor vehicle accident rehabilitation in Alberta. Direct insurance billing for whiplash, soft tissue injuries, and post-concussion care.',
 };
 
 export default function MVAProgramPage() {
@@ -57,7 +57,7 @@ export default function MVAProgramPage() {
             <Card>
               <CardHeader>
                 <FileCheck className="h-10 w-10 text-aim-teal mb-4" />
-                <CardTitle>Expert Documentation</CardTitle>
+                <CardTitle>Thorough Documentation</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>Detailed treatment records and progress reports for your insurance claim.</CardDescription>
@@ -66,7 +66,7 @@ export default function MVAProgramPage() {
             <Card>
               <CardHeader>
                 <CheckCircle className="h-10 w-10 text-aim-teal mb-4" />
-                <CardTitle>Proven Results</CardTitle>
+                <CardTitle>Evidence-Informed Care</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>Evidence-based treatment protocols specifically for MVA injuries.</CardDescription>

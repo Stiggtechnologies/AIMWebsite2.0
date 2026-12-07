@@ -529,7 +529,7 @@ export default function AIMPerformanceSouthCommonPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
               Physiotherapy-led recovery, movement, and performance care for active adults,
-              gym members, athletes, and professionals who want to move better, recover stronger,
+              gym members, athletes, and professionals who want to move well, recover,
               and stay active.
             </p>
 
@@ -1342,7 +1342,7 @@ export default function AIMPerformanceSouthCommonPage() {
       <section className="bg-gradient-to-br from-aim-navy via-aim-navy to-[#091d31] py-20 text-white sm:py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Move better. <span className="text-aim-teal">Recover stronger.</span> Stay active.
+            Move well. <span className="text-aim-teal">Recover.</span> Stay active.
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
             Join the AIM Performance South Common launch community or request information about

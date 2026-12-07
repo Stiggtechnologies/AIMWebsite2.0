@@ -6,7 +6,7 @@ import { FaqSection } from '@/components/blocks/faq-section';
 
 export const metadata = buildMetadata({
   title: 'WCB Rehabilitation & Support',
-  description: 'WorkSafeBC rehabilitation services at AIM. WCB-approved clinicians, direct billing, return-to-work support, and functional capacity evaluations.',
+  description: 'WCB-Alberta rehabilitation services at AIM. WCB-approved clinicians, direct billing, return-to-work support, and functional capacity evaluations.',
   path: '/for-patients/wcb-claims',
 });
 
@@ -38,13 +38,13 @@ export default function WcbClaimsPage() {
     <>
       <HeroBlock
         headline="WCB Rehabilitation & Return-to-Work Support"
-        subheadline="We're experienced in WorkSafeBC claims and dedicated to helping you safely return to work."
+        subheadline="We're experienced in WCB-Alberta claims and dedicated to helping you safely return to work."
       />
 
       <Section heading="WCB-Approved Rehabilitation" subheading="Comprehensive treatment and coordination for workplace injuries">
         <Prose>
           <p>
-            Alberta Injury Management is an approved WCB provider with clinicians trained in occupational rehabilitation. We specialize in helping injured workers recover and return to meaningful employment.
+            Alberta Injury Management is an approved WCB provider with clinicians trained in occupational rehabilitation. A preferred area of practice for our team is helping injured workers recover and return to meaningful employment.
           </p>
           <p>
             Whether your injury is acute (recent) or chronic (long-standing), we develop individualized rehabilitation plans that focus on your functional recovery and work capacity.

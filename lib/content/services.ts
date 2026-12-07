@@ -38,11 +38,11 @@ export const services: Service[] = [
     slug: 'sports-injury-rehabilitation',
     name: 'Sports Injury Rehabilitation',
     shortDescription: 'Recovery and performance-focused rehab for athletes and active people.',
-    positioning: 'Return-to-sport rehabilitation built around your sport, your injury, and your performance goals — so you come back stronger, not just healed.',
+    positioning: 'Return-to-sport rehabilitation built around your sport, your injury, and your performance goals.',
     helps: ['ACL tears', 'Rotator cuff injuries', 'Running injuries', 'Overuse injuries', 'Sprains and strains', 'Sport-specific limitations'],
     treatmentMay: ['Biomechanical analysis', 'Return-to-play testing', 'Sport-specific programming', 'Taping and bracing', 'Strength and conditioning', 'Movement retraining'],
     whoFor: ['Competitive athletes', 'Weekend warriors', 'Youth athletes', 'Masters athletes', 'Active adults recovering from injury'],
-    whyAim: ['Sport-specific return-to-play testing', 'Integrated strength and rehab programming', 'Objective progression criteria', 'Performance-oriented outcomes'],
+    whyAim: ['Sport-specific return-to-play testing', 'Integrated strength and rehab programming', 'Objective progression criteria', 'Progress reviewed against your sport goals'],
     faqs: [
       { q: 'When should I start sports rehab after an injury?', a: 'Earlier is almost always better. Starting within days of an acute injury reduces recovery time and lowers re-injury risk.' },
       { q: 'Do you do return-to-play testing?', a: 'Yes. We use objective criteria (strength symmetry, hop tests, sport-specific movement) to clear you for return to sport safely.' },
@@ -88,8 +88,8 @@ export const services: Service[] = [
   {
     slug: 'pelvic-floor-physiotherapy',
     name: 'Pelvic Floor Physiotherapy',
-    shortDescription: 'Private, specialized care for pelvic floor dysfunction, prenatal/postpartum recovery, and pelvic pain.',
-    positioning: 'Discreet, compassionate pelvic health physiotherapy — because pelvic symptoms deserve specialized care, not silence.',
+    shortDescription: 'Private, dedicated care for pelvic floor dysfunction, prenatal/postpartum recovery, and pelvic pain.',
+    positioning: 'Discreet, compassionate pelvic health physiotherapy — because pelvic symptoms deserve dedicated care, not silence.',
     helps: ['Urinary incontinence', 'Pelvic pain', 'Prenatal aches and preparation for birth', 'Postpartum recovery', 'Diastasis recti', 'Prolapse management', 'Painful intercourse', 'Post-surgical pelvic recovery'],
     treatmentMay: ['External and (when appropriate) internal assessment', 'Pelvic floor muscle training', 'Breathing and pressure management', 'Postural and core retraining', 'Manual therapy', 'Home exercise program'],
     whoFor: ['Prenatal patients', 'Postpartum patients (any time after birth)', 'Menopausal patients', 'Anyone with pelvic pain or dysfunction', 'Patients recovering from pelvic or abdominal surgery'],
@@ -173,7 +173,7 @@ export const services: Service[] = [
   {
     slug: 'massage-therapy',
     name: 'Massage Therapy',
-    shortDescription: 'Therapeutic massage as part of a complete recovery and wellness plan.',
+    shortDescription: 'Therapeutic massage as part of a broader recovery plan.',
     positioning: 'Registered massage therapy integrated into your rehabilitation plan — so treatment is coordinated, not fragmented.',
     helps: ['Muscle tension and pain', 'Post-workout recovery', 'Stress-related tightness', 'Headaches', 'Support alongside physiotherapy'],
     treatmentMay: ['Therapeutic / deep tissue massage', 'Sports massage', 'Myofascial release', 'Trigger point therapy', 'Relaxation massage'],

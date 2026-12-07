@@ -145,7 +145,7 @@ export default async function WorkHardeningPage() {
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Direct collaboration with all stakeholders to support successful outcomes.
+                  Direct collaboration with employers and insurers on the return-to-work plan.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -315,7 +315,7 @@ export default async function WorkHardeningPage() {
               <AccordionItem value="item-4">
                 <AccordionTrigger>Where are work hardening programs delivered?</AccordionTrigger>
                 <AccordionContent>
-                  All work hardening programs are coordinated through and delivered at our Main Hub, which has the specialized equipment and space required for comprehensive job simulation and conditioning.
+                  All work hardening programs are coordinated through and delivered at our Main Hub, which has the equipment and space required for comprehensive job simulation and conditioning.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

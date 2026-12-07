@@ -96,7 +96,7 @@ export const conditions: Condition[] = [
     slug: 'whiplash',
     name: 'Whiplash',
     shortDescription: 'Neck injury after motor vehicle collision — covered under Alberta Section B.',
-    whatItIs: 'Whiplash-associated disorder (WAD) occurs when the neck rapidly accelerates and decelerates, commonly in a rear-end collision. Early active rehab is the best evidence-based treatment.',
+    whatItIs: 'Whiplash-associated disorder (WAD) occurs when the neck rapidly accelerates and decelerates, commonly in a rear-end collision. Early active rehabilitation is supported by current evidence.',
     commonCauses: ['Motor vehicle collisions', 'Contact sports', 'Falls with neck impact'],
     symptoms: ['Neck pain and stiffness', 'Headaches', 'Shoulder and upper back pain', 'Dizziness', 'Concentration or memory issues'],
     howAimHelps: 'Early, active, evidence-based whiplash care — including concussion screening. We handle direct billing under Section B so you focus on recovery.',

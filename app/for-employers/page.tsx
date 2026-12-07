@@ -56,7 +56,7 @@ export default function EmployersPage() {
         </div>
       </Section>
 
-      <Section heading="The AIM Rapid Recovery & Return-to-Work pathway" muted>
+      <Section heading="The AIM return-to-work pathway" muted>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[
             ['Rapid access', 'Priority assessment targets can be established with the employer, subject to clinical capacity and the appropriate payer or WCB process.'],
