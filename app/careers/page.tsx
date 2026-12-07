@@ -51,7 +51,7 @@ export default function CareersPage() {
           <div className="rounded-lg bg-white p-6">
             <h3 className="mb-3 text-lg font-semibold text-aim-navy">Growth Trajectory</h3>
             <p className="text-aim-slate/85">
-              Join us during an exciting growth phase. Opportunities for professional development, additional clinical training, and leadership roles.
+              Join us during an exciting growth phase. Opportunities for professional development, additional clinical training, and supervisory roles.
             </p>
           </div>
           <div className="rounded-lg bg-white p-6">

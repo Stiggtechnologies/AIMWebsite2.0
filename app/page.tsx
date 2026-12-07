@@ -34,7 +34,7 @@ export default async function Home() {
             <p className="mt-6 text-lg leading-8 text-aim-slate">
               Physiotherapy and injury management in Edmonton. Goal-focused care to help you return to work, sport and daily life.
             </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-6">
               <Button
                 asChild
                 size="lg"
@@ -234,7 +234,7 @@ export default async function Home() {
             <p className="mt-4 text-lg text-aim-slate">
               Book your assessment today or speak with our team to find the right program for you.
             </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-6">
               <Button
                 asChild
                 size="lg"
