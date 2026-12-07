@@ -81,7 +81,7 @@ const patientFaqs = [
   },
   {
     q: 'What if my condition isn\'t improving?',
-    a: 'We continuously assess your progress and adjust your treatment plan as needed. If progress plateaus, we may recommend imaging, specialist consultation, or a modified treatment approach. Your recovery is our priority.',
+    a: 'We continuously assess your progress and adjust your treatment plan as needed. If progress plateaus, we may recommend imaging, a referral to your physician, or a modified treatment approach. Your recovery is our priority.',
   },
   {
     q: 'Can I claim treatment on my taxes?',

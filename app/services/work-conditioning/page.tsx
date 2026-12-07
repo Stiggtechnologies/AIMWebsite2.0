@@ -153,11 +153,11 @@ export default async function WorkConditioningPage() {
             <Card>
               <CardHeader>
                 <Activity className="h-10 w-10 text-aim-teal mb-4" aria-hidden="true" />
-                <CardTitle>Outcome Monitoring</CardTitle>
+                <CardTitle>Progress Reviews</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Regular assessment and tracking to ensure measurable progress.
+                  Regular assessment and progress reviews during the program.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -289,7 +289,7 @@ export default async function WorkConditioningPage() {
               Successful Return-to-Work Stories
             </h2>
             <p className="mt-4 text-lg text-aim-slate">
-              Workers who got back to their jobs stronger and safer.
+              Reviews from workers who have used this program.
             </p>
           </div>
           <ReviewBlock

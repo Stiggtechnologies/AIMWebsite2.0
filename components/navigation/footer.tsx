@@ -23,7 +23,7 @@ export function Footer() {
                 <span className="font-semibold text-lg">Alberta Injury Management</span>
               </div>
               <p className="mt-4 text-sm leading-6 text-gray-300">
-                Outcome-based physiotherapy and injury management for Alberta. Expert care for work injuries, MVA recovery, and athletic performance.
+                Physiotherapy and injury management in Edmonton, Alberta, for work injuries, motor vehicle injuries and sport.
               </p>
               <div className="mt-4 flex items-center gap-2">
                 <div className="flex gap-0.5">

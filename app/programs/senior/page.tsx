@@ -7,7 +7,7 @@ import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 
 export const metadata = {
   title: 'Senior Mobility & Fall Prevention | Alberta Injury Management',
-  description: 'Specialized mobility programs for seniors in Alberta. Balance training, fall prevention, and strength programs to maintain independence and quality of life.',
+  description: 'Mobility programs for seniors in Alberta. Balance training, fall prevention, and strength programs to maintain independence and quality of life.',
 };
 
 export default function SeniorProgramPage() {
@@ -224,7 +224,7 @@ export default function SeniorProgramPage() {
               Take the First Step Toward Better Mobility
             </h2>
             <p className="mt-4 text-lg text-gray-300">
-              Stay active, independent, and confident with expert support from our team.
+              Stay active, independent, and confident with support from our team.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Button

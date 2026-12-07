@@ -120,7 +120,7 @@ export default function NewPatientInfoPage() {
       <Section heading="After Your First Visit" muted subheading="What happens next">
         <Prose>
           <p>
-            <strong>Home Exercise Program:</strong> You'll receive exercises to perform between appointments. These are critical to your recovery and help you progress faster.
+            <strong>Home Exercise Program:</strong> You'll receive exercises to perform between appointments. These are an important part of your plan between visits.
           </p>
           <p>
             <strong>Next Appointment:</strong> Your clinician will discuss the recommended frequency and schedule your next appointment (typically within a few days).

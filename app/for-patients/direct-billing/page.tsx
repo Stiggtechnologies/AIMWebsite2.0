@@ -70,7 +70,7 @@ export default function DirectBillingPage() {
             <h3 className="mb-3 font-semibold text-aim-navy">Claims Support</h3>
             <ul className="space-y-2 text-sm text-aim-slate/85">
               <li>• Claimsecure</li>
-              <li>• WorkSafeBC (WCB Alberta)</li>
+              <li>• WCB-Alberta</li>
               <li>• Motor Vehicle Accident (Section B)</li>
             </ul>
           </div>
@@ -117,7 +117,7 @@ export default function DirectBillingPage() {
       <Section heading="WCB & MVA Direct Billing" subheading="Special coverage for workplace and motor vehicle injuries" center>
         <Prose>
           <p>
-            <strong>WorkSafeBC (WCB Alberta):</strong> We're experienced in WCB claims. We coordinate directly with WCB and your employer to manage your rehabilitation and return-to-work plan.
+            <strong>WCB-Alberta:</strong> We're experienced in WCB claims. We coordinate directly with WCB and your employer to manage your rehabilitation and return-to-work plan.
           </p>
           <p>
             <strong>Motor Vehicle Accidents (Section B):</strong> Alberta's Section B coverage supports MVA injury recovery. We guide you through the claims process and bill directly to the system.

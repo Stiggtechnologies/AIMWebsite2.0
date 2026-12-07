@@ -7,7 +7,7 @@ import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 
 export const metadata = {
   title: 'Athletic Performance Program | Alberta Injury Management',
-  description: 'Sport-specific rehabilitation and performance optimization for athletes. Expert injury prevention, recovery, and performance enhancement programs in Alberta.',
+  description: 'Sport-specific rehabilitation and performance goals for athletes. Injury prevention, recovery, and return-to-sport programs in Alberta.',
 };
 
 export default function AthleticProgramPage() {
@@ -20,7 +20,7 @@ export default function AthleticProgramPage() {
               Athletic Performance Program
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Sport-specific rehabilitation and performance optimization to keep you competing at your highest level.
+              Sport-specific rehabilitation and return-to-sport planning for athletes and active people.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Button
@@ -67,11 +67,11 @@ export default function AthleticProgramPage() {
             <Card>
               <CardHeader>
                 <Zap className="h-10 w-10 text-aim-teal mb-4" aria-hidden="true" />
-                <CardTitle>Rapid Recovery</CardTitle>
+                <CardTitle>Return to Sport</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Evidence-based protocols to minimize downtime and accelerate return to play.
+                  Evidence-informed protocols and a plan for getting back to training.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -79,11 +79,11 @@ export default function AthleticProgramPage() {
             <Card>
               <CardHeader>
                 <TrendingUp className="h-10 w-10 text-aim-teal mb-4" aria-hidden="true" />
-                <CardTitle>Performance Enhancement</CardTitle>
+                <CardTitle>Strength and Mobility</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Not just recovery - optimize strength, mobility, and athletic performance.
+                  Care can include strength, mobility, and sport-specific work alongside injury recovery.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -107,7 +107,7 @@ export default function AthleticProgramPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl lg:text-center">
             <h2 className="text-3xl font-bold tracking-tight text-aim-navy sm:text-4xl">
-              Sports & Conditions We Specialize In
+              Sports & Conditions We Commonly See
             </h2>
           </div>
 
@@ -217,7 +217,7 @@ export default function AthleticProgramPage() {
               Ready to Elevate Your Performance?
             </h2>
             <p className="mt-4 text-lg text-gray-300">
-              Get back in the game stronger and faster with expert athletic rehabilitation.
+              Work toward getting back in the game with athletic rehabilitation.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Button

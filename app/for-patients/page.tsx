@@ -64,7 +64,7 @@ export default function PatientsPage() {
           <div className="rounded-xl bg-white p-6">
             <h3 className="mb-3 text-lg font-semibold text-aim-navy">WCB Claims</h3>
             <p className="mb-4 text-aim-slate/85">
-              We specialize in WorkSafeBC rehabilitation and return-to-work support. We coordinate directly with your employer and insurance provider.
+              We provide WCB-Alberta rehabilitation and return-to-work support. We coordinate directly with your employer and insurance provider.
             </p>
             <Link href="/for-patients/wcb-claims" className="text-aim-teal hover:underline font-semibold">
               WCB Information →
@@ -111,7 +111,7 @@ export default function PatientsPage() {
           </Link>
           <Link href="/for-patients/wcb-claims" className="group rounded-lg border border-aim-divider-gray/40 bg-white p-5 transition hover:border-aim-teal/50 hover:shadow-md">
             <h4 className="font-semibold text-aim-navy group-hover:text-aim-teal">WCB Support</h4>
-            <p className="mt-1 text-sm text-aim-slate/70">WorkSafeBC rehabilitation & coordination</p>
+            <p className="mt-1 text-sm text-aim-slate/70">WCB-Alberta rehabilitation & coordination</p>
           </Link>
           <Link href="/for-patients/motor-vehicle-accidents" className="group rounded-lg border border-aim-divider-gray/40 bg-white p-5 transition hover:border-aim-teal/50 hover:shadow-md">
             <h4 className="font-semibold text-aim-navy group-hover:text-aim-teal">MVA Rehab</h4>

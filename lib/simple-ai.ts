@@ -19,10 +19,10 @@ const intentPatterns: IntentPattern[] = [
     patterns: [/\b(book|appointment|schedule|see someone)\b/i],
     intent: 'booking',
     responses: {
-      injured_worker: "I can help you book that now. This program is commonly used for situations like yours. We offer direct WCB billing and specialized return-to-work programs, subject to approval.",
-      mva: "I can help you book that now. This program is commonly used for situations like yours. We handle direct insurance billing and specialize in motor vehicle accident recovery, subject to approval.",
-      athlete: "I can help you book that now. Many people in similar situations start with this program. Our therapists specialize in athletic injuries and performance optimization.",
-      senior: "I can help you with that. Our team would confirm eligibility and next steps. Let me connect you with our team who specialize in senior care.",
+      injured_worker: "I can help you book that now. This program is commonly used for situations like yours. We offer direct WCB billing and return-to-work programs, subject to approval.",
+      mva: "I can help you book that now. This program is commonly used for situations like yours. We handle direct insurance billing and provide motor vehicle accident rehabilitation, subject to approval.",
+      athlete: "I can help you book that now. Many people in similar situations start with this program. Our physiotherapists see many athletic injuries and work on performance goals.",
+      senior: "I can help you with that. Our team would confirm eligibility and next steps. Let me connect you with our team, who work with many seniors.",
       employer: "I want to make sure this is handled properly. Let me connect you with our team who can discuss how we support workplace injury prevention programs.",
       insurer: "I want to make sure this is handled properly. Let me connect you with our team who can coordinate case management services and comprehensive reporting.",
       referral_partner: "Thank you for considering referring your patients to us. Let me connect you with our team to provide information about our referral process.",
@@ -39,7 +39,7 @@ const intentPatterns: IntentPattern[] = [
     patterns: [/\b(wcb|workers compensation|work injury|workplace injury)\b/i],
     intent: 'wcb_services',
     responses: {
-      default: "This program is commonly used for situations like yours. We specialize in WCB rehabilitation and return-to-work programs. Our services include direct WCB billing (subject to approval), functional capacity evaluations, and early intervention programs. Our team would confirm eligibility and next steps.",
+      default: "This program is commonly used for situations like yours. We provide WCB rehabilitation and return-to-work programs. Our services include direct WCB billing (subject to approval), functional capacity evaluations, and early intervention programs. Our team would confirm eligibility and next steps.",
     },
     actions: [
       { text: 'Learn About WCB Services', href: '/programs/wcb' },
@@ -61,7 +61,7 @@ const intentPatterns: IntentPattern[] = [
     patterns: [/\b(sport|athlete|athletic|performance|training)\b/i],
     intent: 'athletic_services',
     responses: {
-      default: "Our athletic program focuses on performance rehabilitation and injury prevention. We work with athletes at all levels to optimize performance and accelerate recovery from sports injuries.",
+      default: "Our athletic program focuses on performance rehabilitation and injury prevention. We work with athletes at all levels on performance goals and recovery from sports injuries.",
     },
     actions: [
       { text: 'Athletic Program', href: '/programs/athletic' },
@@ -72,7 +72,7 @@ const intentPatterns: IntentPattern[] = [
     patterns: [/\b(senior|elderly|fall|balance|mobility)\b/i],
     intent: 'senior_services',
     responses: {
-      default: "Our senior care program includes fall prevention, balance training, and mobility programs designed to help you maintain independence and quality of life. We specialize in age-related conditions and functional improvement.",
+      default: "Our senior care program includes fall prevention, balance training, and mobility programs designed to help you maintain independence and quality of life. We work with age-related conditions and functional improvement.",
     },
     actions: [
       { text: 'Senior Care Program', href: '/programs/senior' },

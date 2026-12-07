@@ -8,7 +8,7 @@ const SLUG = 'sports-injury-rehabilitation';
 
 export const metadata = buildMetadata({
   title: 'Sports Injury Rehabilitation',
-  description: 'Return-to-sport rehabilitation with objective testing and sport-specific programming. Get back to your game stronger and injury-proof.',
+  description: 'Return-to-sport rehabilitation with objective testing and sport-specific programming.',
   path: `/services/${SLUG}`,
 });
 

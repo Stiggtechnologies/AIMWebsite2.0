@@ -12,7 +12,7 @@ import { supabase } from '@/lib/supabase';
 
 export const metadata = {
   title: 'Return-to-Work Programs for Employers | Alberta Injury Management',
-  description: 'Employer-focused return-to-work programs designed to reduce downtime and risk.',
+  description: 'Employer-focused return-to-work programs, including modified-duty planning and coordination.',
 };
 
 async function getServiceReviews(serviceTag: string) {
@@ -31,7 +31,7 @@ export default async function ReturnToWorkPage() {
   const reviews = await getServiceReviews('return_to_work');
   const serviceSchema = generateServiceSchema(
     'Return-to-Work Programs',
-    'Employer-focused return-to-work programs designed to reduce downtime and risk. Partnering with employers to support safe, compliant workforce recovery.'
+    'Employer-focused return-to-work programs, including modified-duty planning and coordination. Partnering with employers on workforce recovery within the applicable program rules.'
   );
 
   const procedureSchema = generateTherapeuticProcedureSchema(
@@ -47,7 +47,7 @@ export default async function ReturnToWorkPage() {
     },
     {
       question: 'How do you work with employers?',
-      answer: 'We partner with employers to develop modified work plans, coordinate with WCB or insurers, and support gradual return-to-work transitions that reduce risk and downtime.',
+      answer: 'We partner with employers to develop modified work plans, coordinate with WCB or insurers, and support gradual return-to-work transitions.',
     },
     {
       question: 'What if an employee cannot return to their original job?',
@@ -169,7 +169,7 @@ export default async function ReturnToWorkPage() {
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Centralized case management ensuring consistent, quality outcomes.
+                  Centralized coordination of the return-to-work plan.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -252,9 +252,9 @@ export default async function ReturnToWorkPage() {
           <div className="mx-auto max-w-3xl">
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="item-1">
-                <AccordionTrigger>How do return-to-work programs reduce costs?</AccordionTrigger>
+                <AccordionTrigger>What does a return-to-work program include?</AccordionTrigger>
                 <AccordionContent>
-                  Structured RTW programs reduce downtime, minimize lost productivity, and lower WCB premiums by supporting safe, early return to modified duties. They also reduce the risk of reinjury and chronic disability.
+                  Plans can include modified duties, hours, and restrictions based on the worker's current abilities, plus coordination with WCB or the insurer. What is appropriate depends on the claim, the job, and the assessment.
                 </AccordionContent>
               </AccordionItem>
 
@@ -290,7 +290,7 @@ export default async function ReturnToWorkPage() {
               Partner With AIM for Workplace Recovery
             </h2>
             <p className="mt-4 text-lg text-gray-300">
-              Reduce downtime and support your workforce with structured return-to-work programs.
+              Talk with us about structured return-to-work programs for your workplace.
             </p>
             <div className="mt-10">
               <ServiceCTA

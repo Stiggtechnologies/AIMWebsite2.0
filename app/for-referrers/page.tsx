@@ -66,7 +66,7 @@ export default function ReferrersPage() {
         </div>
         <Prose>
           <p>
-            AIM does not represent a practitioner as a specialist unless the applicable regulator authorizes that designation. Manual osteopathic therapy is not presented as physician-provided osteopathic medicine.
+            AIM does not use restricted professional titles unless the applicable regulator authorizes that designation. Manual osteopathic therapy is not presented as physician-provided osteopathic medicine.
           </p>
         </Prose>
       </Section>
