@@ -216,7 +216,7 @@ export function AIIntakeConversation() {
           updateIntakeData('patient_data', 'first_name', names[0]);
           updateIntakeData('patient_data', 'last_name', names.slice(1).join(' '));
           setCurrentStep('patient_contact');
-          addMessage('assistant', `Thank you, ${names[0]}. What is the best phone number to reach you?`);
+          addMessage('assistant', `Thank you, ${names[0]}. What phone number should we use to reach you?`);
           await saveProgress();
         } else {
           addMessage('assistant', 'Please provide both your first and last name (e.g., "John Smith").');

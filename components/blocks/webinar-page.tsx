@@ -122,8 +122,8 @@ export function WebinarPage({ webinar }: { webinar: Webinar }) {
             </div>
             <p className="mt-3 text-aim-slate/85">
               This clinician-led video guide is scripted and heading into production. In the
-              meantime, our written guides cover the same ground, and our clinicians are the fastest
-              path to a personalized plan.
+              meantime, our written guides cover the same ground, and you can book an assessment
+              with our clinicians for a personalized plan.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link

@@ -108,7 +108,7 @@ export default async function AboutPage() {
                     We took time to think before responding to this review. It is never positive to respond from a defensive posture. We fully respect your right to comment and review our services, and we thank you for making this post because it humbles our team and helps us realize we are not all things for all people.
                   </p>
                   <p className="text-gray-700 leading-relaxed mt-4">
-                    On behalf of our team, we apologize for the experience that triggered this response. We are measured in our approach and always committed to improvement. We wish you the best with your next healthcare team and hope they will be able to meet your needs.
+                    On behalf of our team, we apologize for the experience that triggered this response. We are measured in our approach and always committed to improvement. We wish you well with your next healthcare team and hope they will be able to meet your needs.
                   </p>
                 </div>
               </CardContent>

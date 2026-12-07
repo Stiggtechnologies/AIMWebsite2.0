@@ -20,9 +20,9 @@ export default function WCBProgramPage() {
               WCB Rehabilitation Program
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Get back to work safely and effectively with Alberta's trusted WCB rehabilitation partner.
+              WCB-Alberta rehabilitation and return-to-work support for injured workers and employers.
             </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-6">
               <Button
                 asChild
                 size="lg"
@@ -193,7 +193,7 @@ export default function WCBProgramPage() {
             <p className="mt-4 text-lg text-gray-300">
               Complete your intake form or book your initial assessment today.
             </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-6">
               <Button
                 asChild
                 size="lg"

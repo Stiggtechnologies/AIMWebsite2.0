@@ -414,66 +414,68 @@ export default function AIMPerformanceSouthCommonPage() {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-aim-navy/95 text-white backdrop-blur supports-[backdrop-filter]:bg-aim-navy/85">
         <nav
           aria-label="AIM Performance South Common"
-          className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
+          className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8"
         >
-          <Link
-            href={PAGE_PATH}
-            className="group flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-aim-teal focus:ring-offset-2 focus:ring-offset-aim-navy"
-          >
-            <span
-              aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-aim-teal to-aim-cta-primary shadow-lg"
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <Link
+              href={PAGE_PATH}
+              className="group flex min-w-0 items-center gap-3 focus:outline-none focus:ring-2 focus:ring-aim-teal focus:ring-offset-2 focus:ring-offset-aim-navy"
             >
-              <Zap className="h-5 w-5 text-white" />
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="text-base font-bold tracking-tight sm:text-lg">
-                AIM Performance
+              <span
+                aria-hidden="true"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-aim-teal to-aim-cta-primary shadow-lg"
+              >
+                <Zap className="h-5 w-5 text-white" />
               </span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-aim-steel-blue/80 sm:text-xs">
-                by Alberta Injury Management
+              <span className="flex min-w-0 flex-col leading-tight">
+                <span className="text-sm font-bold tracking-tight sm:text-lg">
+                  AIM Performance
+                </span>
+                <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-aim-steel-blue/80 sm:text-xs sm:tracking-[0.15em]">
+                  by Alberta Injury Management
+                </span>
               </span>
-            </span>
-          </Link>
+            </Link>
 
-          <ul className="hidden items-center gap-7 lg:flex">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <a
+                href={`tel:${CONTACT.phoneTel}`}
+                data-tracking-event="aim_phone_click"
+                data-cta-id="header-phone"
+                className="hidden items-center gap-2 rounded-lg border border-white/20 px-3 py-2 text-sm font-medium text-white/90 transition hover:border-aim-teal hover:text-aim-teal md:inline-flex"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                Call AIM Performance
+              </a>
+              <a
+                href="#lead-form"
+                data-tracking-event="aim_cta_click"
+                data-cta-id="header-founder-access"
+                className="inline-flex items-center gap-2 rounded-lg bg-aim-teal px-3 py-2 text-xs font-semibold text-white shadow transition hover:bg-aim-teal/90 focus:outline-none focus:ring-2 focus:ring-aim-teal focus:ring-offset-2 focus:ring-offset-aim-navy sm:px-4 sm:text-sm"
+              >
+                Join Founder Access
+              </a>
+            </div>
+          </div>
+
+          <ul className="mt-2 hidden flex-wrap items-center justify-center gap-x-5 gap-y-1 lg:flex">
             {PAGE_NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-medium text-white/85 transition hover:text-aim-teal"
+                  className="text-sm font-medium text-white/85 transition hover:text-aim-teal whitespace-nowrap"
                 >
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
-
-          <div className="flex items-center gap-2 sm:gap-3">
-            <a
-              href={`tel:${CONTACT.phoneTel}`}
-              data-tracking-event="aim_phone_click"
-              data-cta-id="header-phone"
-              className="hidden items-center gap-2 rounded-lg border border-white/20 px-3 py-2 text-sm font-medium text-white/90 transition hover:border-aim-teal hover:text-aim-teal sm:inline-flex"
-            >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              Call AIM Performance
-            </a>
-            <a
-              href="#lead-form"
-              data-tracking-event="aim_cta_click"
-              data-cta-id="header-founder-access"
-              className="inline-flex items-center gap-2 rounded-lg bg-aim-teal px-4 py-2 text-sm font-semibold text-white shadow transition hover:bg-aim-teal/90 focus:outline-none focus:ring-2 focus:ring-aim-teal focus:ring-offset-2 focus:ring-offset-aim-navy"
-            >
-              Join Founder Access
-            </a>
-          </div>
         </nav>
-        {/* Mobile sub-nav: horizontal scrollable section chips, hidden on lg+ */}
-        <div className="border-t border-white/5 lg:hidden">
+        {/* Mobile sub-nav: section chips scroll inside the bar, hidden on lg+ */}
+        <div className="max-w-full overflow-hidden border-t border-white/5 lg:hidden">
           <ul
             aria-label="Page sections"
-            className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
+            className="flex max-w-full gap-2 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
           >
             {PAGE_NAV_LINKS.map((link) => (
               <li key={link.href} className="flex-shrink-0">
@@ -597,7 +599,7 @@ export default function AIMPerformanceSouthCommonPage() {
                     Inside Evolve Strength
                   </p>
                   <p className="mt-3 text-xl font-semibold leading-snug">
-                    Move Better. <span className="text-aim-teal">Recover Stronger.</span> Stay Active.
+                    Move well. <span className="text-aim-teal">Recover.</span> Stay active.
                   </p>
                 </div>
 
