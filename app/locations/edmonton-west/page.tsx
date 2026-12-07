@@ -50,7 +50,7 @@ export default function EdmontonWestLocationPage() {
               AIM Performance West
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Your trusted partner for physiotherapy and injury management in West Edmonton.
+              Physiotherapy and injury management at AIM Performance West in Edmonton.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <Button asChild size="lg" className="bg-aim-cta-primary hover:bg-aim-cta-primary/90 w-full sm:w-auto">

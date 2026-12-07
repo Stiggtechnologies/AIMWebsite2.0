@@ -115,7 +115,7 @@ export const conditions: Condition[] = [
     howAimHelps: 'Certified concussion care including vestibular-ocular rehab, cervical treatment, graded exercise, and return-to-learn/work/sport planning.',
     relatedServices: ['concussion-rehabilitation', 'vestibular-rehabilitation', 'mva-rehabilitation'],
     faqs: [
-      { q: 'Should I just rest after a concussion?', a: 'Brief rest (24–48 hours) then gradual return to activity is current best practice. Prolonged rest often prolongs recovery.' },
+      { q: 'Should I just rest after a concussion?', a: 'Brief rest (24–48 hours) then gradual return to activity is the current recommendation. Prolonged rest often prolongs recovery.' },
     ],
   },
   {

@@ -104,7 +104,7 @@ export default async function ReturnToWorkPage() {
             <ul className="space-y-4">
               {[
                 'Employers and HR teams',
-                'Safety and operations leaders',
+                'Safety and operations managers',
                 'Insurers and case managers',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
@@ -228,10 +228,10 @@ export default async function ReturnToWorkPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tight text-aim-navy sm:text-4xl">
-              Trusted by Employers & Injured Workers
+              For Employers & Injured Workers
             </h2>
             <p className="mt-4 text-lg text-aim-slate">
-              See what makes our return-to-work programs effective.
+              What a return-to-work program includes.
             </p>
           </div>
           <ReviewBlock

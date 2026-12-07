@@ -15,7 +15,7 @@ export default function PartnershipsPage() {
     <>
       <HeroBlock
         headline="Partnerships & Growth Opportunities"
-        subheadline="Join us in building Alberta's leading integrated rehabilitation platform."
+        subheadline="Partnership opportunities with Alberta Injury Management, a physiotherapy and rehabilitation clinic in Edmonton."
         primaryCta={{ label: 'Explore Partnership', href: '#clinic-partnership-inquiry' }}
         secondaryCta={{ label: 'Contact Us', href: '/contact' }}
       />
@@ -76,7 +76,7 @@ export default function PartnershipsPage() {
         <FeatureList
           items={[
             'Growing market presence across Alberta',
-            'Experienced clinical leadership and multidisciplinary team',
+            'A multidisciplinary clinical team',
             'Strong relationships with employers, referrers, and payers',
             'Commitment to clinical excellence and innovation',
             'Modern infrastructure and technology platform',
