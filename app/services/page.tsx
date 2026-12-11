@@ -13,6 +13,12 @@ export const metadata = buildMetadata({
 
 const routeOnlyServices = [
   {
+    slug: 'cognitive-functional-therapy',
+    name: 'Cognitive Functional Therapy (CFT)',
+    shortDescription:
+      'Physiotherapist-led care for persistent back pain and other long-lasting musculoskeletal pain.',
+  },
+  {
     slug: 'functional-capacity-evaluations',
     name: 'Functional Capacity Evaluations',
     shortDescription:
