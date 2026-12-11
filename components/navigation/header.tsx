@@ -19,8 +19,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-aim-divider-gray bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-x-6 p-4 lg:px-8" aria-label="Global navigation">
-        <div className="flex flex-shrink-0">
+      <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Global navigation">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-3">
+        <div className="flex shrink-0">
           <Link href="/" className="-m-1.5 p-1.5 focus:outline-none focus:ring-2 focus:ring-aim-teal focus:ring-offset-2 rounded">
             <span className="sr-only">Alberta Injury Management</span>
             <Image
@@ -45,7 +46,30 @@ export function Header() {
           </button>
         </div>
 
-        <div className="hidden lg:flex lg:flex-1 lg:items-center lg:gap-x-5 xl:gap-x-6">
+        <div className="hidden shrink-0 lg:flex lg:items-center lg:justify-end lg:gap-x-2 xl:gap-x-3">
+          <Button
+            variant="outline"
+            size="sm"
+            asChild
+            className="border-aim-navy text-aim-navy hover:bg-aim-steel-blue whitespace-nowrap"
+          >
+            <Link href={`tel:${CENTRAL_PHONE_TEL}`} className="flex items-center gap-1">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">Call us at </span>
+              {CENTRAL_PHONE_DISPLAY}
+            </Link>
+          </Button>
+          <Button
+            size="sm"
+            asChild
+            className="bg-aim-cta-primary hover:bg-aim-cta-primary/90 text-white whitespace-nowrap"
+          >
+            <Link href="/book">Book Appointment</Link>
+          </Button>
+        </div>
+        </div>
+
+        <div className="hidden border-t border-aim-divider-gray/80 py-2 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-x-3 lg:gap-y-1 xl:gap-x-4">
           <Link
             href="/get-care"
             className="text-sm font-medium leading-6 text-aim-slate hover:text-aim-teal transition-colors whitespace-nowrap"
@@ -210,27 +234,6 @@ export function Header() {
           </Link>
         </div>
 
-        <div className="hidden lg:flex lg:items-center lg:justify-end lg:gap-x-3 lg:ml-6">
-          <Button
-            variant="outline"
-            size="sm"
-            asChild
-            className="border-aim-navy text-aim-navy hover:bg-aim-steel-blue whitespace-nowrap"
-          >
-            <Link href={`tel:${CENTRAL_PHONE_TEL}`} className="flex items-center gap-1">
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              <span className="sr-only">Call us at </span>
-              {CENTRAL_PHONE_DISPLAY}
-            </Link>
-          </Button>
-          <Button
-            size="sm"
-            asChild
-            className="bg-aim-cta-primary hover:bg-aim-cta-primary/90 text-white whitespace-nowrap"
-          >
-            <Link href="/book">Book Appointment</Link>
-          </Button>
-        </div>
       </nav>
 
       {mobileMenuOpen && (

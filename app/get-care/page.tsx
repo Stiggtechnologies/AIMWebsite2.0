@@ -4,7 +4,7 @@ import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 
 export const metadata = {
   title: 'How to Get Care | Alberta Injury Management',
-  description: 'Learn how to access expert physiotherapy and rehabilitation services at AIM. Simple steps to start your recovery journey.',
+  description: 'Learn how to access physiotherapy and rehabilitation services at AIM. Simple steps to start your recovery journey.',
 };
 
 export default function GetCarePage() {
@@ -83,7 +83,7 @@ export default function GetCarePage() {
               <div>
                 <h2 className="text-2xl font-bold text-aim-navy mb-3">Begin Treatment</h2>
                 <p className="text-aim-slate">
-                  Start your evidence-based rehabilitation program with regular progress tracking and adjustments to ensure optimal outcomes.
+                  Start your evidence-informed rehabilitation program, with regular progress reviews and adjustments as your goals change.
                 </p>
               </div>
             </div>

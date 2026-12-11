@@ -43,11 +43,11 @@ export default async function PerformanceRehabilitationPage() {
   const faqSchema = generateFAQPageSchema([
     {
       question: 'Is this only for elite athletes?',
-      answer: 'No. Our performance rehabilitation is for anyone who wants to return to activity stronger than before their injury, whether you\'re a competitive athlete, weekend warrior, or active individual.',
+      answer: 'No. Performance rehabilitation is for competitive athletes, weekend athletes, and other active people who want to return to their activity.',
     },
     {
       question: 'How is performance rehab different from regular physiotherapy?',
-      answer: 'Performance rehab integrates athletic training principles into rehabilitation. We focus not just on healing, but on improving strength, power, speed, and movement quality.',
+      answer: 'Performance rehab integrates athletic training principles into rehabilitation. Care can include work on strength, power, speed, and movement quality alongside injury recovery.',
     },
     {
       question: 'Can you work with my coach or trainer?',
@@ -145,7 +145,7 @@ export default async function PerformanceRehabilitationPage() {
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Focus on movement quality, biomechanics, and performance optimization.
+                  Movement quality, biomechanics, and the demands of the person's sport.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -153,11 +153,11 @@ export default async function PerformanceRehabilitationPage() {
             <Card>
               <CardHeader>
                 <TrendingUp className="h-10 w-10 text-aim-teal mb-4" aria-hidden="true" />
-                <CardTitle>Outcome-Driven</CardTitle>
+                <CardTitle>Progress Reviews</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Progressive programs with measurable performance metrics and clear milestones.
+                  Programs with clear milestones that are reviewed as you go.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -277,11 +277,11 @@ export default async function PerformanceRehabilitationPage() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Movement Specialists</CardTitle>
+                  <CardTitle>Movement-Focused Care</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-aim-slate">
-                    Our team specializes in movement analysis, biomechanics, and sport-specific rehabilitation. We understand the demands of athletic performance.
+                    Preferred areas of practice for our team include movement analysis, biomechanics, and sport-specific rehabilitation. We understand the demands of athletic performance.
                   </p>
                 </CardContent>
               </Card>
@@ -292,7 +292,7 @@ export default async function PerformanceRehabilitationPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-aim-slate">
-                    We don't just treat injuries—we optimize movement quality, address biomechanical issues, and help athletes return stronger and more resilient.
+                    Care can include movement quality, biomechanics, and sport-specific work alongside injury recovery.
                   </p>
                 </CardContent>
               </Card>
@@ -308,7 +308,7 @@ export default async function PerformanceRehabilitationPage() {
               What Athletes Say
             </h2>
             <p className="mt-4 text-lg text-aim-slate">
-              Real experiences from athletes who got back to their sport stronger.
+              Reviews from athletes who have used this service.
             </p>
           </div>
           <ReviewBlock
@@ -345,14 +345,14 @@ export default async function PerformanceRehabilitationPage() {
               <AccordionItem value="item-3">
                 <AccordionTrigger>What's the difference between regular physio and performance rehab?</AccordionTrigger>
                 <AccordionContent>
-                  Performance rehab focuses specifically on returning athletes to sport at their previous or higher level. It emphasizes movement quality, sport-specific demands, and performance optimization beyond just injury recovery.
+                  Performance rehab includes movement quality, sport-specific demands, and strength work alongside injury recovery. The plan is based on your sport and your assessment.
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="item-4">
-                <AccordionTrigger>Can I see a performance specialist for injury prevention?</AccordionTrigger>
+                <AccordionTrigger>Can I book a performance physiotherapy visit for injury prevention?</AccordionTrigger>
                 <AccordionContent>
-                  Yes. We provide movement assessments and injury prevention programs for athletes looking to optimize performance and reduce injury risk, even without a current injury.
+                  Yes. Movement assessments and injury-prevention visits are available for athletes who do not have a current injury.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

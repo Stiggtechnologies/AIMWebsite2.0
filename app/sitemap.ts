@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '',
     '/about',
+    '/our-team',
     '/persistent-pain-physiotherapy',
     '/services',
     '/locations',

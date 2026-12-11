@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Calendar, Clock, MapPin, Phone, AlertCircle } from 'lucide-react';
+import { Calendar, CalendarCheck, Clock, MapPin, Phone, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -11,6 +11,11 @@ import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 import { supabase } from '@/lib/supabase';
 import { useTracking } from '@/components/providers/tracking-provider';
 import { SERVICE_BOOKING_RULES, canSelfBook, getBookingRestrictionMessage, type ServiceSlug } from '@/lib/config';
+
+// Existing patients book online in Practice Perfect (clinic 662). This is the same
+// link the old albertainjurymanagement.ca site used before it was redirected here.
+const RETURNING_PATIENT_BOOKING_URL =
+  'https://app.practiceperfectemr.com/onlinebooking/662/#/landing/albertainjurymanagement';
 
 interface Location {
   id: string;
@@ -85,7 +90,7 @@ export default function BookPage() {
               Book Your Appointment
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Get expert care when you need it. Most appointments available within 24-48 hours.
+              Get care when you need it. Most appointments available within 24-48 hours.
             </p>
           </div>
         </div>
@@ -117,7 +122,7 @@ export default function BookPage() {
             )}
           </div>
 
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             <Card className="flex flex-col">
               <CardHeader>
                 <Phone className="h-10 w-10 text-aim-teal mb-4" />
@@ -142,10 +147,29 @@ export default function BookPage() {
             {!showBookingRestriction && (
               <Card className="flex flex-col">
                 <CardHeader>
-                  <Calendar className="h-10 w-10 text-aim-teal mb-4" />
-                  <CardTitle>Complete Intake First</CardTitle>
+                  <CalendarCheck className="h-10 w-10 text-aim-teal mb-4" />
+                  <CardTitle>Returning Patient? Book Online</CardTitle>
                   <CardDescription>
-                    For faster processing, complete your intake form before booking. We'll have everything ready for your first visit.
+                    Already been seen at AIM? Book your next visit online. No new intake form needed.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex-1 flex flex-col justify-end">
+                  <Button asChild size="lg" className="w-full bg-aim-navy hover:bg-aim-navy/90">
+                    <a href={RETURNING_PATIENT_BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                      Book Online
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
+
+            {!showBookingRestriction && (
+              <Card className="flex flex-col">
+                <CardHeader>
+                  <Calendar className="h-10 w-10 text-aim-teal mb-4" />
+                  <CardTitle>New Patient? Complete Intake First</CardTitle>
+                  <CardDescription>
+                    New to AIM? Complete your intake form before your first visit so we have everything ready.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex-1 flex flex-col justify-end">
@@ -162,7 +186,7 @@ export default function BookPage() {
                   <Calendar className="h-10 w-10 text-aim-teal mb-4" />
                   <CardTitle>Employer or Case Manager Inquiry</CardTitle>
                   <CardDescription>
-                    If you're an employer or case manager, use our specialized contact form to coordinate services.
+                    If you're an employer or case manager, use our employer and case manager contact form to coordinate services.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex-1 flex flex-col justify-end">

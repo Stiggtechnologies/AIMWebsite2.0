@@ -13,7 +13,7 @@ import { supabase } from '@/lib/supabase';
 
 export const metadata = {
   title: 'WCB Physiotherapy & Rehabilitation | Alberta Injury Management',
-  description: 'Specialized WCB rehabilitation supporting injured workers, employers, and insurers across Alberta.',
+  description: 'WCB rehabilitation supporting injured workers, employers, and insurers across Alberta.',
 };
 
 async function getServiceReviews(serviceTag: string) {
@@ -32,7 +32,7 @@ export default async function WCBRehabilitationPage() {
   const reviews = await getServiceReviews('wcb_rehabilitation');
   const serviceSchema = generateServiceSchema(
     'WCB Rehabilitation',
-    'Specialized WCB rehabilitation supporting injured workers, employers, and insurers across Alberta. Coordinated care for safe, sustainable return to work.'
+    'WCB rehabilitation supporting injured workers, employers, and insurers across Alberta. Coordinated care for safe, sustainable return to work.'
   );
 
   const procedureSchema = generateTherapeuticProcedureSchema(
@@ -55,8 +55,8 @@ export default async function WCBRehabilitationPage() {
       answer: 'Yes. Employer coordination is a core part of WCB rehabilitation. We develop modified work plans and support gradual return-to-work transitions.',
     },
     {
-      question: 'What if I need specialist consultation?',
-      answer: 'We coordinate referrals when specialist input is needed and continue supporting your rehabilitation throughout the process.',
+      question: 'What if I need a medical consultation?',
+      answer: 'We coordinate referrals when physician or surgeon input is needed and continue supporting your rehabilitation throughout the process.',
     },
   ]);
 
@@ -158,11 +158,11 @@ export default async function WCBRehabilitationPage() {
             <Card>
               <CardHeader>
                 <CheckCircle className="h-10 w-10 text-aim-teal mb-4" aria-hidden="true" />
-                <CardTitle>Outcome-Based</CardTitle>
+                <CardTitle>Goal-Focused</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Focus on measurable progress and functional improvements at every stage.
+                  Clear goals and regular progress reviews at every stage.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -273,9 +273,9 @@ export default async function WCBRehabilitationPage() {
               </AccordionItem>
 
               <AccordionItem value="item-4">
-                <AccordionTrigger>What if I need specialist consultation?</AccordionTrigger>
+                <AccordionTrigger>What if I need a medical consultation?</AccordionTrigger>
                 <AccordionContent>
-                  We coordinate referrals when specialist input is needed and continue supporting your rehabilitation throughout the process.
+                  We coordinate referrals when physician or surgeon input is needed and continue supporting your rehabilitation throughout the process.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

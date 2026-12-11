@@ -301,7 +301,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         kind: "p",
-        text: "If your symptoms are more severe or don't fit the protocols, your treating clinician can request additional treatment beyond the standard funding window — this often involves an injury management consultation with a physician or specialist."
+        text: "If your symptoms are more severe or don't fit the protocols, your treating clinician can request additional treatment beyond the standard funding window — this often involves an injury management consultation with a physician."
       },
       {
         kind: "h2",
@@ -320,7 +320,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           "Insurer billing — direct billed wherever the auto insurer permits",
           "DTPR documentation and category assessment",
-          "Coordination with your family physician and any specialists involved",
+          "Coordination with your family physician and any other health professionals involved",
           "Communication with your adjuster about progress and treatment plans",
           "Referral within AIM to massage, chiro, vestibular, or concussion rehab where indicated"
         ]
@@ -472,7 +472,7 @@ export const blogPosts: BlogPost[] = [
         kind: "ul",
         items: [
           "**Insurance info** — card, member ID, plan and group number, date of birth.",
-          "**Imaging or reports** — anything from your physician or specialist that's relevant.",
+          "**Imaging or reports** — anything from your physician or surgeon that's relevant.",
           "**A short symptom timeline** — when symptoms started, what's helped, what's made it worse.",
           "**What success looks like** — one or two specific things you'd like to do again."
         ]
@@ -1078,7 +1078,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         kind: "p",
-        text: "Your insurance card or member ID, plan and group number, date of birth, and any relevant imaging or specialist reports."
+        text: "Your insurance card or member ID, plan and group number, date of birth, and any relevant imaging or medical reports."
       }
     ]
   }

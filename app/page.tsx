@@ -32,9 +32,9 @@ export default async function Home() {
               Get Back to What Matters Most
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Expert injury management and physiotherapy in Alberta. Outcome-based care that gets you back to work, sport, and life faster.
+              Physiotherapy and injury management in Edmonton. Goal-focused care to help you return to work, sport and daily life.
             </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-6">
               <Button
                 asChild
                 size="lg"
@@ -78,7 +78,7 @@ export default async function Home() {
               Find the Right Care for You
             </h2>
             <p className="mt-4 text-lg text-aim-slate">
-              We specialize in outcome-based rehabilitation for work injuries, motor vehicle accidents, athletic performance, and more.
+              Our preferred areas of practice include rehabilitation for work injuries, motor vehicle injuries, sport, and more.
             </p>
           </div>
 
@@ -94,7 +94,7 @@ export default async function Home() {
             />
             <PersonaCTACard
               title="Motor Vehicle Accident"
-              description="Comprehensive MVA recovery with direct insurance billing. Expert care for whiplash, soft tissue injuries, and more."
+              description="Comprehensive MVA recovery with direct insurance billing. Care for whiplash, soft tissue injuries, and more."
               icon={Car}
               ctaText="Start MVA Recovery"
               ctaHref="/programs/mva"
@@ -103,9 +103,9 @@ export default async function Home() {
             />
             <PersonaCTACard
               title="Athletes & Active Individuals"
-              description="Performance rehabilitation and injury prevention to keep you competing at your highest level."
+              description="Performance rehabilitation and injury prevention for athletes and active people."
               icon={Trophy}
-              ctaText="Optimize Performance"
+              ctaText="Athletic Care"
               ctaHref="/programs/athletic"
               ctaId="homepage-athletic"
               variant="primary"
@@ -130,7 +130,7 @@ export default async function Home() {
             />
             <PersonaCTACard
               title="Insurance Providers"
-              description="Trusted partner for case management, functional capacity evaluations, and outcome reporting."
+              description="Case management, functional capacity evaluations, and progress reporting."
               icon={Shield}
               ctaText="Learn More"
               ctaHref="/insurers"
@@ -148,7 +148,7 @@ export default async function Home() {
               Why Choose AIM
             </h2>
             <p className="mt-4 text-lg text-aim-slate">
-              Outcome-based care backed by evidence and powered by expertise.
+              Evidence-informed care with clear goals and regular progress reviews.
             </p>
           </div>
 
@@ -161,7 +161,7 @@ export default async function Home() {
                 </dt>
                 <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-aim-slate">
                   <p className="flex-auto">
-                    Latest research-backed techniques combined with personalized care plans for optimal outcomes.
+                    Research-informed techniques combined with a care plan built around your goals.
                   </p>
                 </dd>
               </div>
@@ -183,29 +183,29 @@ export default async function Home() {
                 </dt>
                 <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-aim-slate">
                   <p className="flex-auto">
-                    Quick appointment booking and early intervention to accelerate your recovery timeline.
+                    Appointments are often available within a day or two, so care can start early.
                   </p>
                 </dd>
               </div>
               <div className="flex flex-col">
                 <dt className="flex items-center gap-x-3 text-base font-semibold leading-7 text-aim-navy">
                   <CheckCircle className="h-5 w-5 flex-none text-aim-teal" aria-hidden="true" />
-                  Specialized Practitioners
+                  Experienced Practitioners
                 </dt>
                 <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-aim-slate">
                   <p className="flex-auto">
-                    Expert physiotherapists with specialized training in work injuries, MVA, and sports rehabilitation.
+                    Physiotherapists with additional training in work injury, motor vehicle injury and sports rehabilitation.
                   </p>
                 </dd>
               </div>
               <div className="flex flex-col">
                 <dt className="flex items-center gap-x-3 text-base font-semibold leading-7 text-aim-navy">
                   <CheckCircle className="h-5 w-5 flex-none text-aim-teal" aria-hidden="true" />
-                  Outcome-Focused Approach
+                  Clear Goals
                 </dt>
                 <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-aim-slate">
                   <p className="flex-auto">
-                    Clear goals, measurable progress, and accountability every step of your recovery journey.
+                    Clear goals and regular progress reviews through your recovery.
                   </p>
                 </dd>
               </div>
@@ -234,7 +234,7 @@ export default async function Home() {
             <p className="mt-4 text-lg text-aim-slate">
               Book your assessment today or speak with our team to find the right program for you.
             </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-6">
               <Button
                 asChild
                 size="lg"

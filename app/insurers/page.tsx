@@ -4,7 +4,7 @@ import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 
 export const metadata = {
   title: 'For Insurance Providers | Alberta Injury Management',
-  description: 'Trusted rehabilitation partner for insurance providers. Quality care, comprehensive reporting, and proven outcomes.',
+  description: 'Rehabilitation and case management for insurance providers, with clinical reporting and progress reviews.',
 };
 
 export default function InsurersPage() {
@@ -17,7 +17,7 @@ export default function InsurersPage() {
               Insurance Provider Services
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Your trusted partner for quality rehabilitation and case management.
+              Rehabilitation and case management for insurance providers, with clinical reporting.
             </p>
             <div className="mt-10">
               <Button asChild size="lg" className="bg-aim-cta-primary hover:bg-aim-cta-primary/90">
@@ -35,7 +35,7 @@ export default function InsurersPage() {
               Why Partner With AIM
             </h2>
             <p className="text-lg text-aim-slate">
-              We provide comprehensive rehabilitation services with transparent communication and measurable outcomes. Our evidence-based approach ensures efficient recovery and effective case resolution.
+              We provide rehabilitation services with written clinical reporting and regular progress reviews. Plans are based on the assessment and the requirements of the claim.
             </p>
           </div>
         </div>

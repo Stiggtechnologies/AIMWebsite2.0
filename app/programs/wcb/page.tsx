@@ -7,7 +7,7 @@ import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 
 export const metadata = {
   title: 'WCB Rehabilitation Program | Alberta Injury Management',
-  description: 'Expert WCB rehabilitation and return-to-work programs in Alberta. Direct billing, outcome-based treatment, and employer coordination for workplace injuries.',
+  description: 'WCB rehabilitation and return-to-work programs in Alberta. Direct billing, goal-focused treatment, and employer coordination for workplace injuries.',
 };
 
 export default function WCBProgramPage() {
@@ -20,9 +20,9 @@ export default function WCBProgramPage() {
               WCB Rehabilitation Program
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Get back to work safely and effectively with Alberta's trusted WCB rehabilitation partner.
+              WCB-Alberta rehabilitation and return-to-work support for injured workers and employers.
             </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-6">
               <Button
                 asChild
                 size="lg"
@@ -91,11 +91,11 @@ export default function WCBProgramPage() {
             <Card>
               <CardHeader>
                 <CheckCircle className="h-10 w-10 text-aim-teal mb-4" aria-hidden="true" />
-                <CardTitle>Proven Outcomes</CardTitle>
+                <CardTitle>Progress Reviews</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Evidence-based treatment with measurable progress tracking and accountability.
+                  Evidence-informed treatment with regular progress reviews.
                 </CardDescription>
               </CardContent>
             </Card>
@@ -167,9 +167,9 @@ export default function WCBProgramPage() {
               </AccordionItem>
 
               <AccordionItem value="item-4">
-                <AccordionTrigger>What if I need to see a specialist?</AccordionTrigger>
+                <AccordionTrigger>What if I need to see a physician or surgeon?</AccordionTrigger>
                 <AccordionContent>
-                  If specialist consultation is needed, we'll coordinate referrals and continue supporting your rehabilitation throughout the process. We work collaboratively with orthopedic surgeons, pain specialists, and other healthcare providers.
+                  If a medical consultation is needed, we'll coordinate referrals and continue supporting your rehabilitation throughout the process. We work collaboratively with physicians, surgeons, and other healthcare providers.
                 </AccordionContent>
               </AccordionItem>
 
@@ -193,7 +193,7 @@ export default function WCBProgramPage() {
             <p className="mt-4 text-lg text-gray-300">
               Complete your intake form or book your initial assessment today.
             </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-6">
               <Button
                 asChild
                 size="lg"

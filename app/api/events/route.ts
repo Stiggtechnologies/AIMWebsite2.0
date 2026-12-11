@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { createServerSupabaseClient } from '@/lib/supabase';
 import { aimOS, AIMOSEvent } from '@/lib/aim-os';
 import { checkRateLimit, getRateLimitHeaders } from '@/lib/rate-limiter';
 import { DEFAULT_LOCATION } from '@/lib/config';
@@ -30,6 +30,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // public.events allows insert and select for service_role only. Migration
+    // 20260127091906 dropped the anon insert policy, so the anon client cannot
+    // write this table. Same server client as /api/booking/confirm and
+    // /api/intake/save.
+    const supabase = createServerSupabaseClient();
     const { error } = await supabase.from('events').insert({
       session_id,
       event_type,

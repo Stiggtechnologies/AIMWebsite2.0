@@ -7,7 +7,7 @@ import { generateMedicalBusinessSchema, injectSchema } from '@/lib/schema';
 
 export const metadata = {
   title: 'AIM Performance West - Edmonton | Alberta Injury Management',
-  description: 'AIM Performance West in Edmonton. Expert physiotherapy, WCB rehabilitation, and injury management services. Book your appointment today.',
+  description: 'AIM Performance West in Edmonton. Physiotherapy, WCB rehabilitation, and injury management services. Book your appointment today.',
 };
 
 export default function EdmontonWestLocationPage() {
@@ -32,7 +32,7 @@ export default function EdmontonWestLocationPage() {
   };
 
   const schema = generateMedicalBusinessSchema(location, {
-    description: 'Expert physiotherapy and injury management in West Edmonton',
+    description: 'Physiotherapy and injury management in West Edmonton',
     services: ['Physiotherapy', 'WCB Rehabilitation', 'MVA Recovery', 'Sports Rehabilitation'],
   });
 
@@ -50,7 +50,7 @@ export default function EdmontonWestLocationPage() {
               AIM Performance West
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Your trusted partner for physiotherapy and injury management in West Edmonton.
+              Physiotherapy and injury management at AIM Performance West in Edmonton.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <Button asChild size="lg" className="bg-aim-cta-primary hover:bg-aim-cta-primary/90 w-full sm:w-auto">

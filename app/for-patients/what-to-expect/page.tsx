@@ -86,7 +86,7 @@ export default function WhatToExpectPage() {
             <strong>Treatment Plan Review:</strong> We'll provide you with a written treatment plan detailing the frequency and duration of your recommended treatment.
           </p>
           <p>
-            <strong>Home Exercise Program:</strong> Most patients receive exercises to perform at home between appointments. These are critical to your recovery and help you progress faster.
+            <strong>Home Exercise Program:</strong> Most patients receive exercises to perform at home between appointments. These are an important part of your plan between visits.
           </p>
           <p>
             <strong>Progress Tracking:</strong> We track your progress at every visit with measurements and functional tests. This helps us adjust your treatment to keep you improving.

@@ -96,7 +96,7 @@ export const conditions: Condition[] = [
     slug: 'whiplash',
     name: 'Whiplash',
     shortDescription: 'Neck injury after motor vehicle collision — covered under Alberta Section B.',
-    whatItIs: 'Whiplash-associated disorder (WAD) occurs when the neck rapidly accelerates and decelerates, commonly in a rear-end collision. Early active rehab is the best evidence-based treatment.',
+    whatItIs: 'Whiplash-associated disorder (WAD) occurs when the neck rapidly accelerates and decelerates, commonly in a rear-end collision. Early active rehabilitation is supported by current evidence.',
     commonCauses: ['Motor vehicle collisions', 'Contact sports', 'Falls with neck impact'],
     symptoms: ['Neck pain and stiffness', 'Headaches', 'Shoulder and upper back pain', 'Dizziness', 'Concentration or memory issues'],
     howAimHelps: 'Early, active, evidence-based whiplash care — including concussion screening. We handle direct billing under Section B so you focus on recovery.',
@@ -115,7 +115,7 @@ export const conditions: Condition[] = [
     howAimHelps: 'Certified concussion care including vestibular-ocular rehab, cervical treatment, graded exercise, and return-to-learn/work/sport planning.',
     relatedServices: ['concussion-rehabilitation', 'vestibular-rehabilitation', 'mva-rehabilitation'],
     faqs: [
-      { q: 'Should I just rest after a concussion?', a: 'Brief rest (24–48 hours) then gradual return to activity is current best practice. Prolonged rest often prolongs recovery.' },
+      { q: 'Should I just rest after a concussion?', a: 'Brief rest (24–48 hours) then gradual return to activity is the current recommendation. Prolonged rest often prolongs recovery.' },
     ],
   },
   {

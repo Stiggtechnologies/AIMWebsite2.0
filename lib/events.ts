@@ -1,4 +1,3 @@
-import { supabase } from './supabase';
 import { PersonaScores, BehavioralSignals } from './persona';
 import {
   gtagPageview,
@@ -63,28 +62,12 @@ export class EventDispatcher {
       persona_snapshot: personaSnapshot,
     };
 
+    // public.events does not allow anon inserts (migration 20260127091906).
+    // The rate-limited /api/events route writes the row with the service role.
     await Promise.all([
-      this.saveToDatabase(event),
       this.sendToAPI(event),
       this.sendToWebhook(event),
     ]);
-  }
-
-  private async saveToDatabase(event: EventData): Promise<void> {
-    try {
-      const { error } = await supabase.from('events').insert({
-        session_id: event.session_id,
-        event_type: event.event_type,
-        event_data: event.event_data,
-        persona_snapshot: event.persona_snapshot || null,
-      });
-
-      if (error) {
-        console.error('Error saving event to database:', error);
-      }
-    } catch (error) {
-      console.error('Event database save failed:', error);
-    }
   }
 
   private async sendToAPI(event: EventData): Promise<void> {

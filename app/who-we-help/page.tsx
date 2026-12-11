@@ -18,7 +18,7 @@ export default function WhoWeHelpPage() {
               Who We Help
             </h1>
             <p className="mt-6 text-lg leading-8 text-gray-300">
-              Specialized care for diverse needs across Alberta's communities and industries.
+              Care for diverse needs across Alberta's communities and industries.
             </p>
           </div>
         </div>
@@ -74,7 +74,7 @@ export default function WhoWeHelpPage() {
             />
             <PersonaCTACard
               title="Insurance Providers"
-              description="Trusted partner for case management and outcome reporting."
+              description="Case management and progress reporting for insurers."
               icon={Shield}
               ctaText="Learn More"
               ctaHref="/insurers"

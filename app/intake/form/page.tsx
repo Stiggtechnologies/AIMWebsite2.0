@@ -12,6 +12,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { useTracking } from '@/components/providers/tracking-provider';
 import { bookableLocations } from '@/lib/content/locations';
+import { issueTypeToInsurance } from '@/lib/insurance';
 import { getUtmsForPayload } from '@/lib/utm';
 import { gtagEvent } from '@/lib/gtag';
 
@@ -32,12 +33,6 @@ const QuickIntakeSchema = z.object({
 function shortLocationLabel(name: string): string {
   // "AIM Edmonton Main Hub" -> "Edmonton Main Hub"; falls back to the full name.
   return name.replace(/^AIM\s+/i, '') || name;
-}
-
-function issueTypeToInsurance(issueType: z.infer<typeof QuickIntakeSchema>['issue_type']) {
-  if (issueType === 'work_injury') return 'wcb';
-  if (issueType === 'mva') return 'mva';
-  return 'private';
 }
 
 export default function QuickIntakeFormPage() {
