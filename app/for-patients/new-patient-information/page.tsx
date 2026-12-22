@@ -146,7 +146,7 @@ export default function NewPatientInfoPage() {
             <strong>Email:</strong> info@albertainjurymanagement.ca
           </p>
           <p>
-            <strong>Hours:</strong> Monday-Friday, 7:00 AM - 6:00 PM | Saturday by appointment
+            <strong>Hours:</strong> Monday, Wednesday, Friday 9:00 AM - 5:00 PM | Tuesday, Thursday 9:00 AM - 7:00 PM | Saturday 9:00 AM - 12:30 PM
           </p>
         </Prose>
       </Section>

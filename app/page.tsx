@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Briefcase, Car, Trophy, Heart, Building2, Shield, ArrowRight, CheckCircle } from 'lucide-react';
+import { Briefcase, Car, Trophy, Heart, Building2, Shield, Activity, CreditCard, ArrowRight, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PersonaCTACard } from '@/components/cta/persona-cta-card';
 import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
@@ -54,7 +54,7 @@ export default async function Home() {
               </Button>
             </div>
             <p className="mt-6 text-sm text-aim-slate/80">
-              Direct billing for WCB and MVA cases. Most insurance accepted.
+              Direct billing to WCB, auto insurers and many extended health plans. No referral needed to book physiotherapy.
             </p>
           </div>
         </div>
@@ -78,7 +78,7 @@ export default async function Home() {
               Find the Right Care for You
             </h2>
             <p className="mt-4 text-lg text-aim-slate">
-              Our preferred areas of practice include rehabilitation for work injuries, motor vehicle injuries, sport, and more.
+              Our preferred areas of practice include rehabilitation for work injuries, motor vehicle injuries, chronic pain, sport, and more.
             </p>
           </div>
 
@@ -99,6 +99,24 @@ export default async function Home() {
               ctaText="Start MVA Recovery"
               ctaHref="/programs/mva"
               ctaId="homepage-mva"
+              variant="primary"
+            />
+            <PersonaCTACard
+              title="Chronic Pain"
+              description="Goal-focused care for pain that has lasted months or years, using graded movement, education and hands-on treatment. Shockwave therapy where your physiotherapist finds it suitable."
+              icon={Activity}
+              ctaText="Chronic Pain Care"
+              ctaHref="/services/chronic-pain-rehabilitation"
+              ctaId="homepage-chronic-pain"
+              variant="primary"
+            />
+            <PersonaCTACard
+              title="Private or Workplace Benefits"
+              description="Using your extended health plan? We bill many plans directly, so you can use your physiotherapy, massage and orthotics benefits."
+              icon={CreditCard}
+              ctaText="How Direct Billing Works"
+              ctaHref="/services/direct-billing"
+              ctaId="homepage-private-insurance"
               variant="primary"
             />
             <PersonaCTACard
@@ -172,7 +190,7 @@ export default async function Home() {
                 </dt>
                 <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-aim-slate">
                   <p className="flex-auto">
-                    Seamless direct billing for WCB and MVA cases. No upfront costs or paperwork hassle.
+                    We bill WCB, auto insurers and many extended health plans directly. Coverage depends on your claim or plan.
                   </p>
                 </dd>
               </div>

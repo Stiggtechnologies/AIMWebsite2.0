@@ -12,9 +12,9 @@ import { supabase } from '@/lib/supabase';
 import { useTracking } from '@/components/providers/tracking-provider';
 import { SERVICE_BOOKING_RULES, canSelfBook, getBookingRestrictionMessage, type ServiceSlug } from '@/lib/config';
 
-// Existing patients book online in Practice Perfect (clinic 662). This is the same
+// New and existing patients can book online in Practice Perfect (clinic 662). This is the same
 // link the old albertainjurymanagement.ca site used before it was redirected here.
-const RETURNING_PATIENT_BOOKING_URL =
+const ONLINE_BOOKING_URL =
   'https://app.practiceperfectemr.com/onlinebooking/662/#/landing/albertainjurymanagement';
 
 interface Location {
@@ -139,7 +139,7 @@ export default function BookPage() {
                   </Link>
                 </Button>
                 <p className="mt-4 text-sm text-center text-aim-slate/60">
-                  Mon-Fri: 8:00 AM - 6:00 PM
+                  Mon, Wed, Fri 9–5 · Tue, Thu 9–7 · Sat 9–12:30
                 </p>
               </CardContent>
             </Card>
@@ -148,14 +148,14 @@ export default function BookPage() {
               <Card className="flex flex-col">
                 <CardHeader>
                   <CalendarCheck className="h-10 w-10 text-aim-teal mb-4" />
-                  <CardTitle>Returning Patient? Book Online</CardTitle>
+                  <CardTitle>Book Online</CardTitle>
                   <CardDescription>
-                    Already been seen at AIM? Book your next visit online. No new intake form needed.
+                    New and returning patients can pick a time online.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex-1 flex flex-col justify-end">
                   <Button asChild size="lg" className="w-full bg-aim-navy hover:bg-aim-navy/90">
-                    <a href={RETURNING_PATIENT_BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                    <a href={ONLINE_BOOKING_URL} target="_blank" rel="noopener noreferrer">
                       Book Online
                     </a>
                   </Button>
@@ -167,14 +167,14 @@ export default function BookPage() {
               <Card className="flex flex-col">
                 <CardHeader>
                   <Calendar className="h-10 w-10 text-aim-teal mb-4" />
-                  <CardTitle>New Patient? Complete Intake First</CardTitle>
+                  <CardTitle>New Patient? Send the Quick Form</CardTitle>
                   <CardDescription>
-                    New to AIM? Complete your intake form before your first visit so we have everything ready.
+                    Takes 2–3 minutes. Tell us what happened and our team will contact you to book.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex-1 flex flex-col justify-end">
                   <Button asChild size="lg" variant="outline" className="w-full border-aim-navy text-aim-navy hover:bg-aim-steel-blue">
-                    <Link href="/intake">Start Intake Form</Link>
+                    <Link href="/intake/form">Start Quick Form</Link>
                   </Button>
                 </CardContent>
               </Card>

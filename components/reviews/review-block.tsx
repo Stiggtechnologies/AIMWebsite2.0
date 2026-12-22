@@ -27,7 +27,7 @@ export function ReviewBlock({
   reviews,
   showAggregate = false,
   aggregateRating = 4.9,
-  reviewCount = 67,
+  reviewCount = 79,
   variant = 'contextual',
   ctaLabel = 'Read More Reviews',
   ctaHref = 'https://www.google.com/search?gs_ssp=eJzj4tVP1zc0TMsqKy-rjDcxYLRSNagwNU40MLQ0MDFMNbZINDI3tDKosLAwtEwzNE4ysExMTLVMNvWSTcxJSi0qSVTIzMsqLapUyE3MS0xPzU3NKwGKJAMAHNwaXA&q=alberta+injury+management+inc&rlz=1C5MACD_enCA1153CA1171&oq=albertta+injury+managemnt+&gs_lcrp=EgZjaHJvbWUqDwgBEC4YDRivARjHARiABDIGCAAQRRg5Mg8IARAuGA0YrwEYxwEYgAQyCQgCEAAYDRiABDIICAMQABgWGB4yCAgEEAAYFhgeMggIBRAAGBYYHjIICAYQABgWGB4yCggHEAAYCBgNGB4yDQgIEAAYhgMYgAQYigXSAQoxMjAzM2owajE1qAIJsAIB8QVGZb6yhh5M5Q&sourceid=chrome&ie=UTF-8',

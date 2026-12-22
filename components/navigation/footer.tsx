@@ -44,7 +44,7 @@ export function Footer() {
                     );
                   })}
                 </div>
-                <span className="text-sm text-gray-300">4.9/5 from 67 Google Reviews</span>
+                <span className="text-sm text-gray-300">4.9/5 from 79 Google Reviews</span>
               </div>
             </div>
             <div className="flex space-x-6">
