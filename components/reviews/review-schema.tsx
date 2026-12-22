@@ -14,7 +14,7 @@ interface ReviewSchemaProps {
 export function ReviewSchema({
   reviews = [],
   aggregateRating = 4.9,
-  reviewCount = 67
+  reviewCount = 79
 }: ReviewSchemaProps) {
   const aggregateSchema = {
     "@context": "https://schema.org",

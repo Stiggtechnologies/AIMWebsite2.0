@@ -19,7 +19,7 @@ export default function IntakePage() {
               Patient Intake Form
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Complete your intake online to expedite your first appointment. Takes about 10-15 minutes.
+              Send the quick form online in 2–3 minutes and our team will contact you to book.
             </p>
           </div>
         </div>
@@ -61,9 +61,9 @@ export default function IntakePage() {
                   <div className="flex items-start gap-3">
                     <Clock className="h-5 w-5 flex-none text-aim-teal mt-0.5" />
                     <div>
-                      <p className="font-medium text-aim-navy">Estimated Time: 10-15 minutes</p>
+                      <p className="font-medium text-aim-navy">Quick form: 2–3 minutes</p>
                       <p className="text-sm text-aim-slate mt-1">
-                        You can save your progress and return later if needed.
+                        The guided version asks more questions and takes longer.
                       </p>
                     </div>
                   </div>

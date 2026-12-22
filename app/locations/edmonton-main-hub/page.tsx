@@ -99,23 +99,27 @@ export default function MainHubLocationPage() {
                 <div className="space-y-2">
                   <div className="flex justify-between">
                     <span className="text-aim-text-gray">Monday</span>
-                    <span className="font-medium text-aim-deep-blue">8:00 AM – 6:00 PM</span>
+                    <span className="font-medium text-aim-deep-blue">9:00 AM – 5:00 PM</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-aim-text-gray">Tuesday</span>
-                    <span className="font-medium text-aim-deep-blue">8:00 AM – 6:00 PM</span>
+                    <span className="font-medium text-aim-deep-blue">9:00 AM – 7:00 PM</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-aim-text-gray">Wednesday</span>
-                    <span className="font-medium text-aim-deep-blue">8:00 AM – 6:00 PM</span>
+                    <span className="font-medium text-aim-deep-blue">9:00 AM – 5:00 PM</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-aim-text-gray">Thursday</span>
-                    <span className="font-medium text-aim-deep-blue">8:00 AM – 6:00 PM</span>
+                    <span className="font-medium text-aim-deep-blue">9:00 AM – 7:00 PM</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-aim-text-gray">Friday</span>
-                    <span className="font-medium text-aim-deep-blue">8:00 AM – 5:00 PM</span>
+                    <span className="font-medium text-aim-deep-blue">9:00 AM – 5:00 PM</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-aim-text-gray">Saturday</span>
+                    <span className="font-medium text-aim-deep-blue">9:00 AM – 12:30 PM</span>
                   </div>
                 </div>
               </CardContent>
