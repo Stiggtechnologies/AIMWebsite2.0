@@ -6,6 +6,7 @@ import { createServerSupabaseClient } from '@/lib/supabase';
 import { DEFAULT_LOCATION } from '@/lib/config';
 import { clinicIdForLocation } from '@/lib/clinic';
 import { notifyClinicAboutLead } from '@/lib/clinic-lead-notifications';
+import { sendBookingRequestEmail } from '@/lib/booking/booking-request-email';
 import {
   mergeUtms,
   readUtmsFromCookieHeader,
@@ -271,6 +272,28 @@ export async function POST(request: NextRequest) {
       console.error('Booking lead notification failed unexpectedly:', notificationError);
     });
 
+    // Extra clinic inbox for online booking requests. Delivery is best-effort:
+    // the lead is already in crm_leads, so SMTP trouble must not turn a saved
+    // booking into a patient-facing 500.
+    const bookingEmail = await sendBookingRequestEmail({
+      reference: bookingRef,
+      firstName: validatedData.first_name,
+      lastName: validatedData.last_name,
+      phone,
+      email,
+      patientType: validatedData.patient_type,
+      coverage: validatedData.coverage,
+      practitioner: validatedData.practitioner,
+      service: validatedData.service || validatedData.program,
+      discipline: validatedData.discipline,
+      preferredDate: validatedData.preferred_date,
+      preferredTime: validatedData.preferred_time,
+      preferredTimes: validatedData.preferred_times,
+      notes: validatedData.notes,
+      source: utms.utm_source || (validatedData.practitioner_id || validatedData.service_id ? 'self_book' : 'website'),
+      bookingMode: validatedData.booking_mode,
+    });
+
     if (validatedData.booking_mode === 'PATIENT_SELF_BOOK') {
       const bookingConfirmation: BookingConfirmation = {
         booking_id: lead.id,
@@ -307,6 +330,7 @@ export async function POST(request: NextRequest) {
         success: true,
         message: 'Your booking request has been sent to our team. You\'ll receive confirmation shortly.',
         booking_ref: bookingRef,
+        booking_email_sent: bookingEmail.sent,
         ...aimosResponse,
       }, {
         headers: getRateLimitHeaders(rateLimit),
@@ -317,6 +341,7 @@ export async function POST(request: NextRequest) {
       success: true,
       message: 'Your request has been submitted. Our team will contact you shortly.',
       booking_ref: bookingRef,
+      booking_email_sent: bookingEmail.sent,
     }, {
       headers: getRateLimitHeaders(rateLimit),
     });
