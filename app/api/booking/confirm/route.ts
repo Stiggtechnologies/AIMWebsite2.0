@@ -13,6 +13,8 @@ import {
   readUtmsFromSearchParams,
   utmsForCrmInsert,
 } from '@/lib/utm';
+import { CPTA_SAME_DAY_NOTE } from '@/lib/education/copy';
+import { isSameDayPaidBookingBlocked, parseFreeSessionDate } from '@/lib/education/same-day';
 import { z } from 'zod';
 
 const optionalUtm = z.string().trim().optional().nullable();
@@ -49,6 +51,7 @@ const bookingConfirmSchema = z.object({
   coverage: z.string().trim().optional(),
   sms_consent: z.boolean().optional(),
   phone: z.string().trim().optional(),
+  from_free_session: z.string().trim().optional(),
   utm_source: optionalUtm,
   utm_medium: optionalUtm,
   utm_campaign: optionalUtm,
@@ -85,6 +88,20 @@ export async function POST(request: NextRequest) {
     }
 
     const validatedData = bookingConfirmSchema.parse(body);
+
+    if (isSameDayPaidBookingBlocked(validatedData.preferred_date, validatedData.from_free_session)) {
+      return NextResponse.json(
+        { error: CPTA_SAME_DAY_NOTE },
+        { status: 400 },
+      );
+    }
+
+    if (validatedData.from_free_session && !parseFreeSessionDate(validatedData.from_free_session)) {
+      return NextResponse.json(
+        { error: 'Invalid free education session date.' },
+        { status: 400 },
+      );
+    }
 
     const supabase = createServerSupabaseClient();
     const locationSlug = validatedData.location || DEFAULT_LOCATION.slug;
@@ -163,6 +180,8 @@ export async function POST(request: NextRequest) {
           validatedData.coverage ? `Coverage: ${validatedData.coverage}` : null,
           validatedData.sms_consent === true ? 'SMS consent: yes'
             : validatedData.sms_consent === false ? 'SMS consent: no' : null,
+          validatedData.from_free_session
+            ? `From free education session: ${validatedData.from_free_session}` : null,
           validatedData.notes || null,
         ].filter(Boolean).join(' · '),
       })

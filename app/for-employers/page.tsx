@@ -3,6 +3,7 @@ import { HeroBlock } from '@/components/blocks/hero-block';
 import { Section, FeatureList, Prose } from '@/components/blocks/section';
 import { CtaStrip } from '@/components/blocks/cta-strip';
 import { PartnerInquiryForm } from '@/components/partners/partner-inquiry-form';
+import Link from 'next/link';
 
 export const metadata = buildMetadata({
   title: 'Workplace Injury & Return-to-Work Services for Alberta Employers',
@@ -108,6 +109,19 @@ export default function EmployersPage() {
             AIM does not promise a particular recovery date, claim result or premium reduction. The program is designed to improve access, coordination and measurement while preserving clinical independence and worker choice.
           </p>
         </Prose>
+      </Section>
+
+      <Section heading="Workforce education" muted>
+        <Prose>
+          <p>
+            Edmonton employers can request a free MSI and WCB briefing, a 30-minute lunch-and-learn, or a scoped on-site workshop.
+          </p>
+        </Prose>
+        <div className="mt-6">
+          <Link href="/education#workforce" className="inline-flex font-semibold text-aim-teal hover:underline">
+            Open corporate and workforce education →
+          </Link>
+        </div>
       </Section>
 
       <Section

@@ -58,6 +58,8 @@ import {
   getBookingRestrictionMessage,
   type ServiceSlug,
 } from '@/lib/config';
+import { CPTA_SAME_DAY_NOTE } from '@/lib/education/copy';
+import { isSameDayPaidBookingBlocked, parseFreeSessionDate } from '@/lib/education/same-day';
 import { getUtmsForPayload } from '@/lib/utm';
 import { cn } from '@/lib/utils';
 
@@ -96,6 +98,7 @@ export function BookingFlow({
   const siteService = searchParams.get('service');
   const siteCondition = searchParams.get('condition');
   const siteLocation = searchParams.get('location') || DEFAULT_LOCATION.slug;
+  const fromFreeSession = parseFreeSessionDate(searchParams.get('from_free_session'));
 
   const [step, setStep] = useState<Step>(1);
   const [filter, setFilter] = useState<DisciplineFilter>('all');
@@ -146,6 +149,10 @@ export function BookingFlow({
   const durationMin = service?.durationMin ?? 60;
 
   const days = useMemo(() => upcomingBookableDays(durationMin), [durationMin]);
+  const selectableDays = useMemo(
+    () => days.filter((day) => day.isoDate !== fromFreeSession),
+    [days, fromFreeSession],
+  );
   const slots = useMemo(
     () => (isoDate ? timeSlotsForDay(isoDate, durationMin) : []),
     [isoDate, durationMin]
@@ -153,8 +160,13 @@ export function BookingFlow({
 
   useEffect(() => {
     if (step !== 2) return;
-    if (!isoDate && days[0]) setIsoDate(days[0].isoDate);
-  }, [step, isoDate, days]);
+    if (isoDate && isoDate === fromFreeSession) {
+      setIsoDate(selectableDays[0]?.isoDate ?? null);
+      setTimeLabel(null);
+      return;
+    }
+    if (!isoDate && selectableDays[0]) setIsoDate(selectableDays[0].isoDate);
+  }, [step, isoDate, selectableDays, fromFreeSession]);
 
   const visiblePractitioners = practitioners.filter((person) => {
     if (person.acceptingNewClients === false) return false;
@@ -220,6 +232,10 @@ export function BookingFlow({
       setError('Please choose a service and preferred time.');
       return;
     }
+    if (isSameDayPaidBookingBlocked(isoDate, fromFreeSession)) {
+      setError(CPTA_SAME_DAY_NOTE);
+      return;
+    }
 
     const { first_name, last_name } = splitFullName(name);
     const preferred = formatPreferredDateTime(isoDate, timeLabel);
@@ -255,6 +271,7 @@ export function BookingFlow({
           patient_type: patientType,
           coverage: coverageLabel,
           sms_consent: smsConsent,
+          from_free_session: fromFreeSession,
           notes: [
             `Self-booking request`,
             `Patient type: ${patientType === 'new' ? 'New' : 'Returning'}`,
@@ -320,6 +337,12 @@ export function BookingFlow({
 
             <StepPills step={step} />
 
+            {fromFreeSession && step < 4 && (
+              <p className="mb-4 rounded-2xl bg-white p-4 text-sm leading-6 text-aim-navy shadow-sm ring-1 ring-black/5">
+                {CPTA_SAME_DAY_NOTE}
+              </p>
+            )}
+
             {step > 1 && step < 4 && (
               <button
                 type="button"
@@ -359,7 +382,9 @@ export function BookingFlow({
               <StepTwo
                 days={days}
                 isoDate={isoDate}
+                blockedDate={fromFreeSession}
                 onSelectDay={(value) => {
+                  if (value === fromFreeSession) return;
                   setIsoDate(value);
                   setTimeLabel(null);
                 }}
@@ -661,6 +686,7 @@ function ServiceRow({
 function StepTwo({
   days,
   isoDate,
+  blockedDate,
   onSelectDay,
   slots,
   timeLabel,
@@ -668,6 +694,7 @@ function StepTwo({
 }: {
   days: ReturnType<typeof upcomingBookableDays>;
   isoDate: string | null;
+  blockedDate: string | null;
   onSelectDay: (isoDate: string) => void;
   slots: TimeSlot[];
   timeLabel: string | null;
@@ -684,14 +711,22 @@ function StepTwo({
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" aria-label="Preferred day">
         {days.map((day) => {
           const selected = isoDate === day.isoDate;
+          const blocked = blockedDate === day.isoDate;
           return (
             <button
               key={day.isoDate}
               type="button"
+              disabled={blocked}
+              aria-disabled={blocked}
+              title={blocked ? CPTA_SAME_DAY_NOTE : undefined}
               onClick={() => onSelectDay(day.isoDate)}
               className={cn(
                 'flex h-[84px] w-[68px] shrink-0 flex-col items-center justify-center rounded-2xl text-center transition-colors',
-                selected ? 'bg-aim-navy text-white' : 'bg-white text-aim-navy ring-1 ring-aim-divider-gray/80'
+                blocked
+                  ? 'cursor-not-allowed bg-white text-aim-slate/40 ring-1 ring-aim-divider-gray/60'
+                  : selected
+                    ? 'bg-aim-navy text-white'
+                    : 'bg-white text-aim-navy ring-1 ring-aim-divider-gray/80'
               )}
             >
               <span className="text-[11px] font-semibold uppercase tracking-wide opacity-80">{day.weekdayShort}</span>

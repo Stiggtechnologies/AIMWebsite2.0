@@ -57,6 +57,15 @@ describe('a patient can actually book', () => {
     assert.equal(r.isValid, true, `rejected a preferred booking date: ${r.violations.join('; ')}`);
   });
 
+  test('education session dates are accepted', () => {
+    const r = blockPHIInPayload({
+      email: 'someone@example.com',
+      session_date: '2027-01-21',
+      from_free_session: '2027-01-21',
+    });
+    assert.equal(r.isValid, true, `rejected an education session date: ${r.violations.join('; ')}`);
+  });
+
   test('Google Ads UTM fields are not treated as PHI', () => {
     const r = blockPHIInPayload(bookingPayload('780-555-0142', {
       utm_source: 'google',

@@ -121,6 +121,10 @@ export default function PatientsPage() {
             <h4 className="font-semibold text-aim-navy group-hover:text-aim-teal">FAQ</h4>
             <p className="mt-1 text-sm text-aim-slate/70">Answers to common questions</p>
           </Link>
+          <Link href="/education" className="group rounded-lg border border-aim-divider-gray/40 bg-white p-5 transition hover:border-aim-teal/50 hover:shadow-md">
+            <h4 className="font-semibold text-aim-navy group-hover:text-aim-teal">Education</h4>
+            <p className="mt-1 text-sm text-aim-slate/70">Free community talks and guides</p>
+          </Link>
         </div>
       </Section>
 

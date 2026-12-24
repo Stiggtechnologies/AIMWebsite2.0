@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/careers',
     '/contact',
     '/book',
+    '/education',
     '/resources',
     '/privacy',
     '/terms-of-use',
