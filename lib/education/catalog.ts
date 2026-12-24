@@ -19,17 +19,6 @@ export type FreeSession = {
   summary: string;
 };
 
-export type PaidWorkshop = {
-  id: string;
-  title: string;
-  priceCad: number;
-  priceLabel: string;
-  summary: string;
-  isoDate: string;
-  startLocal: string;
-  endLocal: string;
-};
-
 export const FREE_SESSIONS: FreeSession[] = [
   {
     id: 'back-pain-without-guesswork',
@@ -82,31 +71,6 @@ export const FREE_SESSIONS: FreeSession[] = [
     formatLabel: 'Hybrid',
     summary:
       'General education on pelvic health, core recovery, and what a private 1-on-1 pelvic health assessment involves.',
-  },
-];
-
-export const PAID_WORKSHOPS: PaidWorkshop[] = [
-  {
-    id: 'back-core-resilience-workshop',
-    title: 'Back & Core Resilience Hands-On Workshop',
-    priceCad: 59,
-    priceLabel: '$59',
-    summary:
-      'A small-group educational workshop covering movement options, pacing, and home practice for back and core resilience.',
-    isoDate: '2027-04-10',
-    startLocal: '10:00',
-    endLocal: '12:00',
-  },
-  {
-    id: 'mobility-oa-cohort',
-    title: '4-Week Mobility & Osteoarthritis Cohort',
-    priceCad: 179,
-    priceLabel: '$179',
-    summary:
-      'A four-week educational cohort on joint mobility, daily activity, and osteoarthritis self-management. Not a clinical treatment program.',
-    isoDate: '2027-04-17',
-    startLocal: '10:00',
-    endLocal: '11:00',
   },
 ];
 
@@ -166,10 +130,6 @@ export const HEADCOUNT_BANDS = [
 
 export function getFreeSession(id: string): FreeSession | undefined {
   return FREE_SESSIONS.find((session) => session.id === id);
-}
-
-export function getPaidWorkshop(id: string): PaidWorkshop | undefined {
-  return PAID_WORKSHOPS.find((workshop) => workshop.id === id);
 }
 
 export function formatSessionWhen(session: Pick<FreeSession, 'isoDate' | 'startLocal' | 'endLocal'>): string {

@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { CORPORATE_PROGRAMS, HEADCOUNT_BANDS, INDUSTRY_OPTIONS } from './catalog.ts';
-import { QUIZ_CONCERNS, QUIZ_DEMANDS, QUIZ_DURATIONS, QUIZ_FORMATS, QUIZ_GOALS } from './quiz.ts';
 import { parseFreeSessionDate } from './same-day.ts';
 
 const optionalUtm = z.string().trim().max(200).optional().nullable();
@@ -15,23 +14,32 @@ const utmFields = {
   utm_term: optionalUtm,
 };
 
-export const quizAnswersSchema = z.object({
-  concern: z.enum(QUIZ_CONCERNS.map((item) => item.id) as [string, ...string[]]),
-  duration: z.enum(QUIZ_DURATIONS.map((item) => item.id) as [string, ...string[]]),
-  goal: z.enum(QUIZ_GOALS.map((item) => item.id) as [string, ...string[]]),
-  demand: z.enum(QUIZ_DEMANDS.map((item) => item.id) as [string, ...string[]]),
-  format: z.enum(QUIZ_FORMATS.map((item) => item.id) as [string, ...string[]]),
-});
+const HEALTH_DETAIL_KEYS = [
+  'quiz_answers',
+  'concern',
+  'duration',
+  'goal',
+  'demand',
+  'symptom',
+  'symptoms',
+  'pain',
+  'body_part',
+] as const;
+
+export function payloadContainsHealthDetails(value: unknown): boolean {
+  if (!value || typeof value !== 'object') return false;
+  const keys = Object.keys(value as Record<string, unknown>).map((key) => key.toLowerCase());
+  return HEALTH_DETAIL_KEYS.some((blocked) => keys.includes(blocked));
+}
 
 export const educationRegisterSchema = z.discriminatedUnion('kind', [
   z.object({
-    kind: z.literal('quiz_guide'),
+    kind: z.literal('guide_request'),
     full_name: z.string().trim().min(2).max(160),
     email: z.string().trim().email().max(200),
-    marketing_consent: z.literal(true, {
-      errorMap: () => ({ message: 'Please confirm the education email opt-in to receive the guide.' }),
-    }),
-    quiz_answers: quizAnswersSchema,
+    marketing_consent: z.boolean().optional().default(false),
+    topic_title: z.string().trim().min(2).max(160),
+    session_title: z.string().trim().min(2).max(160).optional().nullable(),
     ...utmFields,
   }),
   z.object({
@@ -45,30 +53,10 @@ export const educationRegisterSchema = z.discriminatedUnion('kind', [
       message: 'A valid session date is required.',
     }),
     format: z.enum(['in_clinic', 'live_zoom']),
-    marketing_consent: z.boolean(),
-    ...utmFields,
-  }),
-  z.object({
-    kind: z.literal('workshop_waitlist'),
-    first_name: z.string().trim().min(1).max(80),
-    last_name: z.string().trim().min(1).max(80),
-    email: z.string().trim().email().max(200),
-    phone: optionalPhone,
-    workshop_id: z.string().trim().min(1).max(80),
-    marketing_consent: z.boolean(),
+    marketing_consent: z.boolean().optional().default(false),
     ...utmFields,
   }),
 ]);
-
-export const educationCheckoutSchema = z.object({
-  workshop_id: z.string().trim().min(1).max(80),
-  first_name: z.string().trim().min(1).max(80),
-  last_name: z.string().trim().min(1).max(80),
-  email: z.string().trim().email().max(200),
-  phone: optionalPhone,
-  marketing_consent: z.boolean().optional().default(false),
-  ...utmFields,
-});
 
 export const corporateInquirySchema = z.object({
   company_name: z.string().trim().min(2).max(160),
@@ -84,5 +72,4 @@ export const corporateInquirySchema = z.object({
 });
 
 export type EducationRegisterInput = z.infer<typeof educationRegisterSchema>;
-export type EducationCheckoutInput = z.infer<typeof educationCheckoutSchema>;
 export type CorporateInquiryInput = z.infer<typeof corporateInquirySchema>;

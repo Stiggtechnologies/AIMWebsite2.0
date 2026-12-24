@@ -2,7 +2,6 @@
 
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { CalendarPlus, CheckCircle2, Download } from 'lucide-react';
 import { ConsentCheckbox } from '@/components/education/consent-checkbox';
 import { Button } from '@/components/ui/button';
@@ -13,17 +12,17 @@ import {
   FREE_SESSIONS,
   HEADCOUNT_BANDS,
   INDUSTRY_OPTIONS,
-  PAID_WORKSHOPS,
   formatSessionWhen,
   getFreeSession,
   type EducationFormat,
   type FreeSession,
 } from '@/lib/education/catalog';
 import {
+  COVERAGE_ELIGIBILITY_NOTE,
   CPTA_SAME_DAY_NOTE,
   EDUCATION_PAGE_DISCLAIMER,
   FREE_SESSION_DISCLAIMER,
-  NON_CLINICAL_RECEIPT_NOTICE,
+  LIVE_SESSION_SAFETY_NOTE,
 } from '@/lib/education/copy';
 import { EMPLOYER_BRIEF_TEXT } from '@/lib/education/employer-brief';
 import { buildSessionIcs, downloadIcsFile, downloadTextFile } from '@/lib/education/ics';
@@ -51,8 +50,6 @@ const QUIZ_STEPS = [
 ] as const;
 
 export function EducationLanding() {
-  const searchParams = useSearchParams();
-  const checkoutState = searchParams.get('checkout');
   const [track, setTrack] = useState<Track>('patient');
 
   useEffect(() => {
@@ -76,25 +73,17 @@ export function EducationLanding() {
         <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-aim-teal">AIM education</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-aim-navy sm:text-4xl">
-            Patient and workforce education
+            Community talks and workforce education
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-aim-slate/80 sm:text-base">
-            Free monthly sessions, practical guides, and employer briefings from the Alberta Injury
-            Management team in Edmonton. Clinical assessment is booked separately.
+            Free monthly community education talks, practical guides, and employer briefings from the
+            Alberta Injury Management team in Edmonton. Clinical assessment is booked separately.
           </p>
           <p className="mt-4 rounded-2xl bg-[#F7FAFB] p-4 text-sm leading-6 text-aim-slate ring-1 ring-black/5">
             {EDUCATION_PAGE_DISCLAIMER}
           </p>
-          {checkoutState === 'success' && (
-            <p className="mt-4 rounded-2xl bg-aim-teal/10 p-4 text-sm leading-6 text-aim-navy">
-              Payment received. Your workshop seat is recorded as a non-clinical educational registration.
-            </p>
-          )}
-          {checkoutState === 'cancelled' && (
-            <p className="mt-4 rounded-2xl bg-white p-4 text-sm leading-6 text-aim-navy ring-1 ring-black/5">
-              Checkout was cancelled. You can try again or join the workshop waitlist.
-            </p>
-          )}
+          <p className="mt-3 text-sm leading-6 text-aim-slate/80">{LIVE_SESSION_SAFETY_NOTE}</p>
+          <p className="mt-2 text-sm leading-6 text-aim-slate/80">{COVERAGE_ELIGIBILITY_NOTE}</p>
         </div>
       </section>
 
@@ -103,7 +92,7 @@ export function EducationLanding() {
           <TrackTab
             selected={track === 'patient'}
             onClick={() => selectTrack('patient')}
-            label="Individual Patient Education"
+            label="Free Community Talks"
           />
           <TrackTab
             selected={track === 'workforce'}
@@ -146,16 +135,17 @@ function TrackTab({
 }
 
 function PatientTrack() {
+  const [selectedId, setSelectedId] = useState(FREE_SESSIONS[0].id);
+
   return (
     <div className="space-y-8">
-      <QuizRung />
-      <SessionsRung />
-      <WorkshopsRung />
+      <QuizRung onRecommendSession={setSelectedId} />
+      <SessionsRung selectedId={selectedId} onSelect={setSelectedId} />
     </div>
   );
 }
 
-function QuizRung() {
+function QuizRung({ onRecommendSession }: { onRecommendSession: (sessionId: string) => void }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Partial<QuizAnswers>>({});
   const [fullName, setFullName] = useState('');
@@ -163,13 +153,28 @@ function QuizRung() {
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [reference, setReference] = useState<string | null>(null);
+  const [downloaded, setDownloaded] = useState(false);
+  const [emailedRef, setEmailedRef] = useState<string | null>(null);
 
   const complete = QUIZ_STEPS.every((item) => Boolean(answers[item.key]));
   const recommendation = complete ? recommendFromQuiz(answers as QuizAnswers) : null;
   const current = QUIZ_STEPS[step];
 
-  async function submitGuide(event: FormEvent) {
+  const recommendedSessionId = recommendation?.session.id;
+  useEffect(() => {
+    if (recommendedSessionId) onRecommendSession(recommendedSessionId);
+  }, [recommendedSessionId, onRecommendSession]);
+
+  function downloadGuide() {
+    if (!recommendation || !complete) return;
+    downloadTextFile(
+      `${recommendation.guideId}.txt`,
+      buildGuideText(answers as QuizAnswers, recommendation),
+    );
+    setDownloaded(true);
+  }
+
+  async function emailGuide(event: FormEvent) {
     event.preventDefault();
     if (!recommendation || !complete) return;
     setError(null);
@@ -181,10 +186,6 @@ function QuizRung() {
       setError('Please enter a valid email address.');
       return;
     }
-    if (!consent) {
-      setError('Please confirm the education email opt-in to receive the guide.');
-      return;
-    }
 
     setSubmitting(true);
     try {
@@ -192,22 +193,19 @@ function QuizRung() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          kind: 'quiz_guide',
+          kind: 'guide_request',
           full_name: fullName.trim(),
           email: email.trim(),
-          marketing_consent: true,
-          quiz_answers: answers,
+          marketing_consent: consent,
+          topic_title: recommendation.guideTitle,
+          session_title: recommendation.session.title,
           page_path: '/education',
           ...getUtmsForPayload(),
         }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'We could not save your request.');
-      setReference(payload.reference || 'saved');
-      downloadTextFile(
-        `${recommendation.guideId}.txt`,
-        buildGuideText(answers as QuizAnswers, recommendation),
-      );
+      setEmailedRef(payload.reference || 'saved');
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : 'We could not save your request.');
     } finally {
@@ -218,9 +216,9 @@ function QuizRung() {
   return (
     <section id="self-check" className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 sm:p-6">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-aim-teal">Start here</p>
-      <h2 className="mt-1 text-2xl font-semibold text-aim-navy">60-second pain and recovery self-check</h2>
+      <h2 className="mt-1 text-2xl font-semibold text-aim-navy">60-second education topic check</h2>
       <p className="mt-2 text-sm leading-6 text-aim-slate/80">
-        Five questions. You will see a general education recommendation immediately. This is not an assessment.
+        Five questions stay in your browser. You will see a general education topic immediately. This is not an assessment, and the answers are not saved.
       </p>
 
       {!complete ? (
@@ -263,23 +261,31 @@ function QuizRung() {
               ))}
             </ul>
             <p className="mt-3 text-sm text-aim-navy">
-              Recommended free session: <span className="font-semibold">{recommendation.session.title}</span>
+              Recommended free talk: <span className="font-semibold">{recommendation.session.title}</span>
             </p>
-            {recommendation.paidNextStep && (
-              <p className="mt-1 text-sm text-aim-slate">Optional paid workshop: {recommendation.paidNextStep}</p>
-            )}
           </div>
 
-          {reference ? (
+          <Button
+            type="button"
+            onClick={downloadGuide}
+            className="h-12 w-full bg-aim-cta-primary text-white hover:bg-aim-cta-primary/90"
+          >
+            <Download className="mr-2 h-4 w-4" aria-hidden="true" />
+            {downloaded ? 'Download the guide again' : 'Download the matching guide'}
+          </Button>
+          <p className="text-xs leading-5 text-aim-slate/70">
+            The guide downloads immediately. No email or marketing opt-in is required.
+          </p>
+
+          {emailedRef ? (
             <div className="rounded-2xl bg-aim-teal/10 p-4">
               <CheckCircle2 className="h-6 w-6 text-aim-teal" aria-hidden="true" />
-              <p className="mt-2 font-semibold text-aim-navy">Your guide is ready.</p>
-              <p className="mt-1 text-sm leading-6 text-aim-slate">
-                We saved your request and started the download. Reference {reference}.
-              </p>
+              <p className="mt-2 font-semibold text-aim-navy">Guide email request saved.</p>
+              <p className="mt-1 text-sm leading-6 text-aim-slate">Reference {emailedRef}.</p>
             </div>
           ) : (
-            <form className="space-y-3" onSubmit={submitGuide}>
+            <form className="space-y-3" onSubmit={emailGuide}>
+              <p className="text-sm font-medium text-aim-navy">Optional: email me this guide</p>
               <div className="space-y-2">
                 <Label htmlFor="quiz-name">Name</Label>
                 <Input id="quiz-name" value={fullName} onChange={(e) => setFullName(e.target.value)} className="h-12" />
@@ -290,8 +296,8 @@ function QuizRung() {
               </div>
               <ConsentCheckbox id="quiz-consent" checked={consent} onChecked={setConsent} />
               {error && <p className="text-sm text-red-700">{error}</p>}
-              <Button type="submit" disabled={submitting} className="h-12 w-full bg-aim-cta-primary text-white hover:bg-aim-cta-primary/90">
-                {submitting ? 'Saving…' : 'Send me the matching guide'}
+              <Button type="submit" disabled={submitting} variant="outline" className="h-12 w-full border-aim-navy text-aim-navy">
+                {submitting ? 'Saving…' : 'Email me the guide'}
               </Button>
             </form>
           )}
@@ -301,16 +307,22 @@ function QuizRung() {
   );
 }
 
-function SessionsRung() {
-  const [selectedId, setSelectedId] = useState(FREE_SESSIONS[0].id);
+function SessionsRung({
+  selectedId,
+  onSelect,
+}: {
+  selectedId: string;
+  onSelect: (sessionId: string) => void;
+}) {
   const session = getFreeSession(selectedId) ?? FREE_SESSIONS[0];
 
   return (
     <section id="free-sessions" className="space-y-4">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-aim-teal">Free monthly sessions</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-aim-teal">Free monthly community talks</p>
         <h2 className="mt-1 text-2xl font-semibold text-aim-navy">Hybrid education at Centre 87 and on Zoom</h2>
         <p className="mt-2 text-sm leading-6 text-aim-slate/80">{FREE_SESSION_DISCLAIMER}</p>
+        <p className="mt-2 text-sm leading-6 text-aim-slate/80">{LIVE_SESSION_SAFETY_NOTE}</p>
       </div>
 
       <div className="grid gap-3">
@@ -318,7 +330,7 @@ function SessionsRung() {
           <button
             key={item.id}
             type="button"
-            onClick={() => setSelectedId(item.id)}
+            onClick={() => onSelect(item.id)}
             className={cn(
               'rounded-2xl p-4 text-left shadow-sm ring-1 transition-colors',
               selectedId === item.id ? 'bg-white ring-aim-teal' : 'bg-white ring-black/5 hover:ring-aim-teal/40',
@@ -402,7 +414,7 @@ function SessionRegisterForm({ session }: { session: FreeSession }) {
         <p className="mt-2 text-sm leading-6 text-aim-slate">
           {session.title} · {formatSessionWhen(session)}. Reference {done.reference}.
         </p>
-        <p className="mt-2 text-sm leading-6 text-aim-slate">{FREE_SESSION_DISCLAIMER}</p>
+        <p className="mt-2 text-sm leading-6 text-aim-slate">{LIVE_SESSION_SAFETY_NOTE}</p>
         <div className="mt-4 flex flex-col gap-2 sm:flex-row">
           <Button
             type="button"
@@ -417,6 +429,7 @@ function SessionRegisterForm({ session }: { session: FreeSession }) {
           </Button>
         </div>
         <p className="mt-3 text-sm leading-6 text-aim-slate/80">{CPTA_SAME_DAY_NOTE}</p>
+        <p className="mt-2 text-sm leading-6 text-aim-slate/80">{COVERAGE_ELIGIBILITY_NOTE}</p>
       </div>
     );
   }
@@ -466,114 +479,16 @@ function SessionRegisterForm({ session }: { session: FreeSession }) {
           ))}
         </div>
       </fieldset>
+      <p className="text-xs leading-5 text-aim-slate/70">
+        Session confirmation and reminders are transactional. Marketing updates stay optional below.
+      </p>
       <ConsentCheckbox id="session-consent" checked={consent} onChecked={setConsent} />
-      <p className="text-xs leading-5 text-aim-slate/70">{FREE_SESSION_DISCLAIMER}</p>
+      <p className="text-xs leading-5 text-aim-slate/70">{LIVE_SESSION_SAFETY_NOTE}</p>
       {error && <p className="text-sm text-red-700">{error}</p>}
       <Button type="submit" disabled={submitting} className="h-12 w-full bg-aim-cta-primary text-white hover:bg-aim-cta-primary/90">
-        {submitting ? 'Saving…' : 'Register for this free session'}
+        {submitting ? 'Saving…' : 'Register for this free talk'}
       </Button>
     </form>
-  );
-}
-
-function WorkshopsRung() {
-  return (
-    <section id="workshops" className="space-y-4">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-aim-teal">Paid workshops</p>
-        <h2 className="mt-1 text-2xl font-semibold text-aim-navy">Hands-on workshops and cohorts</h2>
-        <p className="mt-2 rounded-2xl bg-white p-4 text-sm font-medium leading-6 text-aim-navy ring-1 ring-black/5">
-          {NON_CLINICAL_RECEIPT_NOTICE}
-        </p>
-      </div>
-      <div className="grid gap-4">
-        {PAID_WORKSHOPS.map((workshop) => (
-          <WorkshopCard key={workshop.id} workshopId={workshop.id} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function WorkshopCard({ workshopId }: { workshopId: string }) {
-  const workshop = PAID_WORKSHOPS.find((item) => item.id === workshopId)!;
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [email, setEmail] = useState('');
-  const [consent, setConsent] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [waitlistRef, setWaitlistRef] = useState<string | null>(null);
-
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    setError(null);
-    if (!firstName.trim() || !lastName.trim()) {
-      setError('Please enter your first and last name.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const response = await fetch('/api/education/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          workshop_id: workshop.id,
-          first_name: firstName.trim(),
-          last_name: lastName.trim(),
-          email: email.trim(),
-          marketing_consent: consent,
-          page_path: '/education',
-          ...getUtmsForPayload(),
-        }),
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error || 'We could not start checkout.');
-      if (payload.mode === 'checkout' && payload.url) {
-        window.location.href = payload.url;
-        return;
-      }
-      setWaitlistRef(payload.reference || 'saved');
-    } catch (submitError) {
-      setError(submitError instanceof Error ? submitError.message : 'We could not start checkout.');
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  return (
-    <article className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 sm:p-6">
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="text-lg font-semibold text-aim-navy">{workshop.title}</h3>
-        <p className="shrink-0 text-lg font-semibold text-aim-teal">{workshop.priceLabel}</p>
-      </div>
-      <p className="mt-2 text-sm leading-6 text-aim-slate/80">{workshop.summary}</p>
-      <p className="mt-3 text-sm font-medium text-aim-navy">{NON_CLINICAL_RECEIPT_NOTICE}</p>
-
-      {waitlistRef ? (
-        <p className="mt-4 rounded-xl bg-aim-teal/10 p-3 text-sm leading-6 text-aim-navy">
-          You are on the workshop list. Reference {waitlistRef}. The clinic will follow up with next steps.
-        </p>
-      ) : (
-        <form onSubmit={submit} className="mt-4 space-y-3">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Input aria-label="First name" placeholder="First name" value={firstName} onChange={(e) => setFirstName(e.target.value)} className="h-12" />
-            <Input aria-label="Last name" placeholder="Last name" value={lastName} onChange={(e) => setLastName(e.target.value)} className="h-12" />
-          </div>
-          <Input aria-label="Email" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="h-12" />
-          <ConsentCheckbox id={`workshop-consent-${workshop.id}`} checked={consent} onChecked={setConsent} />
-          {error && <p className="text-sm text-red-700">{error}</p>}
-          <Button type="submit" disabled={submitting} className="h-12 w-full bg-aim-cta-primary text-white hover:bg-aim-cta-primary/90">
-            {submitting ? 'Saving…' : `Reserve · ${workshop.priceLabel}`}
-          </Button>
-        </form>
-      )}
-    </article>
   );
 }
 
@@ -646,6 +561,7 @@ function WorkforceTrack() {
           Built for HR leaders and HSE/safety managers in office, industrial/trades, and healthcare settings.
           A person from the clinic follows up on paid programs and on-site dates.
         </p>
+        <p className="mt-2 text-sm leading-6 text-aim-slate/80">{COVERAGE_ELIGIBILITY_NOTE}</p>
       </section>
 
       <div className="grid gap-3">
@@ -661,23 +577,30 @@ function WorkforceTrack() {
       </div>
 
       <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h3 className="text-lg font-semibold text-aim-navy">Employer MSI brief</h3>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-12 border-aim-navy text-aim-navy"
+            onClick={() => downloadTextFile('edmonton-employer-msi-wcb-brief.txt', EMPLOYER_BRIEF_TEXT)}
+          >
+            <Download className="mr-2 h-4 w-4" aria-hidden="true" />
+            Download the employer brief
+          </Button>
+        </div>
+        <p className="mt-2 text-sm leading-6 text-aim-slate/80">
+          The brief downloads immediately. Use the form below if you also want a lunch-and-learn or workshop inquiry.
+        </p>
+      </section>
+
+      <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 sm:p-6">
         <h3 className="text-lg font-semibold text-aim-navy">Request a briefing or workshop</h3>
         {reference ? (
           <div className="mt-4">
             <CheckCircle2 className="h-7 w-7 text-aim-teal" aria-hidden="true" />
             <p className="mt-2 font-semibold text-aim-navy">Inquiry received</p>
-            <p className="mt-1 text-sm leading-6 text-aim-slate">
-              Reference {reference}. If you asked for the employer brief, the download should start automatically.
-            </p>
-            <Button
-              type="button"
-              variant="outline"
-              className="mt-4 h-12 border-aim-navy text-aim-navy"
-              onClick={() => downloadTextFile('edmonton-employer-msi-wcb-brief.txt', EMPLOYER_BRIEF_TEXT)}
-            >
-              <Download className="mr-2 h-4 w-4" aria-hidden="true" />
-              Download the employer brief
-            </Button>
+            <p className="mt-1 text-sm leading-6 text-aim-slate">Reference {reference}.</p>
           </div>
         ) : (
           <form onSubmit={submit} className="mt-4 space-y-3">

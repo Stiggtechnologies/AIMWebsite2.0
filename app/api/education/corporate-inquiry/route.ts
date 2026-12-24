@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { CORPORATE_PROGRAMS } from '@/lib/education/catalog';
-import { corporateInquirySchema } from '@/lib/education/schemas';
+import { corporateInquirySchema, payloadContainsHealthDetails } from '@/lib/education/schemas';
 import { insertOptionalRow, splitContactName, writeEducationLead } from '@/lib/education/store';
 import { blockPHIInPayload } from '@/lib/phi-validator';
 import { checkRateLimit, getRateLimitHeaders } from '@/lib/rate-limiter';
@@ -23,6 +23,13 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json(
       { error: 'Invalid request' },
+      { status: 400, headers: getRateLimitHeaders(rateLimit) },
+    );
+  }
+
+  if (payloadContainsHealthDetails(body)) {
+    return NextResponse.json(
+      { error: 'Please leave out quiz answers, symptoms, and other health details.' },
       { status: 400, headers: getRateLimitHeaders(rateLimit) },
     );
   }

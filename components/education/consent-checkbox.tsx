@@ -23,7 +23,7 @@ export function ConsentCheckbox({
       <span className="text-sm leading-6 text-aim-slate">
         {MARKETING_CONSENT_LABEL}
         <span className="mt-1 block text-xs text-aim-slate/70">
-          This is a separate PIPA and CASL opt-in for education emails. It is not consent for clinical care.
+          Optional. Leave unchecked if you only want the guide or session confirmation. This is a separate PIPA and CASL opt-in for marketing emails.
         </span>
       </span>
     </label>

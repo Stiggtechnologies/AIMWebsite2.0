@@ -56,7 +56,6 @@ export type QuizRecommendation = {
   summary: string;
   tips: string[];
   session: FreeSession;
-  paidNextStep: string | null;
 };
 
 const SESSION_BY_CONCERN: Record<QuizConcern, string> = {
@@ -105,20 +104,12 @@ export function recommendFromQuiz(answers: QuizAnswers): QuizRecommendation {
           ? 'You asked to start with a self-paced guide. The matching monthly session is still a useful next step if you want live teaching.'
           : 'The monthly sessions run hybrid: in-clinic at Centre 87 and live online.';
 
-  const paidNextStep =
-    answers.concern === 'knees_hips' && (answers.duration === 'over_3_months' || answers.duration === '6_weeks_to_3_months')
-      ? '4-Week Mobility & Osteoarthritis Cohort'
-      : answers.concern === 'back_spine'
-        ? 'Back & Core Resilience Hands-On Workshop'
-        : null;
-
   return {
     guideId: guide.id,
     guideTitle: guide.title,
     summary: `${durationNote} ${formatNote}`,
     tips: tipsFor(answers),
     session,
-    paidNextStep,
   };
 }
 
@@ -135,9 +126,10 @@ export function buildGuideText(answers: QuizAnswers, recommendation: QuizRecomme
     `Recommended free session: ${recommendation.session.title}`,
     `Presenter: ${recommendation.session.presenter}`,
     `When: ${recommendation.session.monthLabel} · Hybrid (Centre 87 + live Zoom)`,
-    recommendation.paidNextStep ? `Optional paid workshop: ${recommendation.paidNextStep}` : null,
     '',
     'This guide is general physiotherapy education. It is not an individual assessment, diagnosis, or treatment.',
+    'WCB, auto-injury, and extended health coverage depend on your individual plan and payer eligibility.',
+    'If you have acute or red-flag symptoms, seek prompt clinical evaluation.',
     'If you want clinical care, book a 1-on-1 assessment at https://aimphysiotherapy.ca/book',
   ]
     .filter((line): line is string => line !== null)

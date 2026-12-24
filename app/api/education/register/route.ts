@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getFreeSession, getPaidWorkshop } from '@/lib/education/catalog';
-import { educationRegisterSchema } from '@/lib/education/schemas';
+import { getFreeSession } from '@/lib/education/catalog';
+import { educationRegisterSchema, payloadContainsHealthDetails } from '@/lib/education/schemas';
 import {
   insertOptionalRow,
   queueEducationJob,
@@ -28,6 +28,13 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json(
       { error: 'Invalid request' },
+      { status: 400, headers: getRateLimitHeaders(rateLimit) },
+    );
+  }
+
+  if (payloadContainsHealthDetails(body)) {
+    return NextResponse.json(
+      { error: 'Please leave out quiz answers, symptoms, and other health details.' },
       { status: 400, headers: getRateLimitHeaders(rateLimit) },
     );
   }
@@ -62,39 +69,37 @@ export async function POST(request: NextRequest) {
   );
 
   try {
-    if (input.kind === 'quiz_guide') {
+    if (input.kind === 'guide_request') {
       const names = splitContactName(input.full_name);
       const lead = await writeEducationLead({
         firstName: names.firstName,
         lastName: names.lastName,
         email: input.email,
-        funnelType: 'education_quiz',
-        contentTopic: input.quiz_answers.concern,
+        funnelType: 'education_guide',
+        contentTopic: input.topic_title,
         notes: [
-          'Education quiz guide request',
-          `Concern: ${input.quiz_answers.concern}`,
-          `Duration: ${input.quiz_answers.duration}`,
-          `Goal: ${input.quiz_answers.goal}`,
-          `Demand: ${input.quiz_answers.demand}`,
-          `Format: ${input.quiz_answers.format}`,
-          'Marketing consent: yes',
-        ].join(' · '),
+          'Education guide request',
+          `Topic: ${input.topic_title}`,
+          input.session_title ? `Recommended talk: ${input.session_title}` : null,
+          `Marketing consent: ${input.marketing_consent ? 'yes' : 'no'}`,
+        ]
+          .filter(Boolean)
+          .join(' · '),
         landingPage: input.page_path || '/education',
         utms,
-        notificationTitle: 'New education quiz guide request',
-        requestLabel: 'Pain and recovery self-check guide',
+        notificationTitle: 'New education guide request',
+        requestLabel: input.topic_title,
       });
 
       await insertOptionalRow(lead.supabase, 'education_registrations', {
         clinic_id: lead.clinicId,
         crm_lead_id: lead.leadId,
         reference: lead.reference,
-        registration_type: 'quiz_guide',
+        registration_type: 'guide_request',
         first_name: names.firstName,
         last_name: names.lastName,
         email: input.email,
-        marketing_consent: true,
-        quiz_answers: input.quiz_answers,
+        marketing_consent: Boolean(input.marketing_consent),
         source: 'website-education',
       });
 
@@ -106,7 +111,8 @@ export async function POST(request: NextRequest) {
         payload: {
           email: input.email,
           reference: lead.reference,
-          quiz_answers: input.quiz_answers,
+          topic_title: input.topic_title,
+          session_title: input.session_title || null,
         },
       });
 
@@ -116,80 +122,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (input.kind === 'free_session') {
-      const session = getFreeSession(input.session_id);
-      if (!session || session.isoDate !== input.session_date) {
-        return NextResponse.json(
-          { error: 'Please choose a listed education session.' },
-          { status: 400, headers: getRateLimitHeaders(rateLimit) },
-        );
-      }
-
-      const lead = await writeEducationLead({
-        firstName: input.first_name,
-        lastName: input.last_name,
-        email: input.email,
-        phone: input.phone,
-        funnelType: 'education_free_session',
-        contentTopic: session.id,
-        notes: [
-          `Free education session: ${session.title}`,
-          `Date: ${session.isoDate}`,
-          `Format: ${input.format === 'in_clinic' ? 'In-clinic at Centre 87' : 'Live Zoom'}`,
-          `Presenter: ${session.presenter}`,
-          `Marketing consent: ${input.marketing_consent ? 'yes' : 'no'}`,
-        ].join(' · '),
-        landingPage: input.page_path || '/education',
-        utms,
-        notificationTitle: 'New free education session registration',
-        requestLabel: session.title,
-      });
-
-      await insertOptionalRow(lead.supabase, 'education_registrations', {
-        clinic_id: lead.clinicId,
-        crm_lead_id: lead.leadId,
-        reference: lead.reference,
-        registration_type: 'free_session',
-        first_name: input.first_name,
-        last_name: input.last_name,
-        email: input.email,
-        phone: input.phone || '',
-        session_id: session.id,
-        session_date: session.isoDate,
-        format: input.format,
-        marketing_consent: input.marketing_consent,
-        source: 'website-education',
-      });
-
-      await queueEducationJob(lead.supabase, {
-        clinic_id: lead.clinicId,
-        crm_lead_id: lead.leadId,
-        job_type: 'instant_confirm_ics',
-        status: 'queued',
-        payload: {
-          email: input.email,
-          reference: lead.reference,
-          session_id: session.id,
-          session_date: session.isoDate,
-          format: input.format,
-        },
-      });
-
+    const session = getFreeSession(input.session_id);
+    if (!session || session.isoDate !== input.session_date) {
       return NextResponse.json(
-        {
-          success: true,
-          reference: lead.reference,
-          session_id: session.id,
-          session_date: session.isoDate,
-        },
-        { headers: getRateLimitHeaders(rateLimit) },
-      );
-    }
-
-    const workshop = getPaidWorkshop(input.workshop_id);
-    if (!workshop) {
-      return NextResponse.json(
-        { error: 'Please choose a listed workshop.' },
+        { error: 'Please choose a listed education session.' },
         { status: 400, headers: getRateLimitHeaders(rateLimit) },
       );
     }
@@ -199,37 +135,58 @@ export async function POST(request: NextRequest) {
       lastName: input.last_name,
       email: input.email,
       phone: input.phone,
-      funnelType: 'education_workshop_waitlist',
-      contentTopic: workshop.id,
+      funnelType: 'education_free_session',
+      contentTopic: session.id,
       notes: [
-        `Workshop waitlist: ${workshop.title}`,
-        `Price: ${workshop.priceLabel} CAD`,
-        'Non-clinical educational workshop',
+        `Free education session: ${session.title}`,
+        `Date: ${session.isoDate}`,
+        `Format: ${input.format === 'in_clinic' ? 'In-clinic at Centre 87' : 'Live Zoom'}`,
+        `Presenter: ${session.presenter}`,
         `Marketing consent: ${input.marketing_consent ? 'yes' : 'no'}`,
       ].join(' · '),
       landingPage: input.page_path || '/education',
       utms,
-      notificationTitle: 'New education workshop waitlist',
-      requestLabel: workshop.title,
+      notificationTitle: 'New free education session registration',
+      requestLabel: session.title,
     });
 
     await insertOptionalRow(lead.supabase, 'education_registrations', {
       clinic_id: lead.clinicId,
       crm_lead_id: lead.leadId,
       reference: lead.reference,
-      registration_type: 'workshop_waitlist',
+      registration_type: 'free_session',
       first_name: input.first_name,
       last_name: input.last_name,
       email: input.email,
       phone: input.phone || '',
-      session_id: workshop.id,
-      session_date: workshop.isoDate,
-      marketing_consent: input.marketing_consent,
+      session_id: session.id,
+      session_date: session.isoDate,
+      format: input.format,
+      marketing_consent: Boolean(input.marketing_consent),
       source: 'website-education',
     });
 
+    await queueEducationJob(lead.supabase, {
+      clinic_id: lead.clinicId,
+      crm_lead_id: lead.leadId,
+      job_type: 'instant_confirm_ics',
+      status: 'queued',
+      payload: {
+        email: input.email,
+        reference: lead.reference,
+        session_id: session.id,
+        session_date: session.isoDate,
+        format: input.format,
+      },
+    });
+
     return NextResponse.json(
-      { success: true, mode: 'waitlist', reference: lead.reference },
+      {
+        success: true,
+        reference: lead.reference,
+        session_id: session.id,
+        session_date: session.isoDate,
+      },
       { headers: getRateLimitHeaders(rateLimit) },
     );
   } catch (error) {

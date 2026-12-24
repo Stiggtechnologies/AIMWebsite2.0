@@ -1,13 +1,15 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  COVERAGE_ELIGIBILITY_NOTE,
   FREE_SESSION_DISCLAIMER,
   HERCULES_GRANT_CREDENTIALS,
+  LIVE_SESSION_SAFETY_NOTE,
   MARKETING_CONSENT_LABEL,
-  NON_CLINICAL_RECEIPT_NOTICE,
 } from './copy.ts';
+import { payloadContainsHealthDetails } from './schemas.ts';
 
 const ROOT = join(process.cwd());
 const SCAN_DIRS = [
@@ -41,8 +43,12 @@ describe('education CPTA and HPA copy', () => {
       'This free session provides general physiotherapy education only and is not an individual physiotherapy assessment or treatment.',
     );
     assert.equal(
-      NON_CLINICAL_RECEIPT_NOTICE,
-      'Non-Clinical Educational Workshop — Not Eligible for Physiotherapy Insurance Reimbursement.',
+      LIVE_SESSION_SAFETY_NOTE,
+      'General physiotherapy education only—not an individual assessment or treatment. Recordings capture the presenter only. If you have acute or red-flag symptoms, seek prompt clinical evaluation.',
+    );
+    assert.equal(
+      COVERAGE_ELIGIBILITY_NOTE,
+      'WCB, auto-injury, and extended health coverage depend on your individual plan and payer eligibility.',
     );
     assert.match(MARKETING_CONSENT_LABEL, /unsubscribe anytime/);
   });
@@ -57,6 +63,27 @@ describe('education CPTA and HPA copy', () => {
       assert.equal(/\bSpecialist\b/.test(text), false, file);
       assert.equal(/#1\b/.test(text), false, file);
       assert.equal(/\bBest\b/.test(text), false, file);
+      assert.equal(/generic exercise sheets fail/i.test(text), false, file);
+      assert.equal(/most trusted/i.test(text), false, file);
+      assert.equal(/CFT mastery/i.test(text), false, file);
+      assert.equal(/complete recovery/i.test(text), false, file);
     }
+  });
+
+  test('Phase 1 has no consumer workshop checkout route', () => {
+    assert.equal(existsSync(join(ROOT, 'app/api/education/checkout/route.ts')), false);
+  });
+
+  test('quiz health details are rejected from education payloads', () => {
+    assert.equal(payloadContainsHealthDetails({ quiz_answers: { concern: 'back_spine' } }), true);
+    assert.equal(payloadContainsHealthDetails({ concern: 'back_spine', duration: 'over_3_months' }), true);
+    assert.equal(
+      payloadContainsHealthDetails({
+        kind: 'guide_request',
+        topic_title: 'Back & Spine Recovery Guide',
+        session_title: 'Back Pain Without the Guesswork: What Actually Works',
+      }),
+      false,
+    );
   });
 });
