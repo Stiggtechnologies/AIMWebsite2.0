@@ -75,6 +75,11 @@ export function Footer() {
                     </Link>
                   </li>
                   <li>
+                    <Link href="/education" className="text-sm leading-6 text-gray-300 hover:text-aim-teal transition-colors">
+                      Education
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/intake" className="text-sm leading-6 text-gray-300 hover:text-aim-teal transition-colors">
                       Start Intake
                     </Link>

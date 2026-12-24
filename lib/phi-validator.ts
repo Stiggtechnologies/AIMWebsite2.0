@@ -48,6 +48,8 @@ const CONTACT_FIELD_EXEMPTIONS: Record<string, readonly PhiPatternName[]> = {
   preferred_date: ['dateOfBirth'],
   preferred_time: ['dateOfBirth'],
   preferred_times: ['dateOfBirth'],
+  session_date: ['dateOfBirth'],
+  from_free_session: ['dateOfBirth'],
 };
 
 /** Pattern names a given field name is allowed to contain. */
