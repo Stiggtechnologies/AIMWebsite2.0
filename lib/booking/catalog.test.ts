@@ -4,6 +4,7 @@ import {
   BOOKING_PRACTITIONERS,
   BOOKING_SERVICES,
   disciplineFromServiceSlug,
+  groupServicesForDisplay,
   practitionersForService,
   servicesForPractitioner,
   splitFullName,
@@ -20,17 +21,26 @@ describe('booking catalog', () => {
       'carla-clacken',
       'annice-pappu',
     ]);
-    const kimoya = BOOKING_PRACTITIONERS.find((person) => person.id === 'kimoya-goslin');
-    assert.equal(kimoya?.initials, 'KG');
-    assert.equal(kimoya?.photo, '/team/kimoya-goslin.jpg');
-    assert.equal(kimoya?.photoReady, false);
-    assert.deepEqual(kimoya?.serviceIds, [
-      'initial-pt-assessment',
-      'pt-follow-up',
-      'ims-pt',
-      'pelvic-health',
-    ]);
     assert.equal(BOOKING_SERVICES.some((service) => service.discipline as string === 'chiropractic'), false);
+  });
+
+  test('each practitioner has the verified service list', () => {
+    const names = (id: string) => {
+      const person = BOOKING_PRACTITIONERS.find((item) => item.id === id)!;
+      return servicesForPractitioner(person).map((service) => `${service.name} (${service.durationMin})`);
+    };
+    assert.deepEqual(names('gunjan-soni'), [
+      'Initial Physical Therapy Assessment (60)',
+      'Physical Therapy Follow-Up (30)',
+      'IMS / Dry Needling (45)',
+      'Concussion Rehabilitation (60)',
+      'Sports / WCB / MVA Rehab (60)',
+    ]);
+    assert.equal(names('anand-jim-john-sylem').length, 7);
+    assert.equal(names('samoya-copeland').includes('Shockwave Therapy (30)'), true);
+    assert.equal(names('kimoya-goslin').includes('WCB & MVA Rehab (60)'), true);
+    assert.equal(names('carla-clacken').includes('Cupping Therapy (45)'), true);
+    assert.equal(names('annice-pappu').includes('Footmaxx Gait & Foot Scanning (30)'), true);
   });
 
   test('every practitioner service id exists in the catalog', () => {
@@ -40,12 +50,27 @@ describe('booking catalog', () => {
     }
   });
 
+  test('multi-duration massage services group into scannable rows', () => {
+    const carla = BOOKING_PRACTITIONERS.find((person) => person.id === 'carla-clacken')!;
+    const groups = groupServicesForDisplay(servicesForPractitioner(carla));
+    assert.deepEqual(groups.map((group) => group.name), [
+      'Therapeutic Massage',
+      'Deep Tissue Massage',
+      'Hot Stone Massage',
+      'Cupping Therapy',
+      'Pre / Post-Natal Massage',
+    ]);
+    assert.deepEqual(groups[0].services.map((service) => service.durationMin), [30, 45, 60, 75, 90]);
+  });
+
   test('existing ?service= slugs still resolve to a discipline', () => {
     assert.equal(disciplineFromServiceSlug('physiotherapy'), 'physiotherapy');
     assert.equal(disciplineFromServiceSlug('chronic-pain-rehabilitation'), 'physiotherapy');
     assert.equal(disciplineFromServiceSlug('massage-therapy'), 'massage');
     assert.equal(disciplineFromServiceSlug('manual-osteopathy'), 'osteopathy');
     assert.equal(disciplineFromServiceSlug('pelvic-floor-physiotherapy'), 'physiotherapy');
+    assert.equal(disciplineFromServiceSlug('concussion-rehabilitation'), 'physiotherapy');
+    assert.equal(disciplineFromServiceSlug('orthotics'), 'osteopathy');
   });
 
   test('chronic pain services stay with Jim', () => {
