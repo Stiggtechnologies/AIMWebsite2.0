@@ -34,6 +34,20 @@ const bookingConfirmSchema = z.object({
   booking_mode: z.enum(['PATIENT_SELF_BOOK', 'EMPLOYER_CONSULT', 'INSURER_REFERRAL', 'CALLBACK_REQUIRED']).optional(),
   urgency: z.enum(['low', 'medium', 'high']).optional(),
   notes: z.string().optional(),
+  // Optional structured fields from the Jane-style /book flow. Existing
+  // callers (AI intake) omit them; the insert still succeeds and notes
+  // remain the readable front-desk summary.
+  practitioner: z.string().trim().optional(),
+  practitioner_id: z.string().trim().optional(),
+  service: z.string().trim().optional(),
+  service_id: z.string().trim().optional(),
+  discipline: z.string().trim().optional(),
+  preferred_date: z.string().trim().optional(),
+  preferred_time: z.string().trim().optional(),
+  patient_type: z.enum(['new', 'returning']).optional(),
+  coverage: z.string().trim().optional(),
+  sms_consent: z.boolean().optional(),
+  phone: z.string().trim().optional(),
   utm_source: optionalUtm,
   utm_medium: optionalUtm,
   utm_campaign: optionalUtm,
@@ -132,13 +146,22 @@ export async function POST(request: NextRequest) {
           : validatedData.urgency === 'medium' ? 'medium' : 'low',
         urgency_level: validatedData.urgency || 'low',
         channel_source: 'website',
-        funnel_type: validatedData.program || null,
+        funnel_type: validatedData.service_id || validatedData.program || null,
         ...utms,
         notes: [
           `Persona: ${validatedData.persona}`,
           validatedData.booking_mode ? `Mode: ${validatedData.booking_mode}` : null,
+          validatedData.practitioner ? `Practitioner: ${validatedData.practitioner}` : null,
+          validatedData.service ? `Service: ${validatedData.service}` : null,
+          validatedData.discipline ? `Discipline: ${validatedData.discipline}` : null,
           validatedData.preferred_times?.length
             ? `Preferred: ${validatedData.preferred_times.join(', ')}` : null,
+          validatedData.preferred_date && validatedData.preferred_time
+            ? `Preferred slot: ${validatedData.preferred_date} ${validatedData.preferred_time}` : null,
+          validatedData.patient_type ? `Patient type: ${validatedData.patient_type}` : null,
+          validatedData.coverage ? `Coverage: ${validatedData.coverage}` : null,
+          validatedData.sms_consent === true ? 'SMS consent: yes'
+            : validatedData.sms_consent === false ? 'SMS consent: no' : null,
           validatedData.notes || null,
         ].filter(Boolean).join(' · '),
       })
@@ -187,7 +210,14 @@ export async function POST(request: NextRequest) {
         metadata: {
           persona: validatedData.persona,
           location: validatedData.location,
-          created_via: 'ai_chat',
+          created_via: validatedData.practitioner_id || validatedData.service_id ? 'self_book' : 'ai_chat',
+          practitioner: validatedData.practitioner,
+          practitioner_id: validatedData.practitioner_id,
+          service: validatedData.service,
+          service_id: validatedData.service_id,
+          discipline: validatedData.discipline,
+          preferred_date: validatedData.preferred_date,
+          preferred_time: validatedData.preferred_time,
         },
       })
       .select()
@@ -208,6 +238,15 @@ export async function POST(request: NextRequest) {
         persona: validatedData.persona,
         location: locationSlug,
         booking_mode: validatedData.booking_mode,
+        practitioner: validatedData.practitioner,
+        practitioner_id: validatedData.practitioner_id,
+        service: validatedData.service,
+        service_id: validatedData.service_id,
+        discipline: validatedData.discipline,
+        preferred_date: validatedData.preferred_date,
+        preferred_time: validatedData.preferred_time,
+        patient_type: validatedData.patient_type,
+        coverage: validatedData.coverage,
       },
     });
 
@@ -220,7 +259,11 @@ export async function POST(request: NextRequest) {
       name: `${validatedData.first_name?.trim() || 'Web'} ${validatedData.last_name?.trim() || 'enquiry'}`,
       email,
       phone,
-      requestLabel: validatedData.program || validatedData.booking_mode || 'Booking / callback request',
+      requestLabel: [
+        validatedData.service || validatedData.program || validatedData.booking_mode || 'Booking / callback request',
+        validatedData.practitioner ? `with ${validatedData.practitioner}` : null,
+        validatedData.preferred_times?.[0] || null,
+      ].filter(Boolean).join(' · '),
       source: utms.utm_source || 'website',
       location: locationSlug,
       replyTo: email,
