@@ -35,12 +35,14 @@ import {
   formatDuration,
   getBookingPractitioner,
   getBookingService,
+  groupServicesForDisplay,
   servicesForPractitioner,
   splitFullName,
   type BookingPractitioner,
   type BookingService,
   type CoverageId,
   type DisciplineFilter,
+  type ServiceDisplayGroup,
 } from '@/lib/booking/catalog';
 import {
   formatPreferredDateTime,
@@ -64,12 +66,16 @@ type PatientType = 'new' | 'returning';
 
 const STEP_LABELS = ['Practitioner', 'Time', 'Details', 'Done'] as const;
 
-function uniqueServicesForFilter(filter: DisciplineFilter): BookingService[] {
+function uniqueServicesForFilter(
+  filter: DisciplineFilter,
+  practitioners: BookingPractitioner[],
+  services: BookingService[],
+): BookingService[] {
   const seen = new Set<string>();
   const list: BookingService[] = [];
-  for (const person of BOOKING_PRACTITIONERS) {
+  for (const person of practitioners) {
     if (filter !== 'all' && person.discipline !== filter) continue;
-    for (const service of servicesForPractitioner(person)) {
+    for (const service of servicesForPractitioner(person, services)) {
       if (seen.has(service.id)) continue;
       seen.add(service.id);
       list.push(service);
@@ -78,7 +84,13 @@ function uniqueServicesForFilter(filter: DisciplineFilter): BookingService[] {
   return list;
 }
 
-export function BookingFlow() {
+export function BookingFlow({
+  practitioners = BOOKING_PRACTITIONERS,
+  services = BOOKING_SERVICES,
+}: {
+  practitioners?: BookingPractitioner[];
+  services?: BookingService[];
+}) {
   const searchParams = useSearchParams();
   const { personaType, trackFormStart, trackBookingConfirmation } = useTracking();
   const siteService = searchParams.get('service');
@@ -121,16 +133,16 @@ export function BookingFlow() {
   }, []);
 
   useEffect(() => {
-    const hinted = disciplineFromServiceSlug(siteService);
+    const hinted = disciplineFromServiceSlug(siteService, services);
     if (hinted) setFilter(hinted);
     const coverageHint = coverageHintFromServiceSlug(siteService);
     if (coverageHint) setCoverage(coverageHint);
-  }, [siteService]);
+  }, [siteService, services]);
 
   const practitioner = practitionerId && practitionerId !== ANY_PRACTITIONER_ID
-    ? getBookingPractitioner(practitionerId)
+    ? getBookingPractitioner(practitionerId, practitioners)
     : undefined;
-  const service = serviceId ? getBookingService(serviceId) : undefined;
+  const service = serviceId ? getBookingService(serviceId, services) : undefined;
   const durationMin = service?.durationMin ?? 60;
 
   const days = useMemo(() => upcomingBookableDays(durationMin), [durationMin]);
@@ -144,10 +156,11 @@ export function BookingFlow() {
     if (!isoDate && days[0]) setIsoDate(days[0].isoDate);
   }, [step, isoDate, days]);
 
-  const visiblePractitioners = BOOKING_PRACTITIONERS.filter((person) => {
+  const visiblePractitioners = practitioners.filter((person) => {
+    if (person.acceptingNewClients === false) return false;
     if (filter !== 'all' && person.discipline !== filter) return false;
     if (!siteService) return true;
-    return servicesForPractitioner(person).some((item) => item.siteSlugs.includes(siteService));
+    return servicesForPractitioner(person, services).some((item) => item.siteSlugs.includes(siteService));
   });
 
   const restrictionSlug = siteService && SERVICE_BOOKING_RULES[siteService as ServiceSlug]
@@ -332,11 +345,12 @@ export function BookingFlow() {
               <StepOne
                 filter={filter}
                 onFilter={setFilter}
-                practitioners={visiblePractitioners.length ? visiblePractitioners : BOOKING_PRACTITIONERS.filter((p) => filter === 'all' || p.discipline === filter)}
+                practitioners={visiblePractitioners.length ? visiblePractitioners : practitioners.filter((p) => p.acceptingNewClients !== false && (filter === 'all' || p.discipline === filter))}
                 siteService={siteService}
                 anyPickerOpen={anyPickerOpen}
                 onToggleAny={() => setAnyPickerOpen((open) => !open)}
-                anyServices={uniqueServicesForFilter(filter)}
+                anyServices={uniqueServicesForFilter(filter, practitioners, services)}
+                catalogServices={services}
                 onSelect={selectPractitionerService}
               />
             )}
@@ -438,6 +452,7 @@ function StepOne({
   anyPickerOpen,
   onToggleAny,
   anyServices,
+  catalogServices,
   onSelect,
 }: {
   filter: DisciplineFilter;
@@ -447,6 +462,7 @@ function StepOne({
   anyPickerOpen: boolean;
   onToggleAny: () => void;
   anyServices: BookingService[];
+  catalogServices: BookingService[];
   onSelect: (practitionerId: string, serviceId: string) => void;
 }) {
   return (
@@ -492,12 +508,12 @@ function StepOne({
         {anyPickerOpen && (
           <div className="border-t border-aim-divider-gray/60 px-3 py-3 sm:px-4">
             <div className="flex flex-col gap-2">
-              {anyServices.map((item) => (
-                <ServiceRow
-                  key={item.id}
-                  service={item}
-                  highlighted={Boolean(siteService && item.siteSlugs.includes(siteService))}
-                  onClick={() => onSelect(ANY_PRACTITIONER_ID, item.id)}
+              {groupServicesForDisplay(anyServices).map((group) => (
+                <ServiceGroupRow
+                  key={group.key}
+                  group={group}
+                  siteService={siteService}
+                  onSelect={(serviceId) => onSelect(ANY_PRACTITIONER_ID, serviceId)}
                 />
               ))}
             </div>
@@ -509,6 +525,7 @@ function StepOne({
         <PractitionerCard
           key={person.id}
           practitioner={person}
+          services={catalogServices}
           siteService={siteService}
           onSelect={onSelect}
         />
@@ -519,14 +536,18 @@ function StepOne({
 
 function PractitionerCard({
   practitioner,
+  services,
   siteService,
   onSelect,
 }: {
   practitioner: BookingPractitioner;
+  services: BookingService[];
   siteService: string | null;
   onSelect: (practitionerId: string, serviceId: string) => void;
 }) {
-  const services = servicesForPractitioner(practitioner);
+  const [expanded, setExpanded] = useState(false);
+  const groups = groupServicesForDisplay(servicesForPractitioner(practitioner, services));
+  const visibleGroups = expanded || groups.length <= 5 ? groups : groups.slice(0, 5);
   return (
     <article className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 sm:p-5">
       <div className="flex items-start gap-3">
@@ -538,16 +559,71 @@ function PractitionerCard({
         </div>
       </div>
       <div className="mt-4 flex flex-col gap-2">
-        {services.map((service) => (
-          <ServiceRow
-            key={service.id}
-            service={service}
-            highlighted={Boolean(siteService && service.siteSlugs.includes(siteService))}
-            onClick={() => onSelect(practitioner.id, service.id)}
+        {visibleGroups.map((group) => (
+          <ServiceGroupRow
+            key={group.key}
+            group={group}
+            siteService={siteService}
+            onSelect={(serviceId) => onSelect(practitioner.id, serviceId)}
           />
         ))}
+        {groups.length > 5 && (
+          <button
+            type="button"
+            onClick={() => setExpanded((open) => !open)}
+            className="min-h-[44px] rounded-xl px-3 text-left text-sm font-semibold text-aim-teal hover:bg-aim-steel-blue"
+          >
+            {expanded ? 'Show fewer services' : `Show all ${groups.length} services`}
+          </button>
+        )}
       </div>
     </article>
+  );
+}
+
+function ServiceGroupRow({
+  group,
+  siteService,
+  onSelect,
+}: {
+  group: ServiceDisplayGroup;
+  siteService: string | null;
+  onSelect: (serviceId: string) => void;
+}) {
+  const highlighted = Boolean(siteService && group.services.some((service) => service.siteSlugs.includes(siteService)));
+  if (group.services.length === 1) {
+    const service = group.services[0];
+    return (
+      <ServiceRow
+        service={service}
+        highlighted={highlighted}
+        onClick={() => onSelect(service.id)}
+      />
+    );
+  }
+
+  return (
+    <div
+      className={cn(
+        'rounded-xl px-3 py-2.5',
+        highlighted ? 'bg-aim-steel-blue ring-1 ring-aim-teal/40' : 'bg-[#F7FAFB]'
+      )}
+    >
+      <p className="text-sm font-medium leading-5 text-aim-navy">{group.name}</p>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {group.services.map((service) => (
+          <button
+            key={service.id}
+            type="button"
+            onClick={() => onSelect(service.id)}
+            aria-label={`${group.name}, ${formatDuration(service.durationMin)}`}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-white px-3 text-xs font-semibold text-aim-navy ring-1 ring-aim-divider-gray/80 hover:bg-aim-steel-blue"
+          >
+            {service.durationMin} min
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 

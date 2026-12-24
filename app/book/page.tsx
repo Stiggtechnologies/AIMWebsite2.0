@@ -1,7 +1,12 @@
 import { Suspense } from 'react';
 import { BookingFlow } from '@/components/booking/booking-flow';
+import { loadBookingCatalog } from '@/lib/booking/load-catalog';
 
-export default function BookPage() {
+export const revalidate = 60;
+
+export default async function BookPage() {
+  const catalog = await loadBookingCatalog();
+
   return (
     <Suspense
       fallback={
@@ -10,7 +15,7 @@ export default function BookPage() {
         </div>
       }
     >
-      <BookingFlow />
+      <BookingFlow practitioners={catalog.practitioners} services={catalog.services} />
     </Suspense>
   );
 }
