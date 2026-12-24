@@ -66,6 +66,16 @@ describe('a patient can actually book', () => {
     assert.equal(r.isValid, true, `rejected an education session date: ${r.violations.join('; ')}`);
   });
 
+  test('education session identifiers that embed a calendar date are accepted', () => {
+    const r = blockPHIInPayload({
+      email: 'someone@example.com',
+      session_id: 'b2c-free-back-talk-2027-01-14',
+      session_slug: 'b2c-free-back-talk-2027-01-14',
+      session_date: '2027-01-14',
+    });
+    assert.equal(r.isValid, true, `rejected an education session identifier: ${r.violations.join('; ')}`);
+  });
+
   test('Google Ads UTM fields are not treated as PHI', () => {
     const r = blockPHIInPayload(bookingPayload('780-555-0142', {
       utm_source: 'google',
@@ -100,6 +110,25 @@ describe('the guard still guards', () => {
   test('a phone number in a NON-contact field is still blocked', () => {
     const r = blockPHIInPayload(bookingPayload('780-555-0142', { notes: 'call my wife on 780-555-9999' }));
     assert.equal(r.isValid, false, 'the exemption leaked to an unrelated field');
+  });
+
+  test('a date of birth in a user-typed education field is still blocked', () => {
+    const r = blockPHIInPayload({
+      first_name: 'Alex',
+      last_name: 'Patient',
+      notes: 'born 1985-05-17',
+      session_id: 'b2c-free-back-talk-2027-01-14',
+      session_date: '2027-01-14',
+    });
+    assert.equal(r.isValid, false, 'a date of birth slipped through notes');
+  });
+
+  test('a SIN in an education session identifier is still blocked', () => {
+    const r = blockPHIInPayload({
+      session_id: '123 456 789',
+      session_date: '2027-01-14',
+    });
+    assert.equal(r.isValid, false, 'a SIN slipped through the session identifier');
   });
 });
 

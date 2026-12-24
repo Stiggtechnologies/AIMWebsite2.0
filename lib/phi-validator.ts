@@ -50,6 +50,13 @@ const CONTACT_FIELD_EXEMPTIONS: Record<string, readonly PhiPatternName[]> = {
   preferred_times: ['dateOfBirth'],
   session_date: ['dateOfBirth'],
   from_free_session: ['dateOfBirth'],
+  // Seeded and live education session identifiers embed the calendar day,
+  // e.g. b2c-free-back-talk-2027-01-14. The date-of-birth pattern matches
+  // that YYYY-MM-DD suffix, so these identifier/slug fields must be allowed
+  // to carry a date without being treated as a birth date. They are still
+  // checked for SIN, health card, phone, email, postal code, and PHI keywords.
+  session_id: ['dateOfBirth'],
+  session_slug: ['dateOfBirth'],
 };
 
 /** Pattern names a given field name is allowed to contain. */
