@@ -7,7 +7,7 @@ import { Footer } from './footer';
 // Landing-page routes that render their own brand chrome and should
 // suppress the global site header + footer. Extend this list as new
 // dedicated landing pages are added.
-const CHROMELESS_PATHS: readonly string[] = ['/aim-performance-south-common'];
+const CHROMELESS_PATHS: readonly string[] = ['/aim-performance-south-common', '/book'];
 
 function isChromeless(pathname: string | null): boolean {
   if (!pathname) return false;

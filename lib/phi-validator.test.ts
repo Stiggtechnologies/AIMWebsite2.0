@@ -48,6 +48,15 @@ describe('a patient can actually book', () => {
     }
   });
 
+  test('a preferred appointment date is accepted', () => {
+    const r = blockPHIInPayload(bookingPayload('780-555-0142', {
+      preferred_date: '2026-12-24',
+      preferred_time: '10:00 AM',
+      preferred_times: ['2026-12-24 10:00 AM'],
+    }));
+    assert.equal(r.isValid, true, `rejected a preferred booking date: ${r.violations.join('; ')}`);
+  });
+
   test('Google Ads UTM fields are not treated as PHI', () => {
     const r = blockPHIInPayload(bookingPayload('780-555-0142', {
       utm_source: 'google',

@@ -41,12 +41,27 @@ const CONTACT_FIELD_EXEMPTIONS: Record<string, readonly PhiPatternName[]> = {
   phone_number: ['phone'],
   contact_email: ['email'],
   contact_phone: ['phone'],
+  // Self-booking sends a preferred calendar day. The date-of-birth pattern
+  // matches YYYY-MM-DD, so these scheduling fields must be allowed to carry
+  // a date without being treated as a birth date. They are still checked
+  // for SIN, health card, phone, email, postal code, and PHI keywords.
+  preferred_date: ['dateOfBirth'],
+  preferred_time: ['dateOfBirth'],
+  preferred_times: ['dateOfBirth'],
 };
 
 /** Pattern names a given field name is allowed to contain. */
 function exemptionsFor(context: string): readonly PhiPatternName[] {
-  const field = context.split('.').pop() ?? '';
-  return CONTACT_FIELD_EXEMPTIONS[field] ?? [];
+  const parts = context.split('.');
+  const field = parts.pop() ?? '';
+  if (CONTACT_FIELD_EXEMPTIONS[field]) return CONTACT_FIELD_EXEMPTIONS[field];
+  // Array items are validated as payload.preferred_times.0, so the exemption
+  // lives on the parent field name rather than the numeric index.
+  if (/^\d+$/.test(field)) {
+    const parent = parts.pop() ?? '';
+    return CONTACT_FIELD_EXEMPTIONS[parent] ?? [];
+  }
+  return [];
 }
 
 const PHI_KEYWORDS = [
