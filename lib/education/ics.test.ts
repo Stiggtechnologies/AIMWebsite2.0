@@ -11,10 +11,10 @@ describe('education calendar files', () => {
     });
     assert.match(ics, /BEGIN:VCALENDAR/);
     assert.match(ics, /BEGIN:VEVENT/);
-    assert.match(ics, /Back Pain Without the Guesswork/);
+    assert.match(ics, /Understanding Back Pain/);
     assert.match(ics, /Centre 87/);
-    assert.match(ics, /DTSTART;TZID=America\/Edmonton:20270121T180000/);
-    assert.match(ics, /DTEND;TZID=America\/Edmonton:20270121T190000/);
+    assert.match(ics, /DTSTART;TZID=America\/Edmonton:20270114T183000/);
+    assert.match(ics, /DTEND;TZID=America\/Edmonton:20270114T193000/);
     assert.match(ics, /Hercules Grant\\, P\.T\.\\, BScPT\\, MEd\\, PhD/);
     assert.equal(ics.includes('Dr. Hercules'), false);
   });

@@ -81,7 +81,7 @@ describe('education CPTA and HPA copy', () => {
       payloadContainsHealthDetails({
         kind: 'guide_request',
         topic_title: 'Back & Spine Recovery Guide',
-        session_title: 'Back Pain Without the Guesswork: What Actually Works',
+        session_title: 'Free Community Talk: Understanding Back Pain',
       }),
       false,
     );

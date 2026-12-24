@@ -12,7 +12,7 @@ describe('education quiz recommendations', () => {
       demand: 'household',
       format: 'either',
     });
-    assert.equal(result.session.id, 'back-pain-without-guesswork');
+    assert.equal(result.session.id, 'b2c-free-back-talk-2027-01-14');
     assert.equal(result.session.presenter, HERCULES_GRANT_CREDENTIALS);
     assert.equal(result.guideTitle, 'Back & Spine Recovery Guide');
   });
@@ -25,10 +25,10 @@ describe('education quiz recommendations', () => {
       demand: 'trades',
       format: 'in_clinic',
     });
-    assert.equal(result.session.id, 'desk-trades-return-to-work');
+    assert.equal(result.session.id, 'b2c-free-neck-talk-2027-01-28');
   });
 
-  test('maps pelvic health and persistent pain to their March sessions', () => {
+  test('maps pelvic health and persistent pain to seeded AIMOS community talks', () => {
     assert.equal(
       recommendFromQuiz({
         concern: 'pelvic_health',
@@ -37,17 +37,17 @@ describe('education quiz recommendations', () => {
         demand: 'household',
         format: 'live_online',
       }).session.id,
-      'pelvic-health-core-recovery',
+      'b2c-free-neck-talk-2027-01-28',
     );
     assert.equal(
       recommendFromQuiz({
         concern: 'persistent_pain_concussion',
         duration: 'over_3_months',
         goal: 'understand',
-        demand: 'desk',
+        demand: 'household',
         format: 'guide_first',
       }).session.id,
-      'living-beyond-persistent-pain',
+      'b2c-free-back-talk-2027-01-14',
     );
   });
 });
