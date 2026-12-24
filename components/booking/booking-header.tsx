@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin, Phone } from 'lucide-react';
 import { CENTRAL_PHONE_DISPLAY, CENTRAL_PHONE_TEL } from '@/lib/config';
+import { BOOKING_HOURS_LABEL } from '@/lib/booking/schedule';
 
 export function BookingHeader() {
   return (
@@ -37,7 +38,7 @@ export function BookingHeader() {
             <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-aim-teal" aria-hidden="true" />
             <span>Unit #100, 4936 87 St NW, Edmonton</span>
           </p>
-          <p>Mon, Wed, Fri 9–5 · Tue, Thu 9–7 · Sat 9–12:30</p>
+          <p>{BOOKING_HOURS_LABEL}</p>
         </div>
       </div>
     </header>

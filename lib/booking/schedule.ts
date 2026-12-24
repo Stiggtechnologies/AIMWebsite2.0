@@ -1,15 +1,27 @@
 export const CLINIC_TIMEZONE = 'America/Edmonton';
 
-/** Minutes from midnight. Saturday closes at 12:30 PM. */
+/** Minutes from midnight. December hours confirmed for the booking page. */
 const HOURS_BY_WEEKDAY: Record<number, { startMin: number; endMin: number } | null> = {
   0: null,
-  1: { startMin: 9 * 60, endMin: 17 * 60 },
-  2: { startMin: 9 * 60, endMin: 19 * 60 },
-  3: { startMin: 9 * 60, endMin: 17 * 60 },
-  4: { startMin: 9 * 60, endMin: 19 * 60 },
-  5: { startMin: 9 * 60, endMin: 17 * 60 },
-  6: { startMin: 9 * 60, endMin: 12 * 60 + 30 },
+  1: { startMin: 8 * 60 + 30, endMin: 16 * 60 + 30 }, // Mon 8:30–4:30
+  2: { startMin: 11 * 60, endMin: 19 * 60 }, // Tue 11–7
+  3: { startMin: 9 * 60, endMin: 17 * 60 }, // Wed 9–5
+  4: { startMin: 11 * 60, endMin: 19 * 60 }, // Thu 11–7
+  5: { startMin: 9 * 60, endMin: 17 * 60 }, // Fri 9–5
+  6: { startMin: 9 * 60, endMin: 12 * 60 }, // Sat 9–12
 };
+
+/** Inclusive holiday closures. Patients cannot request these dates. */
+const HOLIDAY_CLOSURES: { start: string; end: string }[] = [
+  { start: '2026-12-24', end: '2026-12-28' },
+  { start: '2026-12-31', end: '2027-01-03' },
+];
+
+export const BOOKING_HOURS_LABEL = 'Mon 8:30–4:30 · Tue & Thu 11–7 · Wed & Fri 9–5 · Sat 9–12';
+
+export function isHolidayClosed(isoDate: string): boolean {
+  return HOLIDAY_CLOSURES.some((range) => isoDate >= range.start && isoDate <= range.end);
+}
 
 export type BookableDay = {
   isoDate: string;
@@ -95,19 +107,22 @@ export function periodFor(startMin: number): TimeSlot['period'] {
 }
 
 export function hoursForIsoDate(isoDate: string): { startMin: number; endMin: number } | null {
+  if (isHolidayClosed(isoDate)) return null;
   return HOURS_BY_WEEKDAY[weekdayForIso(isoDate)] ?? null;
 }
 
 /**
- * Next 14 calendar days in Edmonton, skipping Sundays. If today is already
- * closed or every remaining slot would run past close for this duration,
- * today is omitted.
+ * Next open clinic days in Edmonton, skipping Sundays and confirmed holiday
+ * closures. If today is already closed or every remaining slot would run past
+ * close for this duration, today is omitted. The strip keeps scanning so
+ * patients still see about two weeks of open days after a holiday closure.
  */
-export function upcomingBookableDays(durationMin: number, now: Date = new Date(), spanDays = 14): BookableDay[] {
+export function upcomingBookableDays(durationMin: number, now: Date = new Date(), openDayCount = 14): BookableDay[] {
   const today = edmontonParts(now);
   const days: BookableDay[] = [];
+  const maxLookahead = 45;
 
-  for (let offset = 0; offset < spanDays; offset += 1) {
+  for (let offset = 0; offset < maxLookahead && days.length < openDayCount; offset += 1) {
     const next = addCalendarDays(today.year, today.month, today.day, offset);
     const isoDate = isoFromUtcNoon(next.year, next.month, next.day);
     const hours = hoursForIsoDate(isoDate);
