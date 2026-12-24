@@ -14,6 +14,7 @@ import {
   INDUSTRY_OPTIONS,
   formatSessionWhen,
   getFreeSession,
+  sessionFormats,
   type EducationFormat,
   type FreeSession,
 } from '@/lib/education/catalog';
@@ -49,7 +50,8 @@ const QUIZ_STEPS = [
   { key: 'format', title: 'How would you prefer to learn?', options: QUIZ_FORMATS },
 ] as const;
 
-export function EducationLanding() {
+export function EducationLanding({ sessions = FREE_SESSIONS }: { sessions?: FreeSession[] }) {
+  const catalog = sessions.length > 0 ? sessions : FREE_SESSIONS;
   const [track, setTrack] = useState<Track>('patient');
 
   useEffect(() => {
@@ -103,7 +105,7 @@ export function EducationLanding() {
       </div>
 
       <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
-        {track === 'patient' ? <PatientTrack /> : <WorkforceTrack />}
+        {track === 'patient' ? <PatientTrack sessions={catalog} /> : <WorkforceTrack />}
       </div>
     </div>
   );
@@ -134,18 +136,24 @@ function TrackTab({
   );
 }
 
-function PatientTrack() {
-  const [selectedId, setSelectedId] = useState(FREE_SESSIONS[0].id);
+function PatientTrack({ sessions }: { sessions: FreeSession[] }) {
+  const [selectedId, setSelectedId] = useState(sessions[0].id);
 
   return (
     <div className="space-y-8">
-      <QuizRung onRecommendSession={setSelectedId} />
-      <SessionsRung selectedId={selectedId} onSelect={setSelectedId} />
+      <QuizRung sessions={sessions} onRecommendSession={setSelectedId} />
+      <SessionsRung sessions={sessions} selectedId={selectedId} onSelect={setSelectedId} />
     </div>
   );
 }
 
-function QuizRung({ onRecommendSession }: { onRecommendSession: (sessionId: string) => void }) {
+function QuizRung({
+  sessions,
+  onRecommendSession,
+}: {
+  sessions: FreeSession[];
+  onRecommendSession: (sessionId: string) => void;
+}) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Partial<QuizAnswers>>({});
   const [fullName, setFullName] = useState('');
@@ -157,7 +165,7 @@ function QuizRung({ onRecommendSession }: { onRecommendSession: (sessionId: stri
   const [emailedRef, setEmailedRef] = useState<string | null>(null);
 
   const complete = QUIZ_STEPS.every((item) => Boolean(answers[item.key]));
-  const recommendation = complete ? recommendFromQuiz(answers as QuizAnswers) : null;
+  const recommendation = complete ? recommendFromQuiz(answers as QuizAnswers, sessions) : null;
   const current = QUIZ_STEPS[step];
 
   const recommendedSessionId = recommendation?.session.id;
@@ -308,25 +316,27 @@ function QuizRung({ onRecommendSession }: { onRecommendSession: (sessionId: stri
 }
 
 function SessionsRung({
+  sessions,
   selectedId,
   onSelect,
 }: {
+  sessions: FreeSession[];
   selectedId: string;
   onSelect: (sessionId: string) => void;
 }) {
-  const session = getFreeSession(selectedId) ?? FREE_SESSIONS[0];
+  const session = getFreeSession(selectedId, sessions) ?? sessions[0];
 
   return (
     <section id="free-sessions" className="space-y-4">
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-aim-teal">Free monthly community talks</p>
-        <h2 className="mt-1 text-2xl font-semibold text-aim-navy">Hybrid education at Centre 87 and on Zoom</h2>
+        <h2 className="mt-1 text-2xl font-semibold text-aim-navy">Community talks at Centre 87 and on Zoom</h2>
         <p className="mt-2 text-sm leading-6 text-aim-slate/80">{FREE_SESSION_DISCLAIMER}</p>
         <p className="mt-2 text-sm leading-6 text-aim-slate/80">{LIVE_SESSION_SAFETY_NOTE}</p>
       </div>
 
       <div className="grid gap-3">
-        {FREE_SESSIONS.map((item) => (
+        {sessions.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -357,7 +367,12 @@ function SessionRegisterForm({ session }: { session: FreeSession }) {
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [format, setFormat] = useState<EducationFormat>('in_clinic');
+  const availableFormats = sessionFormats(session);
+  const [format, setFormat] = useState<EducationFormat>(availableFormats[0]);
+
+  useEffect(() => {
+    setFormat(sessionFormats(session)[0]);
+  }, [session]);
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -464,7 +479,9 @@ function SessionRegisterForm({ session }: { session: FreeSession }) {
               ['in_clinic', 'In-clinic at Centre 87'],
               ['live_zoom', 'Live Zoom'],
             ] as const
-          ).map(([value, label]) => (
+          )
+            .filter(([value]) => availableFormats.includes(value))
+            .map(([value, label]) => (
             <button
               key={value}
               type="button"

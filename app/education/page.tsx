@@ -1,4 +1,5 @@
 import { EducationLanding } from '@/components/education/education-landing';
+import { loadPublicEducationSessions } from '@/lib/education/load-sessions';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
@@ -8,6 +9,9 @@ export const metadata = buildMetadata({
   path: '/education',
 });
 
-export default function EducationPage() {
-  return <EducationLanding />;
+export const revalidate = 60;
+
+export default async function EducationPage() {
+  const sessions = await loadPublicEducationSessions();
+  return <EducationLanding sessions={sessions} />;
 }

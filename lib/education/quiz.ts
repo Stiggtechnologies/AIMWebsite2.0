@@ -1,4 +1,4 @@
-import { FREE_SESSIONS, getFreeSession, type FreeSession } from './catalog.ts';
+import { FREE_SESSIONS, type FreeSession } from './catalog.ts';
 
 export const QUIZ_CONCERNS = [
   { id: 'back_spine', label: 'Back & Spine' },
@@ -59,11 +59,11 @@ export type QuizRecommendation = {
 };
 
 const SESSION_BY_CONCERN: Record<QuizConcern, string> = {
-  back_spine: 'back-pain-without-guesswork',
-  knees_hips: 'back-pain-without-guesswork',
-  workplace_mva: 'desk-trades-return-to-work',
-  pelvic_health: 'pelvic-health-core-recovery',
-  persistent_pain_concussion: 'living-beyond-persistent-pain',
+  back_spine: 'b2c-free-back-talk',
+  knees_hips: 'b2c-free-back-talk',
+  workplace_mva: 'b2c-free-neck-talk',
+  pelvic_health: 'b2c-free-neck-talk',
+  persistent_pain_concussion: 'b2c-free-back-talk',
 };
 
 const GUIDE_BY_CONCERN: Record<QuizConcern, { id: string; title: string }> = {
@@ -77,15 +77,22 @@ const GUIDE_BY_CONCERN: Record<QuizConcern, { id: string; title: string }> = {
   },
 };
 
-export function recommendFromQuiz(answers: QuizAnswers): QuizRecommendation {
-  const sessionId =
+function sessionForProgram(programSlug: string, sessions: typeof FREE_SESSIONS): FreeSession {
+  return sessions.find((session) => session.programSlug === programSlug) ?? sessions[0] ?? FREE_SESSIONS[0];
+}
+
+export function recommendFromQuiz(
+  answers: QuizAnswers,
+  sessions: typeof FREE_SESSIONS = FREE_SESSIONS,
+): QuizRecommendation {
+  const programSlug =
     answers.demand === 'desk' || answers.demand === 'trades'
       ? answers.concern === 'workplace_mva' || answers.goal === 'return_activity'
-        ? 'desk-trades-return-to-work'
+        ? 'b2c-free-neck-talk'
         : SESSION_BY_CONCERN[answers.concern]
       : SESSION_BY_CONCERN[answers.concern];
 
-  const session = getFreeSession(sessionId) ?? FREE_SESSIONS[0];
+  const session = sessionForProgram(programSlug, sessions);
   const guide = GUIDE_BY_CONCERN[answers.concern];
 
   const durationNote =
@@ -97,12 +104,12 @@ export function recommendFromQuiz(answers: QuizAnswers): QuizRecommendation {
 
   const formatNote =
     answers.format === 'in_clinic'
-      ? 'You asked for in-clinic learning at Centre 87. The monthly hybrid sessions include an in-clinic seat.'
+      ? 'You asked for in-clinic learning at Centre 87. Choose a hybrid talk if you want an in-clinic seat.'
       : answers.format === 'live_online'
-        ? 'You asked for live online learning. The monthly hybrid sessions include a live Zoom option.'
+        ? 'You asked for live online learning. The community talks include a live Zoom option.'
         : answers.format === 'guide_first'
-          ? 'You asked to start with a self-paced guide. The matching monthly session is still a useful next step if you want live teaching.'
-          : 'The monthly sessions run hybrid: in-clinic at Centre 87 and live online.';
+          ? 'You asked to start with a self-paced guide. The matching community talk is still a useful next step if you want live teaching.'
+          : 'Community talks run at Centre 87, on Zoom, or both, depending on the session.';
 
   return {
     guideId: guide.id,
@@ -125,7 +132,7 @@ export function buildGuideText(answers: QuizAnswers, recommendation: QuizRecomme
     '',
     `Recommended free session: ${recommendation.session.title}`,
     `Presenter: ${recommendation.session.presenter}`,
-    `When: ${recommendation.session.monthLabel} · Hybrid (Centre 87 + live Zoom)`,
+    `When: ${recommendation.session.monthLabel} · ${recommendation.session.formatLabel}`,
     '',
     'This guide is general physiotherapy education. It is not an individual assessment, diagnosis, or treatment.',
     'WCB, auto-injury, and extended health coverage depend on your individual plan and payer eligibility.',

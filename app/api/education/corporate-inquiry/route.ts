@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { buildCorporateInquiryRow } from '@/lib/education/aimos-rows';
 import { CORPORATE_PROGRAMS } from '@/lib/education/catalog';
 import { corporateInquirySchema, payloadContainsHealthDetails } from '@/lib/education/schemas';
-import { insertOptionalRow, splitContactName, writeEducationLead } from '@/lib/education/store';
+import { insertCorporateInquiry, splitContactName, writeEducationLead } from '@/lib/education/store';
 import { blockPHIInPayload } from '@/lib/phi-validator';
 import { checkRateLimit, getRateLimitHeaders } from '@/lib/rate-limiter';
 import { mergeUtms, readUtmsFromCookieHeader, readUtmsFromSearchParams } from '@/lib/utm';
@@ -92,21 +93,26 @@ export async function POST(request: NextRequest) {
       requestLabel: `${inquiry.company_name} · ${program?.title || inquiry.interested_program}`,
     });
 
-    await insertOptionalRow(lead.supabase, 'education_corporate_inquiries', {
-      clinic_id: lead.clinicId,
-      crm_lead_id: lead.leadId,
-      reference: lead.reference,
-      company_name: inquiry.company_name,
-      contact_name: inquiry.contact_name,
-      email: inquiry.email,
-      phone: inquiry.phone || '',
-      industry: inquiry.industry,
-      headcount_band: inquiry.headcount_band,
-      interested_program: inquiry.interested_program,
-      marketing_consent: inquiry.marketing_consent,
-      notes: inquiry.notes || null,
-      source: 'website-education',
-    });
+    await insertCorporateInquiry(
+      lead.supabase,
+      buildCorporateInquiryRow({
+        companyName: inquiry.company_name,
+        contactName: inquiry.contact_name,
+        email: inquiry.email,
+        phone: inquiry.phone,
+        industry: inquiry.industry,
+        headcountBand: inquiry.headcount_band,
+        interestedProgram: inquiry.interested_program,
+        crmLeadId: lead.leadId,
+        notes: [
+          program?.title || inquiry.interested_program,
+          inquiry.notes || null,
+          `Marketing consent: ${inquiry.marketing_consent ? 'yes' : 'no'}`,
+        ]
+          .filter(Boolean)
+          .join(' · '),
+      }),
+    );
 
     return NextResponse.json(
       { success: true, reference: lead.reference },

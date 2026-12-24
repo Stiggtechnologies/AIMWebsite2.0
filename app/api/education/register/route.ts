@@ -1,9 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getFreeSession } from '@/lib/education/catalog';
+import {
+  buildEducationRegistrationRow,
+  buildSourceUtm,
+  mapAttendanceMode,
+} from '@/lib/education/aimos-rows';
+import { getFreeSession, sessionFormats } from '@/lib/education/catalog';
+import { loadPublicEducationSessions } from '@/lib/education/load-sessions';
 import { educationRegisterSchema, payloadContainsHealthDetails } from '@/lib/education/schemas';
 import {
-  insertOptionalRow,
-  queueEducationJob,
+  insertEducationRegistration,
+  resolveEducationProgramId,
+  resolveEducationSessionId,
   splitContactName,
   writeEducationLead,
 } from '@/lib/education/store';
@@ -91,30 +98,26 @@ export async function POST(request: NextRequest) {
         requestLabel: input.topic_title,
       });
 
-      await insertOptionalRow(lead.supabase, 'education_registrations', {
-        clinic_id: lead.clinicId,
-        crm_lead_id: lead.leadId,
-        reference: lead.reference,
-        registration_type: 'guide_request',
-        first_name: names.firstName,
-        last_name: names.lastName,
-        email: input.email,
-        marketing_consent: Boolean(input.marketing_consent),
-        source: 'website-education',
-      });
-
-      await queueEducationJob(lead.supabase, {
-        clinic_id: lead.clinicId,
-        crm_lead_id: lead.leadId,
-        job_type: 'instant_guide_email',
-        status: 'queued',
-        payload: {
+      const programId = await resolveEducationProgramId(lead.supabase, 'b2c-back-pain-guide');
+      await insertEducationRegistration(
+        lead.supabase,
+        buildEducationRegistrationRow({
+          programId,
+          sessionId: null,
+          firstName: names.firstName,
+          lastName: names.lastName,
           email: input.email,
-          reference: lead.reference,
-          topic_title: input.topic_title,
-          session_title: input.session_title || null,
-        },
-      });
+          attendanceMode: mapAttendanceMode('guide'),
+          marketingConsent: Boolean(input.marketing_consent),
+          crmLeadId: lead.leadId,
+          sourceUtm: buildSourceUtm({
+            reference: lead.reference,
+            topicTitle: input.topic_title,
+            programSlug: 'b2c-back-pain-guide',
+            utms,
+          }),
+        }),
+      );
 
       return NextResponse.json(
         { success: true, reference: lead.reference },
@@ -122,10 +125,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const session = getFreeSession(input.session_id);
+    const sessions = await loadPublicEducationSessions();
+    const session = getFreeSession(input.session_id, sessions);
     if (!session || session.isoDate !== input.session_date) {
       return NextResponse.json(
         { error: 'Please choose a listed education session.' },
+        { status: 400, headers: getRateLimitHeaders(rateLimit) },
+      );
+    }
+    if (!sessionFormats(session).includes(input.format)) {
+      return NextResponse.json(
+        { error: 'Please choose a format offered for this session.' },
         { status: 400, headers: getRateLimitHeaders(rateLimit) },
       );
     }
@@ -150,35 +160,36 @@ export async function POST(request: NextRequest) {
       requestLabel: session.title,
     });
 
-    await insertOptionalRow(lead.supabase, 'education_registrations', {
-      clinic_id: lead.clinicId,
-      crm_lead_id: lead.leadId,
-      reference: lead.reference,
-      registration_type: 'free_session',
-      first_name: input.first_name,
-      last_name: input.last_name,
-      email: input.email,
-      phone: input.phone || '',
-      session_id: session.id,
-      session_date: session.isoDate,
-      format: input.format,
-      marketing_consent: Boolean(input.marketing_consent),
-      source: 'website-education',
-    });
+    const [programId, sessionId] = await Promise.all([
+      resolveEducationProgramId(lead.supabase, session.programSlug),
+      resolveEducationSessionId(lead.supabase, {
+        title: session.title,
+        sessionDate: session.isoDate,
+        knownId: session.aimosSessionId,
+      }),
+    ]);
 
-    await queueEducationJob(lead.supabase, {
-      clinic_id: lead.clinicId,
-      crm_lead_id: lead.leadId,
-      job_type: 'instant_confirm_ics',
-      status: 'queued',
-      payload: {
+    await insertEducationRegistration(
+      lead.supabase,
+      buildEducationRegistrationRow({
+        programId,
+        sessionId,
+        firstName: input.first_name,
+        lastName: input.last_name,
         email: input.email,
-        reference: lead.reference,
-        session_id: session.id,
-        session_date: session.isoDate,
-        format: input.format,
-      },
-    });
+        phone: input.phone,
+        attendanceMode: mapAttendanceMode(input.format),
+        marketingConsent: Boolean(input.marketing_consent),
+        crmLeadId: lead.leadId,
+        sourceUtm: buildSourceUtm({
+          reference: lead.reference,
+          sessionSlug: session.id,
+          sessionDate: session.isoDate,
+          programSlug: session.programSlug,
+          utms,
+        }),
+      }),
+    );
 
     return NextResponse.json(
       {

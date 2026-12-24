@@ -9,7 +9,7 @@ describe('education register schema', () => {
       full_name: 'Alex Patient',
       email: 'alex@example.com',
       topic_title: 'Back & Spine Recovery Guide',
-      session_title: 'Back Pain Without the Guesswork: What Actually Works',
+      session_title: 'Free Community Talk: Understanding Back Pain',
     });
     assert.equal(parsed.success, true);
     if (parsed.success && parsed.data.kind === 'guide_request') {

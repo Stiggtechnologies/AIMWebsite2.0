@@ -5,6 +5,7 @@ import {
 } from './copy.ts';
 
 export type EducationFormat = 'in_clinic' | 'live_zoom';
+export type SessionDelivery = 'hybrid' | 'in_clinic' | 'online';
 
 export type FreeSession = {
   id: string;
@@ -15,62 +16,62 @@ export type FreeSession = {
   startLocal: string;
   endLocal: string;
   timezone: 'America/Edmonton';
-  formatLabel: 'Hybrid';
+  formatLabel: 'Hybrid' | 'Online' | 'In clinic';
+  delivery: SessionDelivery;
   summary: string;
+  programSlug: string;
+  aimosSessionId?: string;
 };
 
+/** Seeded AIMOS Q1 2027 B2C community talks. Used when live education_sessions cannot be read. */
 export const FREE_SESSIONS: FreeSession[] = [
   {
-    id: 'back-pain-without-guesswork',
-    title: 'Back Pain Without the Guesswork: What Actually Works',
+    id: 'b2c-free-back-talk-2027-01-14',
+    title: 'Free Community Talk: Understanding Back Pain',
     presenter: HERCULES_GRANT_CREDENTIALS,
     monthLabel: 'January 2027',
-    isoDate: '2027-01-21',
-    startLocal: '18:00',
-    endLocal: '19:00',
+    isoDate: '2027-01-14',
+    startLocal: '18:30',
+    endLocal: '19:30',
     timezone: 'America/Edmonton',
     formatLabel: 'Hybrid',
+    delivery: 'hybrid',
     summary:
       'A plain-language session on common back pain patterns, what usually helps day to day, and when a 1-on-1 assessment is the right next step.',
+    programSlug: 'b2c-free-back-talk',
+    aimosSessionId: 'b1000000-0000-4000-8000-000000000001',
   },
   {
-    id: 'desk-trades-return-to-work',
-    title: 'Desk, Trades & Return-to-Work Ergonomics',
-    presenter: HERCULES_GRANT_CREDENTIALS,
-    monthLabel: 'February 2027',
-    isoDate: '2027-02-18',
-    startLocal: '18:00',
-    endLocal: '19:00',
+    id: 'b2c-free-neck-talk-2027-01-28',
+    title: 'Free Community Talk: Desk Neck and Headache',
+    presenter: SAMOYA_COPELAND_CREDENTIALS,
+    monthLabel: 'January 2027',
+    isoDate: '2027-01-28',
+    startLocal: '18:30',
+    endLocal: '19:30',
     timezone: 'America/Edmonton',
     formatLabel: 'Hybrid',
+    delivery: 'hybrid',
     summary:
-      'Practical setup ideas for desk work, trades, and a gradual return to job tasks after injury or a motor vehicle collision.',
+      'General education on workstation setup, pacing, and when neck pain or headache is a reason to seek a 1-on-1 assessment.',
+    programSlug: 'b2c-free-neck-talk',
+    aimosSessionId: 'b1000000-0000-4000-8000-000000000002',
   },
   {
-    id: 'living-beyond-persistent-pain',
-    title: 'Living Beyond Persistent Pain',
+    id: 'b2c-free-back-talk-2027-03-18',
+    title: 'Free Community Talk: Understanding Back Pain',
     presenter: ANAND_SYLEM_CREDENTIALS,
     monthLabel: 'March 2027',
-    isoDate: '2027-03-11',
-    startLocal: '18:00',
-    endLocal: '19:00',
+    isoDate: '2027-03-18',
+    startLocal: '18:30',
+    endLocal: '19:30',
     timezone: 'America/Edmonton',
-    formatLabel: 'Hybrid',
+    formatLabel: 'Online',
+    delivery: 'online',
     summary:
-      'Education on persistent pain and concussion recovery: pacing, graded activity, and how physiotherapy assessment fits when symptoms linger.',
-  },
-  {
-    id: 'pelvic-health-core-recovery',
-    title: 'Pelvic Health & Core Recovery Essentials',
-    presenter: SAMOYA_COPELAND_CREDENTIALS,
-    monthLabel: 'March 2027',
-    isoDate: '2027-03-25',
-    startLocal: '18:00',
-    endLocal: '19:00',
-    timezone: 'America/Edmonton',
-    formatLabel: 'Hybrid',
-    summary:
-      'General education on pelvic health, core recovery, and what a private 1-on-1 pelvic health assessment involves.',
+      'A live online session on common back pain patterns, pacing, and how physiotherapy assessment fits when symptoms linger.',
+    programSlug: 'b2c-free-back-talk',
+    aimosSessionId: 'b1000000-0000-4000-8000-000000000006',
   },
 ];
 
@@ -128,8 +129,14 @@ export const HEADCOUNT_BANDS = [
   { id: '250-plus', label: '250+ employees' },
 ] as const;
 
-export function getFreeSession(id: string): FreeSession | undefined {
-  return FREE_SESSIONS.find((session) => session.id === id);
+export function getFreeSession(id: string, sessions: FreeSession[] = FREE_SESSIONS): FreeSession | undefined {
+  return sessions.find((session) => session.id === id);
+}
+
+export function sessionFormats(session: Pick<FreeSession, 'delivery'>): EducationFormat[] {
+  if (session.delivery === 'online') return ['live_zoom'];
+  if (session.delivery === 'in_clinic') return ['in_clinic'];
+  return ['in_clinic', 'live_zoom'];
 }
 
 export function formatSessionWhen(session: Pick<FreeSession, 'isoDate' | 'startLocal' | 'endLocal'>): string {
