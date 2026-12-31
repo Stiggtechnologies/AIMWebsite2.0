@@ -63,7 +63,7 @@ const OSTEO = ['manual-osteopathy'];
 export const BOOKING_SERVICES: BookingService[] = [
   { id: 'initial-pt-assessment', name: 'Initial Physical Therapy Assessment', durationMin: 60, discipline: 'physiotherapy', siteSlugs: [...PT, 'post-surgical-rehabilitation', 'performance-rehabilitation'] },
   { id: 'pt-follow-up', name: 'Physical Therapy Follow-Up', durationMin: 30, discipline: 'physiotherapy', siteSlugs: PT },
-  { id: 'ims-pt', name: 'IMS / Dry Needling', durationMin: 45, discipline: 'physiotherapy', siteSlugs: PT },
+  { id: 'ims-pt', name: 'Intramuscular Stimulation (IMS) / Dry Needling', durationMin: 45, discipline: 'physiotherapy', siteSlugs: PT },
   { id: 'concussion-rehab', name: 'Concussion Rehabilitation', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['concussion-rehabilitation'] },
   { id: 'concussion-care', name: 'Concussion Care', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['concussion-rehabilitation'] },
   { id: 'sports-wcb-mva-rehab', name: 'Sports / Workers\' Compensation Board (WCB) / Motor Vehicle Accident (MVA) Rehab', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['sports-injury-rehabilitation', 'wcb-rehabilitation', 'mva-rehabilitation', 'performance-rehabilitation', 'work-conditioning'] },

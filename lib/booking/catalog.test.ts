@@ -45,7 +45,7 @@ describe('booking catalog', () => {
     assert.deepEqual(names('gunjan-soni'), [
       'Initial Physical Therapy Assessment (60)',
       'Physical Therapy Follow-Up (30)',
-      'IMS / Dry Needling (45)',
+      'Intramuscular Stimulation (IMS) / Dry Needling (45)',
       'Concussion Rehabilitation (60)',
       'Sports / Workers\' Compensation Board (WCB) / Motor Vehicle Accident (MVA) Rehab (60)',
     ]);
