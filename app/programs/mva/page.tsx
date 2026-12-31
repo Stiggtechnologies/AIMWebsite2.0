@@ -19,7 +19,7 @@ export default function MVAProgramPage() {
               Motor Vehicle Accident Recovery
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Comprehensive rehabilitation for MVA injuries with direct insurance billing. Get the care you need without upfront costs.
+              Comprehensive rehabilitation for MVA injuries with direct insurance billing.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Button asChild size="lg" className="bg-aim-cta-primary hover:bg-aim-cta-primary/90">
@@ -42,7 +42,7 @@ export default function MVAProgramPage() {
                 <CardTitle>Direct Insurance Billing</CardTitle>
               </CardHeader>
               <CardContent>
-                <CardDescription>We bill your insurance company directly. No upfront payment required.</CardDescription>
+                <CardDescription>We bill your insurance company directly.</CardDescription>
               </CardContent>
             </Card>
             <Card>

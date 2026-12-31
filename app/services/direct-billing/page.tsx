@@ -7,7 +7,7 @@ const SLUG = 'direct-billing';
 
 export const metadata = buildMetadata({
   title: 'Direct Billing to Insurance',
-  description: 'Direct billing to Alberta insurers, WCB, and MVA claims. No upfront payments for covered treatment. We handle the paperwork.',
+  description: 'Direct billing to Alberta insurers, WCB, and MVA claims. We handle the paperwork.',
   path: `/services/${SLUG}`,
 });
 

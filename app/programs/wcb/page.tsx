@@ -59,7 +59,7 @@ export default function WCBProgramPage() {
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  No upfront costs. We handle all paperwork and billing directly with WCB Alberta.
+                  We handle all paperwork and billing directly with WCB Alberta.
                 </CardDescription>
               </CardContent>
             </Card>
