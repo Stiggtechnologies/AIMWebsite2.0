@@ -22,7 +22,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useTracking } from '@/components/providers/tracking-provider';
 import {
   ANY_PRACTITIONER_ID,
-  BOOKING_PRACTITIONERS,
+  BOOKABLE_PRACTITIONERS,
   BOOKING_SERVICES,
   COVERAGE_OPTIONS,
   DISCIPLINE_FILTERS,
@@ -36,6 +36,7 @@ import {
   getBookingPractitioner,
   getBookingService,
   groupServicesForDisplay,
+  isPractitionerBookable,
   servicesForPractitioner,
   splitFullName,
   type BookingPractitioner,
@@ -87,7 +88,7 @@ function uniqueServicesForFilter(
 }
 
 export function BookingFlow({
-  practitioners = BOOKING_PRACTITIONERS,
+  practitioners = BOOKABLE_PRACTITIONERS,
   services = BOOKING_SERVICES,
 }: {
   practitioners?: BookingPractitioner[];
@@ -169,7 +170,7 @@ export function BookingFlow({
   }, [step, isoDate, selectableDays, fromFreeSession]);
 
   const visiblePractitioners = practitioners.filter((person) => {
-    if (person.acceptingNewClients === false) return false;
+    if (!isPractitionerBookable(person)) return false;
     if (filter !== 'all' && person.discipline !== filter) return false;
     if (!siteService) return true;
     return servicesForPractitioner(person, services).some((item) => item.siteSlugs.includes(siteService));
@@ -368,7 +369,7 @@ export function BookingFlow({
               <StepOne
                 filter={filter}
                 onFilter={setFilter}
-                practitioners={visiblePractitioners.length ? visiblePractitioners : practitioners.filter((p) => p.acceptingNewClients !== false && (filter === 'all' || p.discipline === filter))}
+                practitioners={visiblePractitioners.length ? visiblePractitioners : practitioners.filter((p) => isPractitionerBookable(p) && (filter === 'all' || p.discipline === filter))}
                 siteService={siteService}
                 anyPickerOpen={anyPickerOpen}
                 onToggleAny={() => setAnyPickerOpen((open) => !open)}

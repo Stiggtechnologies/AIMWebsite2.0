@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import {
-  BOOKING_PRACTITIONERS,
   BOOKING_SERVICES,
   FALLBACK_BOOKING_CATALOG,
+  isPractitionerBookable,
   type BookingCatalog,
   type BookingPractitioner,
   type BookingService,
@@ -90,11 +90,25 @@ function findService(row: CompetencyRow, services: BookingService[]): BookingSer
   const duration = numberish(row.duration_min) ?? numberish(row.duration_minutes) ?? numberish(row.duration);
   if (!name) return undefined;
   const slug = slugify(name);
+  const aliases: Record<string, string> = {
+    'wcb-mva-rehab': 'wcb-mva-rehab',
+    'wcb-mva-rehab-60': 'wcb-mva-rehab',
+    'sports-wcb-mva-rehab': 'sports-wcb-mva-rehab',
+    'persistent-pain-physiotherapy-cft': 'persistent-pain-cft',
+    'persistent-pain-cft': 'persistent-pain-cft',
+  };
+  const aliasId = aliases[slug];
   return services.find((service) => {
     const nameMatch = service.name.toLowerCase() === name.toLowerCase()
       || service.groupName?.toLowerCase() === name.toLowerCase()
       || service.id === slug
-      || service.groupId === slug;
+      || service.groupId === slug
+      || service.id === aliasId
+      || (slug === 'wcb-mva-rehab' && service.id === 'wcb-mva-rehab')
+      || (slug === 'sports-wcb-mva-rehab' && service.id === 'sports-wcb-mva-rehab')
+      || (name.toLowerCase() === 'wcb & mva rehab' && service.id === 'wcb-mva-rehab')
+      || (name.toLowerCase() === 'sports / wcb / mva rehab' && service.id === 'sports-wcb-mva-rehab')
+      || (name.toLowerCase() === 'persistent pain physiotherapy (cft)' && service.id === 'persistent-pain-cft');
     return nameMatch && (duration == null || service.durationMin === duration);
   });
 }
@@ -140,7 +154,7 @@ export function mergeCompetencyRows(
         acceptingNewClients: acceptingByPractitioner.get(person.id) ?? person.acceptingNewClients ?? true,
       };
     })
-    .filter((person) => person.acceptingNewClients !== false);
+    .filter((person) => isPractitionerBookable(person));
 
   return {
     services: base.services,

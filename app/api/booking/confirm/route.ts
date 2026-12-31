@@ -14,6 +14,7 @@ import {
   utmsForCrmInsert,
 } from '@/lib/utm';
 import { CPTA_SAME_DAY_NOTE } from '@/lib/education/copy';
+import { BOOKING_PRACTITIONERS, isPractitionerBookable } from '@/lib/booking/catalog';
 import { isSameDayPaidBookingBlocked, parseFreeSessionDate } from '@/lib/education/same-day';
 import { z } from 'zod';
 
@@ -101,6 +102,16 @@ export async function POST(request: NextRequest) {
         { error: 'Invalid free education session date.' },
         { status: 400 },
       );
+    }
+
+    if (validatedData.practitioner_id && validatedData.practitioner_id !== 'any') {
+      const practitioner = BOOKING_PRACTITIONERS.find((person) => person.id === validatedData.practitioner_id);
+      if (!practitioner || !isPractitionerBookable(practitioner)) {
+        return NextResponse.json(
+          { error: 'That practitioner is not available for online booking.' },
+          { status: 400 },
+        );
+      }
     }
 
     const supabase = createServerSupabaseClient();

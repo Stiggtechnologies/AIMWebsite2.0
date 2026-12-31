@@ -88,6 +88,23 @@ function Blocks({ blocks }: { blocks: BlogBlock[] }) {
             );
           case 'hr':
             return <hr key={i} className="my-8 border-aim-divider-gray/50" />;
+          case 'callout':
+            return (
+              <aside
+                key={i}
+                role="note"
+                className="rounded-2xl border border-aim-teal/30 bg-aim-steel-blue/70 p-4 shadow-sm sm:p-6"
+              >
+                <h2 className="text-lg font-semibold tracking-tight text-aim-navy sm:text-xl">
+                  {b.heading}
+                </h2>
+                <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-aim-slate/90 sm:text-base">
+                  {b.paragraphs.map((paragraph, j) => (
+                    <p key={j}>{renderInline(paragraph)}</p>
+                  ))}
+                </div>
+              </aside>
+            );
           default:
             return null;
         }
@@ -118,7 +135,7 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
 
       <div className="mx-auto max-w-3xl px-6 pt-8 text-sm text-aim-slate/70 lg:px-8">
         {post.author} · {post.readingMinutes} min read · Updated{' '}
-        {new Date(post.lastUpdated).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}
+        {new Date(`${post.lastUpdated}T12:00:00`).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}
       </div>
 
       {groups.map((g, i) => (
@@ -156,7 +173,11 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
 
       <CtaStrip
         headline="Have a question this didn't answer?"
-        subheadline="Book an assessment with an AIM clinician — direct billing and WCB/MVA support included."
+        subheadline={
+          post.slug === 'mva-physio-claim-guide-alberta'
+            ? 'Book an assessment with an AIM clinician — direct billing and Workers\' Compensation Board (WCB) / motor vehicle accident (MVA) support included.'
+            : 'Book an assessment with an AIM clinician — direct billing and WCB/MVA support included.'
+        }
         primaryCta={{ label: 'Book Now', href: '/book' }}
         secondaryCta={{ label: 'Find a Location', href: '/locations' }}
       />

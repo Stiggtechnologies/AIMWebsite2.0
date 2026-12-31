@@ -11,7 +11,7 @@ import {
 } from './catalog.ts';
 
 describe('booking catalog', () => {
-  test('lists the six active practitioners and excludes chiropractic', () => {
+  test('lists the bookable practitioners and excludes chiropractic', () => {
     const ids = BOOKING_PRACTITIONERS.map((person) => person.id);
     assert.deepEqual(ids, [
       'gunjan-soni',
@@ -21,6 +21,19 @@ describe('booking catalog', () => {
       'carla-clacken',
       'annice-pappu',
     ]);
+    const kimoya = BOOKING_PRACTITIONERS.find((person) => person.id === 'kimoya-goslin');
+    assert.equal(kimoya?.active, false);
+    assert.equal(kimoya?.acceptingNewClients, false);
+    assert.deepEqual(
+      BOOKING_PRACTITIONERS.filter((person) => person.active !== false && person.acceptingNewClients !== false).map((person) => person.id),
+      [
+        'gunjan-soni',
+        'anand-jim-john-sylem',
+        'samoya-copeland',
+        'carla-clacken',
+        'annice-pappu',
+      ],
+    );
     assert.equal(BOOKING_SERVICES.some((service) => service.discipline as string === 'chiropractic'), false);
   });
 
@@ -34,11 +47,11 @@ describe('booking catalog', () => {
       'Physical Therapy Follow-Up (30)',
       'IMS / Dry Needling (45)',
       'Concussion Rehabilitation (60)',
-      'Sports / WCB / MVA Rehab (60)',
+      'Sports / Workers\' Compensation Board (WCB) / Motor Vehicle Accident (MVA) Rehab (60)',
     ]);
     assert.equal(names('anand-jim-john-sylem').length, 7);
     assert.equal(names('samoya-copeland').includes('Shockwave Therapy (30)'), true);
-    assert.equal(names('kimoya-goslin').includes('WCB & MVA Rehab (60)'), true);
+    assert.equal(names('kimoya-goslin').includes('Workers\' Compensation Board (WCB) & Motor Vehicle Accident (MVA) Rehab (60)'), true);
     assert.equal(names('carla-clacken').includes('Cupping Therapy (45)'), true);
     assert.equal(names('annice-pappu').includes('Footmaxx Gait & Foot Scanning (30)'), true);
   });
@@ -78,9 +91,9 @@ describe('booking catalog', () => {
     assert.deepEqual(people, ['anand-jim-john-sylem']);
   });
 
-  test('pelvic health is offered by Samoya and Kimoya', () => {
+  test('pelvic health is offered by Samoya', () => {
     const people = practitionersForService('pelvic-health').map((person) => person.id);
-    assert.deepEqual(people, ['samoya-copeland', 'kimoya-goslin']);
+    assert.deepEqual(people, ['samoya-copeland']);
   });
 
   test('splitFullName keeps multi-part first names', () => {
