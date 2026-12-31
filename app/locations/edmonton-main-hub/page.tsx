@@ -141,7 +141,7 @@ export default function MainHubLocationPage() {
             </Card>
           </div>
 
-          <div className="mb-12">
+          <div id="getting-here" className="mb-12 scroll-mt-28">
             <h2 className="mb-6 text-2xl font-bold tracking-tight text-aim-deep-blue">
               Getting here
             </h2>

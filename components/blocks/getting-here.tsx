@@ -13,7 +13,6 @@ export function GettingHere({
 
   return (
     <div
-      id="getting-here"
       className={
         compact
           ? 'rounded-2xl border border-aim-divider-gray/50 bg-white p-6'
