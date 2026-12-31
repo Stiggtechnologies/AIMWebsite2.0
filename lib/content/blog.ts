@@ -11,7 +11,8 @@ export type BlogBlock =
   | { kind: 'p'; text: string }      // text may contain **bold** and [label](/href) inline markdown
   | { kind: 'ul'; items: string[] }  // items may contain inline markdown
   | { kind: 'ol'; items: string[] }
-  | { kind: 'hr' };
+  | { kind: 'hr' }
+  | { kind: 'callout'; heading: string; paragraphs: string[] };
 
 export type BlogPost = {
   slug: string;
@@ -226,7 +227,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "mva-physio-claim-guide-alberta",
     title: "Physiotherapy After a Motor Vehicle Accident in Alberta — Claim Guide",
-    description: "How MVA physiotherapy claims work in Alberta under the DTPR — the first 90 days, what's covered, and how AIM handles it for you.",
+    description: "How motor vehicle accident (MVA) physiotherapy claims work in Alberta under the Diagnostic and Treatment Protocols Regulation (DTPR) — the first 90 days, what's covered, and how Alberta Injury Management (AIM) handles it for you.",
     category: "Insurance & Claims",
     tags: [
       "MVA",
@@ -235,9 +236,9 @@ export const blogPosts: BlogPost[] = [
       "insurance",
       "physiotherapy"
     ],
-    author: "AIM Clinical Team",
+    author: "Alberta Injury Management (AIM) Clinical Team",
     publishedAt: "2026-05-10",
-    lastUpdated: "2026-05-10",
+    lastUpdated: "2026-12-31",
     readingMinutes: 7,
     relatedConditions: [
       "whiplash",
@@ -253,12 +254,20 @@ export const blogPosts: BlogPost[] = [
     ],
     body: [
       {
+        kind: "callout",
+        heading: "Injured on or after January 1, 2027?",
+        paragraphs: [
+          "Alberta's new Care-First auto insurance system starts on January 1, 2027, and applies to accidents that occur on or after that date. According to the province, treatment is based on your injuries and recovery needs, and physiotherapists are among the providers who can deliver its Program of Care for common auto injuries without waiting for insurer approval first.",
+          "What this means for you depends on the date of your accident. The Diagnostic and Treatment Protocols Regulation (DTPR) rules described in the rest of this guide are for accidents before January 1, 2027. For an accident on or after that date, see [alberta.ca](https://www.alberta.ca/care-first-auto-insurance) and confirm your coverage with your insurer or adjuster."
+        ]
+      },
+      {
         kind: "h2",
         text: "The short answer"
       },
       {
         kind: "p",
-        text: "In Alberta, motor vehicle accident (MVA) injuries are typically handled under the Diagnostic and Treatment Protocols Regulation (DTPR). Most soft tissue injuries qualify for an initial period of rehabilitation funded directly by the auto insurer — at no out-of-pocket cost to you, in most cases. AIM handles the paperwork on your end so you can focus on recovery. *General information only — your individual claim is governed by the regulation, your insurer's adjuster, and your treating clinician's findings.*"
+        text: "In Alberta, motor vehicle accident (MVA) injuries are typically handled under the Diagnostic and Treatment Protocols Regulation (DTPR). Most soft tissue injuries qualify for an initial period of rehabilitation funded directly by the auto insurer — at no out-of-pocket cost to you, in most cases. Alberta Injury Management (AIM) handles the paperwork on your end so you can focus on recovery. General information only — your individual claim is governed by the regulation, your insurer's adjuster, and your treating clinician's findings."
       },
       {
         kind: "h2",
@@ -266,7 +275,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         kind: "p",
-        text: "The DTPR is the Alberta framework that classifies common MVA injuries into categories — typically referred to as **WAD I, WAD II, and WAD III** for whiplash-associated disorders, plus sprain and strain categories for other body regions. Each category has a defined protocol of approved treatment and a timeframe in which insurer-funded care is available without you needing to argue for it."
+        text: "The DTPR is the Alberta framework that classifies common MVA injuries into categories — typically referred to as **whiplash-associated disorders (WAD I, WAD II, and WAD III)**, plus sprain and strain categories for other body regions. Each category has a defined protocol of approved treatment and a timeframe in which insurer-funded care is available without you needing to argue for it."
       },
       {
         kind: "h2",
@@ -275,10 +284,10 @@ export const blogPosts: BlogPost[] = [
       {
         kind: "ol",
         items: [
-          "See a physician (family doctor, urgent care, or ER if warranted) so injuries are documented in the medical record.",
+          "See a physician (family doctor, urgent care, or emergency room (ER) if warranted) so injuries are documented in the medical record.",
           "Report the accident to your auto insurer and get a claim number.",
           "Book a physiotherapy assessment — most clinics, including AIM, can start treatment under the DTPR with just your claim number, adjuster's name, and date of accident.",
-          "Bring your claim details to your first visit. You don't need to figure out which WAD category you fit — your physio will assess and document that."
+          "Bring your claim details to your first visit. You don't need to figure out which WAD category you fit — your physiotherapist will assess and document that."
         ]
       },
       {
@@ -287,13 +296,13 @@ export const blogPosts: BlogPost[] = [
       },
       {
         kind: "p",
-        text: "Under the protocols, common MVA presentations (whiplash, soft tissue strains, joint sprains) qualify for an initial period of insurer-funded care that may include:"
+        text: "Under the protocols, common MVA injuries (whiplash, soft tissue strains, joint sprains) qualify for an initial period of insurer-funded care that may include:"
       },
       {
         kind: "ul",
         items: [
           "Physiotherapy assessment and treatment",
-          "Massage therapy (when delivered as part of an integrated rehab plan)",
+          "Massage therapy (when delivered as part of an integrated rehabilitation plan)",
           "Chiropractic care (where part of the plan)",
           "Concussion-specific rehabilitation if a concussion was sustained",
           "Vestibular rehabilitation for accident-related dizziness or balance issues"
@@ -309,7 +318,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         kind: "p",
-        text: "Concussions, more significant whiplash injuries, fractures, surgeries, and persistent symptoms past the standard DTPR window are common. They're not a problem — they just route slightly differently. Your physiotherapist coordinates with your physician and the insurer to keep care moving without gaps."
+        text: "Concussions, more significant whiplash injuries, fractures, surgeries, and persistent symptoms past the standard DTPR window are common. They're not a problem — they just follow a slightly different path. Your physiotherapist coordinates with your physician and the insurer to keep care moving without gaps."
       },
       {
         kind: "h2",
@@ -322,7 +331,7 @@ export const blogPosts: BlogPost[] = [
           "DTPR documentation and category assessment",
           "Coordination with your family physician and any other health professionals involved",
           "Communication with your adjuster about progress and treatment plans",
-          "Referral within AIM to massage, chiro, vestibular, or concussion rehab where indicated"
+          "Referral within AIM to massage, chiropractic care, vestibular rehabilitation, or concussion rehabilitation where indicated"
         ]
       },
       {
@@ -332,7 +341,7 @@ export const blogPosts: BlogPost[] = [
       {
         kind: "ul",
         items: [
-          "Photo ID",
+          "Photo identification (ID)",
           "Your auto insurance claim number",
           "Your adjuster's name and contact info",
           "Date and brief description of the accident",

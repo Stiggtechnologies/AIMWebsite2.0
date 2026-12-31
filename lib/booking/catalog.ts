@@ -40,6 +40,8 @@ export type BookingPractitioner = {
   photoAlt: string;
   serviceIds: string[];
   acceptingNewClients?: boolean;
+  /** Reversible hide. `false` keeps the record but removes the person from booking. */
+  active?: boolean;
 };
 
 export type BookingCatalog = {
@@ -64,9 +66,9 @@ export const BOOKING_SERVICES: BookingService[] = [
   { id: 'ims-pt', name: 'IMS / Dry Needling', durationMin: 45, discipline: 'physiotherapy', siteSlugs: PT },
   { id: 'concussion-rehab', name: 'Concussion Rehabilitation', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['concussion-rehabilitation'] },
   { id: 'concussion-care', name: 'Concussion Care', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['concussion-rehabilitation'] },
-  { id: 'sports-wcb-mva-rehab', name: 'Sports / WCB / MVA Rehab', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['sports-injury-rehabilitation', 'wcb-rehabilitation', 'mva-rehabilitation', 'performance-rehabilitation', 'work-conditioning'] },
-  { id: 'wcb-mva-rehab', name: 'WCB & MVA Rehab', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['wcb-rehabilitation', 'mva-rehabilitation', 'work-conditioning'] },
-  { id: 'persistent-pain-cft', name: 'Persistent Pain Physiotherapy (CFT)', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['chronic-pain-rehabilitation'] },
+  { id: 'sports-wcb-mva-rehab', name: 'Sports / Workers\' Compensation Board (WCB) / Motor Vehicle Accident (MVA) Rehab', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['sports-injury-rehabilitation', 'wcb-rehabilitation', 'mva-rehabilitation', 'performance-rehabilitation', 'work-conditioning'] },
+  { id: 'wcb-mva-rehab', name: 'Workers\' Compensation Board (WCB) & Motor Vehicle Accident (MVA) Rehab', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['wcb-rehabilitation', 'mva-rehabilitation', 'work-conditioning'] },
+  { id: 'persistent-pain-cft', name: 'Persistent Pain Physiotherapy — Cognitive Functional Therapy (CFT)', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['chronic-pain-rehabilitation'] },
   { id: 'chronic-pain-rehab', name: 'Chronic Pain Rehabilitation', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['chronic-pain-rehabilitation'] },
   { id: 'vestibular-dizziness', name: 'Dizziness & Vestibular Rehab', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['vestibular-rehabilitation'] },
   { id: 'vestibular-rehab', name: 'Vestibular Rehabilitation', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['vestibular-rehabilitation'] },
@@ -155,7 +157,8 @@ export const BOOKING_PRACTITIONERS: BookingPractitioner[] = [
     photoReady: false,
     photoAlt: 'Kimoya Goslin, physiotherapist at Alberta Injury Management in Edmonton',
     serviceIds: ['initial-pt-assessment', 'pt-follow-up', 'ims-pt', 'pelvic-health', 'concussion-rehab', 'vestibular-rehab', 'shockwave', 'wcb-mva-rehab'],
-    acceptingNewClients: true,
+    acceptingNewClients: false,
+    active: false,
   },
   {
     id: 'carla-clacken',
@@ -192,9 +195,15 @@ export const BOOKING_PRACTITIONERS: BookingPractitioner[] = [
   },
 ];
 
+export function isPractitionerBookable(person: BookingPractitioner): boolean {
+  return person.active !== false && person.acceptingNewClients !== false;
+}
+
+export const BOOKABLE_PRACTITIONERS: BookingPractitioner[] = BOOKING_PRACTITIONERS.filter(isPractitionerBookable);
+
 export const FALLBACK_BOOKING_CATALOG: BookingCatalog = {
   services: BOOKING_SERVICES,
-  practitioners: BOOKING_PRACTITIONERS,
+  practitioners: BOOKABLE_PRACTITIONERS,
   source: 'catalog',
 };
 
@@ -208,7 +217,7 @@ export function getBookingService(id: string, services: BookingService[] = BOOKI
 
 export function getBookingPractitioner(
   id: string,
-  practitioners: BookingPractitioner[] = BOOKING_PRACTITIONERS,
+  practitioners: BookingPractitioner[] = BOOKABLE_PRACTITIONERS,
 ): BookingPractitioner | undefined {
   return practitioners.find((person) => person.id === id);
 }
@@ -225,9 +234,9 @@ export function servicesForPractitioner(
 
 export function practitionersForService(
   serviceId: string,
-  practitioners: BookingPractitioner[] = BOOKING_PRACTITIONERS,
+  practitioners: BookingPractitioner[] = BOOKABLE_PRACTITIONERS,
 ): BookingPractitioner[] {
-  return practitioners.filter((person) => person.serviceIds.includes(serviceId));
+  return practitioners.filter((person) => isPractitionerBookable(person) && person.serviceIds.includes(serviceId));
 }
 
 export function groupServicesForDisplay(services: BookingService[]): ServiceDisplayGroup[] {
@@ -267,8 +276,8 @@ export type CoverageId = 'direct-billing' | 'wcb' | 'mva' | 'unsure';
 
 export const COVERAGE_OPTIONS: { id: CoverageId; label: string }[] = [
   { id: 'direct-billing', label: 'Private / Direct Billing' },
-  { id: 'wcb', label: 'WCB' },
-  { id: 'mva', label: 'MVA' },
+  { id: 'wcb', label: 'Workers\' Compensation Board (WCB)' },
+  { id: 'mva', label: 'Motor Vehicle Accident (MVA)' },
   { id: 'unsure', label: 'Not sure' },
 ];
 
