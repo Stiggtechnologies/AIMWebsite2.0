@@ -9,7 +9,7 @@ import { conditions } from '@/lib/content/conditions';
 import { locations } from '@/lib/content/locations';
 import { JsonLd, faqSchema } from '@/lib/seo';
 
-export function ServicePage({ service, afterHero }: { service: Service; afterHero?: ReactNode }) {
+export function ServicePage({ service, afterHero, headline }: { service: Service; afterHero?: ReactNode; headline?: string }) {
   const locationsOffering = locations.filter((l) => l.services.includes(service.slug));
   const relatedConditions = conditions.filter((condition) => condition.relatedServices.includes(service.slug));
   const usesQuickIntake = ['chiropractic-care', 'manual-osteopathy', 'orthotics'].includes(service.slug);
@@ -22,7 +22,7 @@ export function ServicePage({ service, afterHero }: { service: Service; afterHer
       <JsonLd data={faqSchema(service.faqs)} />
       <HeroBlock
         eyebrow="Service"
-        headline={service.name}
+        headline={headline ?? service.name}
         subheadline={service.positioning}
         primaryCta={{ label: bookingLabel, href: bookingHref }}
         secondaryCta={{ label: 'Find a Location', href: '/locations' }}
