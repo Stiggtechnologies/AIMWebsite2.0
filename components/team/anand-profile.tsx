@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-export const ANAND_BOOKING_HREF = '/book?service=chronic-pain-rehabilitation';
+export const ANAND_BOOKING_HREF = '/book?service=persistent-pain-physiotherapy';
 export const ANAND_PROFILE_HREF = '/persistent-pain-physiotherapy';
 
 const linkButton =
@@ -60,6 +60,9 @@ export function AnandProfile({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
         <li><strong>Home Exercise Program:</strong> Personalized exercises designed to support your goals, improve physical function, and encourage progress between appointments.</li>
         <li><strong>Self-Management Strategies:</strong> Developing practical approaches to managing flare-ups, pacing activities, and supporting participation in daily life.</li>
       </ul>
+      <p className="mt-4 leading-7 text-aim-slate">
+        Through this collaborative process, we aim to help you better understand your pain, build confidence in your body&apos;s capabilities, and support your return to meaningful activities.
+      </p>
 
       <h3 className="mt-8 text-xl font-semibold text-aim-navy">Take the Next Step</h3>
       <p className="mt-4 leading-7 text-aim-slate">
