@@ -40,6 +40,9 @@ test('no global Google tag bootstrap or external analytics webhook', () => {
   assert.doesNotMatch(events, /sendToWebhook|this\.webhookUrl|booking_id: bookingId|appointment_type: appointmentType/);
   assert.match(events, /eventType === 'booking_confirm' \|\| eventType === 'ai_message'/);
   assert.match(events, /fetch\('\/api\/events'/);
+  const endpoint = source('app/api/events/route.ts');
+  assert.match(endpoint, /\['booking_confirm', 'booking_confirmed', 'ai_message'\]\.includes\(event_type\)/);
+  assert.ok(endpoint.indexOf('Patient-linked event analytics are on privacy hold') < endpoint.indexOf('const supabase = createServerSupabaseClient()'));
   assert.match(source('components/booking/booking-flow.tsx'), /trackBookingConfirmation\(\);/);
   assert.match(source('components/ai/ai-intake-conversation.tsx'), /trackBookingConfirmation\(\);/);
 });
