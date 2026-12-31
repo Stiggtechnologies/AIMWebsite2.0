@@ -4,6 +4,7 @@ import { Section, Prose, FeatureList } from '@/components/blocks/section';
 import { CtaStrip } from '@/components/blocks/cta-strip';
 import { ContactLeadForm } from '@/components/contact/contact-lead-form';
 import Link from 'next/link';
+import { BOOKING_HOURS_LABEL } from '@/lib/booking/schedule';
 
 export const metadata = buildMetadata({
   title: 'Contact Us',
@@ -32,12 +33,12 @@ export default function ContactPage({
             <strong>Email:</strong> info@albertainjurymanagement.ca
           </p>
           <p>
-            <strong>Hours:</strong> Monday, Wednesday, Friday 9:00 AM - 5:00 PM | Tuesday, Thursday 9:00 AM - 7:00 PM | Saturday 9:00 AM - 12:30 PM
+            <strong>Preferred appointment request windows:</strong> {BOOKING_HOURS_LABEL}. Please call to confirm current opening hours, holiday hours and availability.
           </p>
         </Prose>
       </Section>
 
-      <Section heading="Contact Form" subheading="Tell us what you need and we'll get back to you within 24 hours">
+      <Section heading="Contact Form" subheading="Tell us what you need and our clinic team will follow up.">
         <div className="mx-auto max-w-2xl">
           <ContactLeadForm initialInterest={searchParams?.interest} />
         </div>
@@ -46,7 +47,7 @@ export default function ContactPage({
       <Section heading="Routing & Department Contact" muted center>
         <Prose>
           <p>
-            <strong>Patient Bookings:</strong> Call (780) 250-8188 or book online. Most appointments available within 24-48 hours.
+            <strong>Patient Bookings:</strong> Call (780) 250-8188 or request an appointment online. The clinic will confirm availability.
           </p>
           <p>
             <strong>Healthcare Referrals:</strong> Email referrals to referrals@albertainjurymanagement.ca or use our online referral form. We contact patients promptly.

@@ -15,7 +15,7 @@ interface TrackingContextValue {
   trackAIMessage: (messageType: 'user' | 'assistant', content: string, intent?: string) => void;
   trackFormStart: (formId: string, formType: string) => void;
   trackFormSubmit: (formId: string, formType: string, success: boolean) => void;
-  trackBookingConfirmation: (bookingId: string, appointmentType: string, location: string) => void;
+  trackBookingConfirmation: () => void;
 }
 
 const TrackingContext = createContext<TrackingContextValue | null>(null);
@@ -113,8 +113,8 @@ export function TrackingProvider({ children }: { children: ReactNode }) {
   );
 
   const trackBookingConfirmation = useCallback(
-    (bookingId: string, appointmentType: string, location: string) => {
-      eventDispatcher.trackBookingConfirmation(bookingId, appointmentType, location);
+    () => {
+      eventDispatcher.trackBookingConfirmation();
     },
     [eventDispatcher]
   );

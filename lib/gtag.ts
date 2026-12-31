@@ -1,13 +1,10 @@
 /**
  * Google Analytics 4 (GA4) + Google Ads conversion tracking helpers.
  *
- * GA4 measurement ID is loaded unconditionally. Google Ads conversions
- * only fire when both NEXT_PUBLIC_GOOGLE_ADS_ID and the corresponding
- * per-event conversion label are set, so this module is safe to ship
- * before the Ads account is configured.
- *
- * The actual gtag.js <script> tag and the gtag('config', ...) calls
- * live in app/layout.tsx.
+ * Patient-linked website advertising and analytics egress is held.
+ * No environment variable or installed global function can release this
+ * hold. The clinic's own CRM and verified attendance remain authoritative.
+ * A reviewed source change is required to enable any new external design.
  */
 
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-PF1ZYXYL6X';
@@ -32,11 +29,9 @@ interface GtagEventParams {
   [key: string]: string | number | boolean | undefined;
 }
 
-/** Ensure window.gtag exists before calling */
-function gtag(...args: any[]): void {
-  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-    window.gtag(...args);
-  }
+/** Fail closed, even if a third-party global was loaded elsewhere. */
+function gtag(..._args: unknown[]): void {
+  // Intentional privacy hold; no external browser event transmission.
 }
 
 // ---------------------------------------------------------------------------
@@ -112,19 +107,13 @@ export function gtagFormSubmit(formId: string, formType: string, success: boolea
   }
 }
 
-/** Visitor confirmed a booking / appointment */
+/** Legacy hook; booking requests/confirmations must never be external analytics. */
 export function gtagBookingConfirm(
-  bookingId: string,
-  appointmentType: string,
-  location: string
+  _bookingId?: string,
+  _appointmentType?: string,
+  _location?: string
 ): void {
-  gtagEvent('booking_confirm', {
-    event_category: 'conversion',
-    booking_id: bookingId,
-    appointment_type: appointmentType,
-    location,
-  });
-  fireAdsConversion(GOOGLE_ADS_BOOKING_LABEL, ADS_VALUE_BOOKING);
+  // No external event, identifier, appointment type or conversion value.
 }
 
 /** CTA button / link click */

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { MapPin, Clock, ArrowRight } from 'lucide-react';
 import type { Location } from '@/lib/content/locations';
+import { BOOKING_HOURS_LABEL } from '@/lib/booking/schedule';
 
 export function LocationCard({ location }: { location: Location }) {
   const isOpen = location.status === 'open';
@@ -15,7 +16,7 @@ export function LocationCard({ location }: { location: Location }) {
               ? 'bg-amber-50 text-amber-700'
               : 'bg-aim-off-white text-aim-slate'
         }`}>
-          {isOpen ? 'Open Now' : isComingSoon ? 'Coming Soon' : 'Not Yet Open'}
+          {isOpen ? 'Accepting appointment requests' : isComingSoon ? 'Coming Soon' : 'Not Yet Open'}
         </span>
       </div>
       <h3 className="mt-4 text-xl font-semibold text-aim-navy">{location.name}</h3>
@@ -25,10 +26,10 @@ export function LocationCard({ location }: { location: Location }) {
           <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-aim-teal" />
           <span>{location.area}</span>
         </div>
-        {isOpen && location.hours.Monday && (
+        {isOpen && (
           <div className="flex items-start gap-2.5">
             <Clock className="mt-0.5 h-4 w-4 flex-shrink-0 text-aim-teal" />
-            <span>Mon–Fri {location.hours.Monday}</span>
+            <span>{location.slug === 'edmonton-main-hub' ? `Preferred request windows: ${BOOKING_HOURS_LABEL} (clinic confirms availability)` : 'Contact the clinic for current hours and availability.'}</span>
           </div>
         )}
         {isComingSoon && location.opening && (

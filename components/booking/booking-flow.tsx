@@ -97,7 +97,9 @@ export function BookingFlow({
   const { personaType, trackFormStart, trackBookingConfirmation } = useTracking();
   const siteService = searchParams.get('service');
   const siteCondition = searchParams.get('condition');
-  const siteLocation = searchParams.get('location') || DEFAULT_LOCATION.slug;
+  const requestedLocation = searchParams.get('location');
+  const siteLocation = DEFAULT_LOCATION.slug;
+  const requestedOtherLocation = Boolean(requestedLocation && requestedLocation !== siteLocation);
   const fromFreeSession = parseFreeSessionDate(searchParams.get('from_free_session'));
 
   const [step, setStep] = useState<Step>(1);
@@ -290,7 +292,7 @@ export function BookingFlow({
       }
 
       setBookingRef(payload.booking_ref || null);
-      trackBookingConfirmation(payload.booking_ref || 'unknown', service.name, siteLocation);
+      trackBookingConfirmation();
       goToStep(4);
     } catch (submitError) {
       setError(
@@ -308,6 +310,11 @@ export function BookingFlow({
       <BookingHeader />
 
       <main className={cn('mx-auto max-w-3xl px-4 pt-5 sm:px-6 sm:pt-8', step === 2 ? 'pb-36' : 'pb-16')}>
+        {requestedOtherLocation && (
+          <p role="status" className="mb-4 rounded-2xl bg-white p-4 text-sm leading-6 text-aim-navy shadow-sm ring-1 ring-black/5">
+            Online appointment requests are currently for the Edmonton Main Hub (Centre 87) shown above. If you intended another location, call the clinic before continuing.
+          </p>
+        )}
         {isRestricted || isUnlisted ? (
           <RestrictionPanel
             title={isUnlisted ? 'This service is not available to book online' : 'Please call to arrange this service'}

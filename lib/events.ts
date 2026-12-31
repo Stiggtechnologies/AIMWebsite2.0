@@ -5,7 +5,6 @@ import {
   gtagScrollDepth,
   gtagFormStart,
   gtagFormSubmit,
-  gtagBookingConfirm,
   gtagPhoneClick,
   gtagEvent,
 } from './gtag';
@@ -37,11 +36,9 @@ export interface EventData {
 
 export class EventDispatcher {
   private sessionId: string;
-  private webhookUrl?: string;
-
-  constructor(sessionId: string, webhookUrl?: string) {
+  /** Accept the legacy optional argument without enabling external transmission. */
+  constructor(sessionId: string, _webhookUrl?: string) {
     this.sessionId = sessionId;
-    this.webhookUrl = webhookUrl;
   }
 
   async dispatch(
@@ -49,6 +46,10 @@ export class EventDispatcher {
     eventData: Record<string, any>,
     personaSnapshot?: any
   ): Promise<void> {
+    // Booking outcomes are recorded by the first-party booking/CRM workflow.
+    // Never emit patient-linked or free-text intake analytics through this generic event path.
+    if (eventType === 'booking_confirm' || eventType === 'ai_message') return;
+
     const event: EventData = {
       event_type: eventType,
       session_id: this.sessionId,
@@ -64,10 +65,8 @@ export class EventDispatcher {
 
     // public.events does not allow anon inserts (migration 20260127091906).
     // The rate-limited /api/events route writes the row with the service role.
-    await Promise.all([
-      this.sendToAPI(event),
-      this.sendToWebhook(event),
-    ]);
+    // First-party API only; the former optional external webhook is on hold.
+    await this.sendToAPI(event);
   }
 
   private async sendToAPI(event: EventData): Promise<void> {
@@ -83,22 +82,6 @@ export class EventDispatcher {
       });
     } catch (error) {
       console.error('Event API send failed:', error);
-    }
-  }
-
-  private async sendToWebhook(event: EventData): Promise<void> {
-    if (!this.webhookUrl) return;
-
-    try {
-      await fetch(this.webhookUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(event),
-      });
-    } catch (error) {
-      console.error('Event webhook send failed:', error);
     }
   }
 
@@ -184,19 +167,9 @@ export class EventDispatcher {
     });
   }
 
-  async trackBookingConfirmation(
-    bookingId: string,
-    appointmentType: string,
-    location: string
-  ): Promise<void> {
-    // Forward to GA4 — this is the HIGHEST-VALUE conversion event
-    gtagBookingConfirm(bookingId, appointmentType, location);
-
-    await this.dispatch('booking_confirm', {
-      booking_id: bookingId,
-      appointment_type: appointmentType,
-      location,
-    });
+  async trackBookingConfirmation(): Promise<void> {
+    // No client analytics/advertising event. The booking API persists the request
+    // directly to the clinic's CRM; staff verifies actual booking and attendance.
   }
 
   async trackExitIntent(): Promise<void> {

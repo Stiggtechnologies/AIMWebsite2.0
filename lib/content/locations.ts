@@ -60,7 +60,7 @@ export const locations: Location[] = [
     ],
     parking: 'Free parking',
     accessibility: 'Wheelchair accessible',
-    opening: 'Fall 2026',
+    opening: 'date to be confirmed',
   },
   {
     slug: 'edmonton-main-hub',
@@ -103,10 +103,11 @@ export const locations: Location[] = [
     existing: true,
   },
   {
+    // No separate live AIMOS clinic or verified booking path yet.
     slug: 'edmonton-west',
     name: 'AIM Edmonton West',
-    status: 'open',
-    shortDescriptor: 'West Edmonton clinic serving the west end with physiotherapy and rehab.',
+    status: 'paused',
+    shortDescriptor: 'Online appointment requests are currently handled by the Edmonton Main Hub.',
     area: 'West Edmonton',
     streetAddress: '11420 170 St NW',
     city: 'Edmonton',

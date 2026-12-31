@@ -74,7 +74,8 @@ export const LOCATIONS = [
       "WCB Rehabilitation",
       "Return-to-Work Programs"
     ],
-    is_active: true,
+    // Centre87 is currently the sole configured online-booking clinic.
+    is_active: false,
     is_main_hub: false,
     central_contact: true
   }
