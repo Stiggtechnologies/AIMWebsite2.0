@@ -135,7 +135,7 @@ function buildCatalog(confirmed: BookingCandidate[]): BookingCatalog {
     people.set(person.id, person);
     services.set(candidate.service.id, candidate.service);
   }
-  return { source: 'supabase', practitioners: [...people.values()], services: [...services.values()] };
+  return { source: 'supabase', practitioners: Array.from(people.values()), services: Array.from(services.values()) };
 }
 
 function supabaseCredentials(): { url: string; key: string } | null {
