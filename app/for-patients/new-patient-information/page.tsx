@@ -53,13 +53,16 @@ export default function NewPatientInfoPage() {
       <Section heading="Arrival & Parking" subheading="What to expect when you arrive">
         <Prose>
           <p>
-            <strong>Parking:</strong> Free parking is available at our location. When you arrive, ask staff where to park if you need directions.
+            <strong>Parking:</strong> Free parking is available for patients in the on-site surface lot at Centre 87. When you arrive, ask staff where to park if you need directions.{' '}
+            <Link href="/contact#getting-here" className="font-semibold text-aim-teal underline-offset-2 hover:underline">
+              Parking, transit, and directions
+            </Link>
           </p>
           <p>
             <strong>Early Arrival:</strong> Please arrive 10-15 minutes early to allow time for check-in, especially if this is your first visit. If you completed your intake online, check-in will be quick.
           </p>
           <p>
-            <strong>Check-In:</strong> When you arrive, check in at the front desk. Provide your ID and insurance information. If you haven't completed the online intake, you may be asked to complete forms on arrival.
+            <strong>Check-In:</strong> When you arrive, check in at the front desk. Provide your ID and insurance information. If you have not completed the online intake, you may be asked to complete forms on arrival.
           </p>
           <p>
             <strong>Comfort:</strong> Our clinic has a comfortable waiting area. Feel free to ask staff for water or directions to facilities.
@@ -120,19 +123,19 @@ export default function NewPatientInfoPage() {
       <Section heading="After Your First Visit" muted subheading="What happens next">
         <Prose>
           <p>
-            <strong>Home Exercise Program:</strong> You'll receive exercises to perform between appointments. These are an important part of your plan between visits.
+            <strong>Home Exercise Program:</strong> You will receive exercises to perform between appointments. These are an important part of your plan between visits.
           </p>
           <p>
             <strong>Next Appointment:</strong> Your clinician will discuss the recommended frequency and schedule your next appointment (typically within a few days).
           </p>
           <p>
-            <strong>Insurance Claims:</strong> If you have insurance, we'll submit your claims for direct billing. You'll receive a summary of what was billed and any costs you're responsible for.
+            <strong>Insurance Claims:</strong> If you have insurance, we will submit your claims for direct billing. You will receive a summary of what was billed and any costs you are responsible for.
           </p>
           <p>
-            <strong>Progress Tracking:</strong> At each visit, we measure your progress using objective tests and assessments. You'll see improvements in function, pain, and mobility.
+            <strong>Progress Tracking:</strong> At each visit, we measure your progress using objective tests and assessments. You will see improvements in function, pain, and mobility.
           </p>
           <p>
-            <strong>Communication:</strong> If you have questions between appointments, feel free to call us. We're here to support your recovery.
+            <strong>Communication:</strong> If you have questions between appointments, feel free to call us. We are here to support your recovery.
           </p>
         </Prose>
       </Section>

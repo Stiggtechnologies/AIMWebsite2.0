@@ -39,6 +39,12 @@ export function LocationPage({ location }: { location: Location }) {
             region: location.region,
             postalCode: location.postalCode ?? '',
             phone: location.phone!,
+            latitude: location.latitude,
+            longitude: location.longitude,
+            amenityFeature:
+              location.parking.toLowerCase().includes('free')
+                ? [{ name: 'Free parking', value: true }]
+                : undefined,
           })}
         />
       )}
@@ -151,7 +157,7 @@ export function LocationPage({ location }: { location: Location }) {
 
       <Section heading="Meet the team">
         <p className="text-aim-slate/80">
-          [Team bios coming soon. We're hiring — see our <Link className="font-semibold text-aim-teal underline-offset-2 hover:underline" href="/careers">careers page</Link>.]
+          [Team bios coming soon. We are hiring — see our <Link className="font-semibold text-aim-teal underline-offset-2 hover:underline" href="/careers">careers page</Link>.]
         </p>
       </Section>
 

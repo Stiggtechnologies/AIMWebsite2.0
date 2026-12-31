@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MapPin, Clock, ArrowRight } from 'lucide-react';
+import { MapPin, Clock, ArrowRight, Car } from 'lucide-react';
 import type { Location } from '@/lib/content/locations';
 
 export function LocationCard({ location }: { location: Location }) {
@@ -29,6 +29,12 @@ export function LocationCard({ location }: { location: Location }) {
           <div className="flex items-start gap-2.5">
             <Clock className="mt-0.5 h-4 w-4 flex-shrink-0 text-aim-teal" />
             <span>Mon–Fri {location.hours.Monday}</span>
+          </div>
+        )}
+        {isOpen && location.parking && (
+          <div className="flex items-start gap-2.5">
+            <Car className="mt-0.5 h-4 w-4 flex-shrink-0 text-aim-teal" />
+            <span>{location.parking}</span>
           </div>
         )}
         {isComingSoon && location.opening && (

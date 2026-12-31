@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { BookingHeader } from '@/components/booking/booking-header';
+import { GettingHereBookingNote } from '@/components/blocks/getting-here';
 import { PractitionerAvatar } from '@/components/booking/practitioner-avatar';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -894,6 +895,8 @@ function StepThree({
         </span>
       </label>
 
+      <GettingHereBookingNote />
+
       {error && (
         <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">
           {error}
@@ -966,6 +969,8 @@ function StepFour({
           </div>
         )}
       </dl>
+
+      <GettingHereBookingNote />
 
       <a
         href={`tel:${CENTRAL_PHONE_TEL}`}
