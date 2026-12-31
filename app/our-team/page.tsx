@@ -5,7 +5,7 @@ import { STAFF, StaffProfile } from '@/components/team/staff';
 export const metadata = buildMetadata({
   title: 'Meet Our Team | Physiotherapists in Edmonton',
   description:
-    'Meet the Alberta Injury Management team at Centre 87 in Edmonton: physiotherapists Anand Jim John Sylem, PT and Gunjan Soni, PT, and clinic manager and manual osteopathic therapist Annice Pappu.',
+    'Meet the Alberta Injury Management team at Centre 87 in Edmonton: physiotherapists Jim Anand, PT, Gunjan Soni, PT, Samoya Copeland, PT, and Kimoya Goslin, PT; registered massage therapist Carla Clacken; and clinic manager and manual osteopathic therapist Annice Pappu.',
   path: '/our-team',
 });
 

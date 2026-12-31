@@ -1,13 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-export const ANAND_BOOKING_HREF = '/book?service=persistent-pain-physiotherapy';
+export const ANAND_BOOKING_HREF = '/book?service=persistent-pain-physiotherapy&practitioner=anand-jim-john-sylem';
 export const ANAND_PROFILE_HREF = '/persistent-pain-physiotherapy';
 
 const linkButton =
   'inline-flex min-h-[44px] items-center rounded-md bg-aim-navy px-5 py-3 font-semibold text-white transition-colors hover:bg-aim-navy/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aim-navy';
 
-/** Full clinician profile for Anand Jim John Sylem, PT (persistent pain physiotherapy). */
+/** Full clinician profile for Jim Anand, PT (persistent pain physiotherapy). */
 export function AnandProfile({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h2' }) {
   const Name = headingLevel;
   return (
@@ -15,7 +15,7 @@ export function AnandProfile({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
       <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
         <Image
           src="/team/anand-jim-john-sylem.jpg"
-          alt="Anand Jim John Sylem, physiotherapist at Alberta Injury Management in Edmonton"
+          alt="Jim Anand, physiotherapist at Alberta Injury Management in Edmonton"
           width={160}
           height={160}
           className="h-40 w-40 rounded-full object-cover shadow-md"
@@ -24,7 +24,7 @@ export function AnandProfile({ headingLevel = 'h2' }: { headingLevel?: 'h1' | 'h
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-aim-slate">Clinician profile</p>
           <Name id="persistent-pain-clinician" className="mt-2 text-3xl font-bold text-aim-navy">
-            Anand Jim John Sylem, PT
+            Jim Anand, PT
           </Name>
           <p className="mt-1 text-lg font-semibold text-aim-teal">Persistent Pain Physiotherapy</p>
         </div>
@@ -85,14 +85,14 @@ export function AnandCallout() {
       <div className="mx-auto flex max-w-4xl flex-col items-start gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
         <Image
           src="/team/anand-jim-john-sylem.jpg"
-          alt="Anand Jim John Sylem, physiotherapist at Alberta Injury Management in Edmonton"
+          alt="Jim Anand, physiotherapist at Alberta Injury Management in Edmonton"
           width={128}
           height={128}
           className="h-32 w-32 shrink-0 rounded-full object-cover shadow-md"
         />
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-aim-teal">Meet your clinician</p>
-          <h2 id="meet-anand" className="mt-1 text-2xl font-bold text-aim-navy">Anand Jim John Sylem, PT</h2>
+          <h2 id="meet-anand" className="mt-1 text-2xl font-bold text-aim-navy">Jim Anand, PT</h2>
           <p className="mt-2 leading-7 text-aim-slate">
             Persistent pain physiotherapy following the principles of Cognitive Functional Therapy (CFT): a person-centred approach that looks at your pain experience, movement, daily activities, and goals together.
           </p>
@@ -104,7 +104,7 @@ export function AnandCallout() {
               href={ANAND_PROFILE_HREF}
               className="inline-flex min-h-[44px] items-center rounded-md border border-aim-navy px-5 py-3 font-semibold text-aim-navy hover:bg-white"
             >
-              Read Anand&apos;s profile
+              Read Jim&apos;s profile
             </Link>
           </div>
         </div>

@@ -100,6 +100,7 @@ export function BookingFlow({
   const siteService = searchParams.get('service');
   const siteCondition = searchParams.get('condition');
   const siteLocation = searchParams.get('location') || DEFAULT_LOCATION.slug;
+  const sitePractitioner = searchParams.get('practitioner');
   const fromFreeSession = parseFreeSessionDate(searchParams.get('from_free_session'));
 
   const [step, setStep] = useState<Step>(1);
@@ -137,12 +138,24 @@ export function BookingFlow({
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  const hintedPractitioner = sitePractitioner
+    ? practitioners.find((person) => {
+        const slug = sitePractitioner.trim().toLowerCase();
+        return (
+          person.id === slug
+          || person.id === sitePractitioner
+          || person.shortName.toLowerCase() === slug
+        );
+      })
+    : undefined;
+
   useEffect(() => {
     const hinted = disciplineFromServiceSlug(siteService, services);
     if (hinted) setFilter(hinted);
+    else if (hintedPractitioner) setFilter(hintedPractitioner.discipline);
     const coverageHint = coverageHintFromServiceSlug(siteService);
     if (coverageHint) setCoverage(coverageHint);
-  }, [siteService, services]);
+  }, [siteService, services, hintedPractitioner]);
 
   const practitioner = practitionerId && practitionerId !== ANY_PRACTITIONER_ID
     ? getBookingPractitioner(practitionerId, practitioners)
@@ -172,6 +185,7 @@ export function BookingFlow({
 
   const visiblePractitioners = practitioners.filter((person) => {
     if (!isPractitionerBookable(person)) return false;
+    if (hintedPractitioner && person.id !== hintedPractitioner.id) return false;
     if (filter !== 'all' && person.discipline !== filter) return false;
     if (!siteService) return true;
     return servicesForPractitioner(person, services).some((item) => item.siteSlugs.includes(siteService));
@@ -370,7 +384,13 @@ export function BookingFlow({
               <StepOne
                 filter={filter}
                 onFilter={setFilter}
-                practitioners={visiblePractitioners.length ? visiblePractitioners : practitioners.filter((p) => isPractitionerBookable(p) && (filter === 'all' || p.discipline === filter))}
+                practitioners={
+                  hintedPractitioner
+                    ? visiblePractitioners
+                    : visiblePractitioners.length
+                      ? visiblePractitioners
+                      : practitioners.filter((p) => isPractitionerBookable(p) && (filter === 'all' || p.discipline === filter))
+                }
                 siteService={siteService}
                 anyPickerOpen={anyPickerOpen}
                 onToggleAny={() => setAnyPickerOpen((open) => !open)}
