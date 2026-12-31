@@ -65,7 +65,7 @@ const patientFaqs = [
   },
   {
     q: 'Is there parking available?',
-    a: 'Yes, we have ample parking at our location. Parking is free for patients. Ask staff where to park when you arrive.',
+    a: 'Yes. Free parking is available for patients in the on-site surface lot at Centre 87. Edmonton Transit Service (ETS) routes 6 and 507 stop at 87 Street and 51 Avenue, about 250 metres from the clinic. See the Contact page for directions.',
   },
   {
     q: 'How long does recovery typically take?',

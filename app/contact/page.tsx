@@ -3,6 +3,9 @@ import { HeroBlock } from '@/components/blocks/hero-block';
 import { Section, Prose, FeatureList } from '@/components/blocks/section';
 import { CtaStrip } from '@/components/blocks/cta-strip';
 import { ContactLeadForm } from '@/components/contact/contact-lead-form';
+import { GettingHere } from '@/components/blocks/getting-here';
+import { JsonLd, medicalClinicSchema } from '@/lib/seo';
+import { MAIN_HUB_GETTING_HERE } from '@/lib/content/getting-here';
 import Link from 'next/link';
 
 export const metadata = buildMetadata({
@@ -18,6 +21,21 @@ export default function ContactPage({
 }) {
   return (
     <>
+      <JsonLd
+        data={medicalClinicSchema({
+          name: 'Alberta Injury Management',
+          streetAddress: MAIN_HUB_GETTING_HERE.streetAddress,
+          city: MAIN_HUB_GETTING_HERE.city,
+          region: MAIN_HUB_GETTING_HERE.region,
+          postalCode: MAIN_HUB_GETTING_HERE.postalCode,
+          phone: '+1-780-250-8188',
+          email: 'info@albertainjurymanagement.ca',
+          url: 'https://aimphysiotherapy.ca/contact',
+          latitude: MAIN_HUB_GETTING_HERE.latitude,
+          longitude: MAIN_HUB_GETTING_HERE.longitude,
+          amenityFeature: [{ name: 'Free parking', value: true }],
+        })}
+      />
       <HeroBlock
         headline="Get in Touch"
         subheadline="Questions, inquiries, or ready to book? We're here to help and respond quickly to all messages."
@@ -34,7 +52,14 @@ export default function ContactPage({
           <p>
             <strong>Hours:</strong> Monday, Wednesday, Friday 9:00 AM - 5:00 PM | Tuesday, Thursday 9:00 AM - 7:00 PM | Saturday 9:00 AM - 12:30 PM
           </p>
+          <p>
+            <strong>Address:</strong> {MAIN_HUB_GETTING_HERE.streetAddress}, {MAIN_HUB_GETTING_HERE.city}, {MAIN_HUB_GETTING_HERE.region} {MAIN_HUB_GETTING_HERE.postalCode}
+          </p>
         </Prose>
+      </Section>
+
+      <Section heading="Getting here" subheading="Parking, transit, and directions to the Edmonton clinic" id="getting-here">
+        <GettingHere />
       </Section>
 
       <Section heading="Contact Form" subheading="Tell us what you need and we'll get back to you within 24 hours">

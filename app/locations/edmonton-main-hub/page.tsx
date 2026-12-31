@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { MapPin, Phone, Mail, Clock, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { GettingHere } from '@/components/blocks/getting-here';
+import { MAIN_HUB_GETTING_HERE } from '@/lib/content/getting-here';
 
 export const metadata: Metadata = {
   title: 'Main Hub Clinic - Edmonton | Alberta Injury Management',
@@ -12,8 +14,9 @@ export const metadata: Metadata = {
 export default function MainHubLocationPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
+    "@type": "MedicalClinic",
     "name": "Alberta Injury Management – Main Hub Clinic",
+    "url": "https://aimphysiotherapy.ca/locations/edmonton-main-hub",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Unit 100, 4936 87 Street NW",
@@ -22,6 +25,18 @@ export default function MainHubLocationPage() {
       "postalCode": "T6E 5W3",
       "addressCountry": "CA"
     },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": MAIN_HUB_GETTING_HERE.latitude,
+      "longitude": MAIN_HUB_GETTING_HERE.longitude
+    },
+    "amenityFeature": [
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Free parking",
+        "value": true
+      }
+    ],
     "telephone": "780-250-8188",
     "email": "info@albertainjurymanagement.ca",
     "areaServed": "Alberta",
@@ -124,6 +139,13 @@ export default function MainHubLocationPage() {
                 </div>
               </CardContent>
             </Card>
+          </div>
+
+          <div className="mb-12">
+            <h2 className="mb-6 text-2xl font-bold tracking-tight text-aim-deep-blue">
+              Getting here
+            </h2>
+            <GettingHere />
           </div>
 
           <Card className="mb-12">

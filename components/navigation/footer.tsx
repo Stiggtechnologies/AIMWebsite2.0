@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Phone, Mail, MapPin, Star } from 'lucide-react';
+import { MAIN_HUB_GETTING_HERE } from '@/lib/content/getting-here';
 
 export function Footer() {
   return (
@@ -196,9 +197,16 @@ export function Footer() {
             <p className="text-xs leading-5 text-gray-400">
               &copy; {new Date().getFullYear()} Alberta Injury Management. All rights reserved.
             </p>
-            <div className="flex items-center gap-2 text-xs text-gray-400">
-              <MapPin className="h-4 w-4" aria-hidden="true" />
-              <span>Edmonton, Alberta</span>
+            <div className="flex flex-col items-start gap-1 text-xs text-gray-400 md:items-end">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                <span>
+                  {MAIN_HUB_GETTING_HERE.streetAddress}, {MAIN_HUB_GETTING_HERE.city}
+                </span>
+              </div>
+              <Link href="/contact#getting-here" className="hover:text-aim-teal transition-colors">
+                {MAIN_HUB_GETTING_HERE.footerLine}
+              </Link>
             </div>
           </div>
           <p className="mt-4 text-xs leading-5 text-gray-500">

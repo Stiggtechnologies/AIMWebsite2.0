@@ -98,8 +98,10 @@ export const locations: Location[] = [
       'chiropractic-care',
       'direct-billing',
     ],
-    parking: 'Free surface parking',
+    parking: 'Free on-site parking',
     accessibility: 'Wheelchair accessible',
+    latitude: 53.4863885,
+    longitude: -113.4571817,
     existing: true,
   },
   {

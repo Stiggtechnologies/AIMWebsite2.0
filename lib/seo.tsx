@@ -62,6 +62,7 @@ export function localBusinessSchema(loc: {
   latitude?: number;
   longitude?: number;
   openingHours?: string[];
+  amenityFeature?: Array<{ name: string; value: boolean }>;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -81,6 +82,58 @@ export function localBusinessSchema(loc: {
       ? { geo: { '@type': 'GeoCoordinates', latitude: loc.latitude, longitude: loc.longitude } }
       : {}),
     ...(loc.openingHours ? { openingHoursSpecification: loc.openingHours } : {}),
+    ...(loc.amenityFeature
+      ? {
+          amenityFeature: loc.amenityFeature.map((feature) => ({
+            '@type': 'LocationFeatureSpecification',
+            name: feature.name,
+            value: feature.value,
+          })),
+        }
+      : {}),
+  };
+}
+
+export function medicalClinicSchema(loc: {
+  name: string;
+  streetAddress: string;
+  city: string;
+  region: string;
+  postalCode: string;
+  phone: string;
+  email?: string;
+  url?: string;
+  latitude?: number;
+  longitude?: number;
+  amenityFeature?: Array<{ name: string; value: boolean }>;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalClinic',
+    name: loc.name,
+    url: loc.url ?? SITE_URL,
+    telephone: loc.phone,
+    ...(loc.email ? { email: loc.email } : {}),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: loc.streetAddress,
+      addressLocality: loc.city,
+      addressRegion: loc.region,
+      postalCode: loc.postalCode,
+      addressCountry: 'CA',
+    },
+    ...(loc.latitude && loc.longitude
+      ? { geo: { '@type': 'GeoCoordinates', latitude: loc.latitude, longitude: loc.longitude } }
+      : {}),
+    ...(loc.amenityFeature
+      ? {
+          amenityFeature: loc.amenityFeature.map((feature) => ({
+            '@type': 'LocationFeatureSpecification',
+            name: feature.name,
+            value: feature.value,
+          })),
+        }
+      : {}),
   };
 }
 
