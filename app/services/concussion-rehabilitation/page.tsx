@@ -14,5 +14,5 @@ export const metadata = buildMetadata({
 export default function Page() {
   const service = getServiceBySlug(SLUG);
   if (!service) return notFound();
-  return <ServicePage service={{ ...service, name: 'Concussion Rehabilitation in Edmonton' }} />;
+  return <ServicePage service={service} headline="Concussion Rehabilitation in Edmonton" />;
 }
