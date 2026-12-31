@@ -9,7 +9,9 @@ test('homepage and concussion page carry locally relevant canonical metadata and
   assert.match(source('app/page.tsx'), /path: '\/'/);
   assert.match(source('app/page.tsx'), /<h1[^>]*>\s*Physiotherapy and Injury Management in Edmonton\s*<\/h1>/);
   assert.match(source('app/services/concussion-rehabilitation/page.tsx'), /title: 'Concussion Rehabilitation in Edmonton'/);
-  assert.match(source('app/services/concussion-rehabilitation/page.tsx'), /name: 'Concussion Rehabilitation in Edmonton'/);
+  assert.match(source('app/services/concussion-rehabilitation/page.tsx'), /headline="Concussion Rehabilitation in Edmonton"/);
+  assert.doesNotMatch(source('app/page.tsx'), /Appointments are often available within a day or two|Multiple clinic locations across Alberta/);
+  assert.match(source('components/blocks/service-page.tsx'), /headline=\{headline \?\? service.name\}/);
   assert.match(source('lib/seo.tsx'), /alternates: \{ canonical: url \}/);
 });
 test('location schema contains stable verified address and phone, not disputed postal code or invented hours', () => {
