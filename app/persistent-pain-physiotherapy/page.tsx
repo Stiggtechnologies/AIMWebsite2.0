@@ -3,7 +3,7 @@ import { buildMetadata } from '@/lib/seo';
 import { AnandProfile } from '@/components/team/anand-profile';
 
 export const metadata = buildMetadata({
-  title: 'Persistent Pain Physiotherapy in Edmonton | Anand Jim John Sylem, PT',
+  title: 'Persistent Pain Physiotherapy in Edmonton | Jim Anand, PT',
   description:
     'Helping You Understand Your Pain, Build Confidence, and Improve Your Quality of Life. Are you living with persistent musculoskeletal pain that has not improved despite trying different treatments? Perhaps pain is affecting your sleep, work, mood, or ability to enjoy everyday activities.',
   path: '/persistent-pain-physiotherapy',
