@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { services } from '@/lib/content/services';
 import { conditions } from '@/lib/content/conditions';
-import { publicLocations } from '@/lib/content/locations';
 import { blogPosts } from '@/lib/content/blog';
 import { webinars } from '@/lib/content/webinars';
 
@@ -16,6 +15,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services',
     '/locations',
     '/conditions',
+    '/programs',
+    '/programs/wcb',
+    '/programs/mva',
+    '/programs/athletic',
+    '/programs/senior',
+    '/get-care',
+    '/insurers',
+    '/ai-disclosure',
     '/for-patients',
     '/for-patients/what-to-expect',
     '/for-patients/direct-billing',
@@ -38,14 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/accessibility',
   ].map((p) => ({
     url: `${BASE}${p}`,
-    lastModified: new Date(),
     changeFrequency: 'weekly' as const,
     priority: p === '' ? 1.0 : 0.8,
   }));
 
   const serviceRoutes = services.map((s) => ({
     url: `${BASE}/services/${s.slug}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }));
@@ -60,23 +65,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'work-hardening',
   ].map((slug) => ({
     url: `${BASE}/services/${slug}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
 
   const conditionRoutes = conditions.map((c) => ({
     url: `${BASE}/conditions/${c.slug}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
 
-  // Paused locations are excluded: asking Google to index a clinic that is
-  // not going ahead is how a stale opening date ends up in search results.
-  const locationRoutes = publicLocations().map((l) => ({
-    url: `${BASE}/locations/${l.slug}`,
-    lastModified: new Date(),
+  // Include only the verified operating site; future locations require
+  // affirmative launch evidence before indexing.
+  const locationRoutes = ['edmonton-main-hub'].map(slug => ({
+    url: `${BASE}/locations/${slug}`,
     changeFrequency: 'weekly' as const,
     priority: 0.9,
   }));
@@ -90,19 +92,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const webinarIndexRoute = {
     url: `${BASE}/resources/webinars`,
-    lastModified: new Date(),
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   };
 
-  const webinarRoutes = webinars.map((w) => ({
+  const webinarRoutes = webinars.filter(w => w.status === 'published').map((w) => ({
     url: `${BASE}/resources/webinars/${w.slug}`,
     lastModified: new Date(w.lastUpdated),
     changeFrequency: 'monthly' as const,
-    priority: w.status === 'published' ? 0.7 : 0.5,
+    priority: 0.7,
   }));
 
-  return [
+  const routes = [
     ...staticRoutes,
     ...serviceRoutes,
     ...routeOnlyServicePages,
@@ -112,4 +113,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     webinarIndexRoute,
     ...webinarRoutes,
   ];
+  return Array.from(new Map(routes.map(route => [route.url, route])).values());
 }
