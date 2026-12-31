@@ -102,7 +102,7 @@ export const conditions: Condition[] = [
     howAimHelps: 'Early, active, evidence-based whiplash care — including concussion screening. We handle direct billing under Section B so you focus on recovery.',
     relatedServices: ['mva-rehabilitation', 'concussion-rehabilitation', 'physiotherapy'],
     faqs: [
-      { q: 'Is my whiplash treatment covered?', a: 'Yes. Under Alberta Section B, whiplash treatment is covered with no up-front cost when you follow the Diagnostic and Treatment Protocols.' },
+      { q: 'Is my whiplash treatment covered?', a: 'Yes. Under Alberta Section B, whiplash treatment is covered when you follow the Diagnostic and Treatment Protocols.' },
     ],
   },
   {

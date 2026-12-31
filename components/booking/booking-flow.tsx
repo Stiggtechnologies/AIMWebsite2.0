@@ -272,7 +272,7 @@ export function BookingFlow({
           patient_type: patientType,
           coverage: coverageLabel,
           sms_consent: smsConsent,
-          from_free_session: fromFreeSession,
+          from_free_session: fromFreeSession ?? undefined,
           notes: [
             `Self-booking request`,
             `Patient type: ${patientType === 'new' ? 'New' : 'Returning'}`,

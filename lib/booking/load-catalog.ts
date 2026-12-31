@@ -108,7 +108,8 @@ function findService(row: CompetencyRow, services: BookingService[]): BookingSer
       || (slug === 'sports-wcb-mva-rehab' && service.id === 'sports-wcb-mva-rehab')
       || (name.toLowerCase() === 'wcb & mva rehab' && service.id === 'wcb-mva-rehab')
       || (name.toLowerCase() === 'sports / wcb / mva rehab' && service.id === 'sports-wcb-mva-rehab')
-      || (name.toLowerCase() === 'persistent pain physiotherapy (cft)' && service.id === 'persistent-pain-cft');
+      || (name.toLowerCase() === 'persistent pain physiotherapy (cft)' && service.id === 'persistent-pain-cft')
+      || (name.toLowerCase() === 'ims / dry needling' && service.id === 'ims-pt');
     return nameMatch && (duration == null || service.durationMin === duration);
   });
 }

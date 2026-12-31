@@ -138,6 +138,10 @@ ${reviewContext}`;
   }
 }
 
+function isMissingPersonasTable(error: { code?: string; message?: string } | null): boolean {
+  return error?.code === 'PGRST205' || Boolean(error?.message?.includes('personas'));
+}
+
 async function getPersonaType(sessionId?: string): Promise<PersonaType> {
   if (!sessionId) return 'undetermined';
 
@@ -148,7 +152,7 @@ async function getPersonaType(sessionId?: string): Promise<PersonaType> {
       .eq('session_id', sessionId)
       .maybeSingle();
 
-    if (error || !data) return 'undetermined';
+    if (isMissingPersonasTable(error) || error || !data) return 'undetermined';
 
     return data.persona_type as PersonaType;
   } catch (error) {
@@ -167,7 +171,7 @@ async function getPersonaContext(sessionId?: string): Promise<string | undefined
       .eq('session_id', sessionId)
       .maybeSingle();
 
-    if (error || !data) return undefined;
+    if (isMissingPersonasTable(error) || error || !data) return undefined;
 
     const topScores = Object.entries(data.confidence_scores as Record<string, number>)
       .sort(([, a], [, b]) => b - a)
@@ -192,7 +196,7 @@ async function getPersonaData(sessionId?: string): Promise<{ persona_code: strin
       .eq('session_id', sessionId)
       .maybeSingle();
 
-    if (error || !data) return null;
+    if (isMissingPersonasTable(error) || error || !data) return null;
 
     const personaMap: Record<string, string> = {
       'injured_worker': 'IW',

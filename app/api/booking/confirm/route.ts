@@ -15,50 +15,9 @@ import {
 } from '@/lib/utm';
 import { CPTA_SAME_DAY_NOTE } from '@/lib/education/copy';
 import { BOOKING_PRACTITIONERS, isPractitionerBookable } from '@/lib/booking/catalog';
+import { bookingConfirmSchema } from '@/lib/booking/confirm-schema';
 import { isSameDayPaidBookingBlocked, parseFreeSessionDate } from '@/lib/education/same-day';
 import { z } from 'zod';
-
-const optionalUtm = z.string().trim().optional().nullable();
-
-const bookingConfirmSchema = z.object({
-  handoff_type: z.literal('booking').optional(),
-  persona: z.string(),
-  program: z.string().optional(),
-  location: z.string().optional(),
-  preferred_times: z.array(z.string()).optional(),
-  contact_method: z.enum(['phone', 'email', 'either']),
-  contact_value: z.string().min(1),
-  // The AI intake conversation already collects the patient's name and phone
-  // (components/ai/ai-intake-conversation.tsx) and then threw them away, because
-  // this schema had nowhere to put them. A callback queue without a name is
-  // barely a lead — the front desk cannot ring "7805550142" and ask for nobody.
-  first_name: z.string().optional(),
-  last_name: z.string().optional(),
-  email: z.string().optional(),
-  booking_mode: z.enum(['PATIENT_SELF_BOOK', 'EMPLOYER_CONSULT', 'INSURER_REFERRAL', 'CALLBACK_REQUIRED']).optional(),
-  urgency: z.enum(['low', 'medium', 'high']).optional(),
-  notes: z.string().optional(),
-  // Optional structured fields from the Jane-style /book flow. Existing
-  // callers (AI intake) omit them; the insert still succeeds and notes
-  // remain the readable front-desk summary.
-  practitioner: z.string().trim().optional(),
-  practitioner_id: z.string().trim().optional(),
-  service: z.string().trim().optional(),
-  service_id: z.string().trim().optional(),
-  discipline: z.string().trim().optional(),
-  preferred_date: z.string().trim().optional(),
-  preferred_time: z.string().trim().optional(),
-  patient_type: z.enum(['new', 'returning']).optional(),
-  coverage: z.string().trim().optional(),
-  sms_consent: z.boolean().optional(),
-  phone: z.string().trim().optional(),
-  from_free_session: z.string().trim().optional(),
-  utm_source: optionalUtm,
-  utm_medium: optionalUtm,
-  utm_campaign: optionalUtm,
-  utm_content: optionalUtm,
-  utm_term: optionalUtm,
-});
 
 export async function POST(request: NextRequest) {
   const clientId = request.headers.get('x-forwarded-for') || 'unknown';
@@ -109,6 +68,12 @@ export async function POST(request: NextRequest) {
       if (!practitioner || !isPractitionerBookable(practitioner)) {
         return NextResponse.json(
           { error: 'That practitioner is not available for online booking.' },
+          { status: 400 },
+        );
+      }
+      if (validatedData.service_id && !practitioner.serviceIds.includes(validatedData.service_id)) {
+        return NextResponse.json(
+          { error: 'That practitioner is not available for the selected service.' },
           { status: 400 },
         );
       }

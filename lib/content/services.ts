@@ -143,7 +143,7 @@ export const services: Service[] = [
     helps: ['Whiplash-associated disorder', 'Neck and back pain after collision', 'Soft tissue injuries', 'Post-accident concussion', 'Headaches after collision', 'Anxiety and reduced function'],
     treatmentMay: ['Whiplash-focused assessment', 'Cervical spine treatment', 'Concussion screening and care', 'Manual therapy', 'Graded exercise', 'Documentation for your claim'],
     whoFor: ['Drivers and passengers recently in a collision', 'Patients whose injuries have persisted after an accident', 'People navigating Alberta MVA insurance'],
-    whyAim: ['Direct billing to MVA insurers', 'Documentation that meets Alberta Section B requirements', 'Coordinated concussion and whiplash care', 'No up-front payment for covered treatment'],
+    whyAim: ['Direct billing to MVA insurers', 'Documentation that meets Alberta Section B requirements', 'Coordinated concussion and whiplash care'],
     faqs: [
       { q: 'Do I need to pay for MVA treatment?', a: 'In most cases, no. Section B coverage in Alberta covers physiotherapy under the diagnostic and treatment protocols. We bill directly.' },
       { q: 'How soon should I start treatment?', a: 'Within days of the accident ideally. Early rehab improves outcomes and is covered under the Diagnostic and Treatment Protocols.' },
@@ -242,7 +242,7 @@ export const services: Service[] = [
     slug: 'direct-billing',
     name: 'Direct Billing',
     shortDescription: 'We handle the paperwork so you can focus on recovery.',
-    positioning: 'Direct billing to major Alberta insurers, WCB, and MVA claims — no up-front payment for covered treatment where possible.',
+    positioning: 'Direct billing to major Alberta insurers, WCB, and MVA claims.',
     helps: ['Reducing out-of-pocket cost', 'Managing insurance paperwork', 'WCB claim coordination', 'MVA Section B claims', 'Extended health plan coordination'],
     treatmentMay: ['Verification of benefits at first visit', 'Electronic submission to insurer', 'Direct-billed amount applied immediately', 'Itemized invoice for anything not covered', 'Ongoing claim support'],
     whoFor: ['Insured patients', 'Injured workers', 'MVA patients', 'Employer benefit plan members', 'Anyone wanting billing simplicity'],
@@ -250,7 +250,7 @@ export const services: Service[] = [
     faqs: [
       { q: 'Which insurers do you direct bill?', a: 'Most major Alberta insurers including Alberta Blue Cross, Canada Life, Green Shield, Manulife, Sun Life, and Pacific Blue Cross. We verify coverage at your first visit.' },
       { q: 'What if my insurance only partially covers?', a: 'We bill the covered amount directly and invoice you only for the remainder — never a surprise balance.' },
-      { q: 'Do I need to pay upfront?', a: 'For direct-billed treatment, no. Bring your insurance details to the first visit and we handle the rest.' },
+      { q: 'What should I bring for billing?', a: 'Bring your insurance details to the first visit and we handle the rest.' },
     ],
     icon: 'CreditCard',
     category: 'complementary',

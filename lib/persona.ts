@@ -1,5 +1,3 @@
-import { supabase } from './supabase';
-
 export type PersonaType =
   | 'injured_worker'
   | 'mva'
@@ -51,6 +49,34 @@ const initialScores: PersonaScores = {
   undetermined: 0.2,
 };
 
+const PERSONA_STORAGE_PREFIX = 'aim_persona_';
+
+function personaStorageKey(sessionId: string): string {
+  return `${PERSONA_STORAGE_PREFIX}${sessionId}`;
+}
+
+function readStoredPersona(sessionId: string): PersonaData | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = sessionStorage.getItem(personaStorageKey(sessionId));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as PersonaData;
+    if (!parsed || parsed.session_id !== sessionId) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredPersona(data: PersonaData): void {
+  if (typeof window === 'undefined') return;
+  try {
+    sessionStorage.setItem(personaStorageKey(data.session_id), JSON.stringify(data));
+  } catch {
+    // Ignore quota or private-mode storage failures; in-memory tracking still works.
+  }
+}
+
 export class PersonaEngine {
   private sessionId: string;
   private scores: PersonaScores;
@@ -70,38 +96,24 @@ export class PersonaEngine {
   }
 
   async initialize(): Promise<PersonaData> {
-    const { data, error } = await supabase
-      .from('personas')
-      .select('*')
-      .eq('session_id', this.sessionId)
-      .maybeSingle();
-
-    if (data) {
-      this.scores = data.confidence_scores as PersonaScores;
-      this.signals = data.behavioral_signals as BehavioralSignals;
-      return {
-        session_id: this.sessionId,
-        persona_type: data.persona_type as PersonaType,
-        confidence_scores: this.scores,
-        behavioral_signals: this.signals,
-      };
+    // Live AIMOS has no public.personas table. The original website migration
+    // created one, but this project uses user_sessions for staff auth instead.
+    // Keep persona state in the browser session so /book does not query a
+    // missing table or the unrelated user_sessions rows.
+    const stored = readStoredPersona(this.sessionId);
+    if (stored) {
+      this.scores = stored.confidence_scores;
+      this.signals = stored.behavioral_signals;
+      return stored;
     }
 
-    const newPersona = {
+    const newPersona: PersonaData = {
       session_id: this.sessionId,
-      persona_type: 'undetermined' as PersonaType,
+      persona_type: 'undetermined',
       confidence_scores: this.scores,
       behavioral_signals: this.signals,
     };
-
-    const { error: insertError } = await supabase
-      .from('personas')
-      .insert(newPersona);
-
-    if (insertError) {
-      console.error('Error creating persona:', insertError);
-    }
-
+    writeStoredPersona(newPersona);
     return newPersona;
   }
 
@@ -214,20 +226,12 @@ export class PersonaEngine {
   }
 
   async save(): Promise<void> {
-    const topPersona = this.getTopPersona();
-
-    const { error } = await supabase
-      .from('personas')
-      .update({
-        persona_type: topPersona,
-        confidence_scores: this.scores,
-        behavioral_signals: this.signals,
-      })
-      .eq('session_id', this.sessionId);
-
-    if (error) {
-      console.error('Error saving persona:', error);
-    }
+    writeStoredPersona({
+      session_id: this.sessionId,
+      persona_type: this.getTopPersona(),
+      confidence_scores: this.scores,
+      behavioral_signals: this.signals,
+    });
   }
 }
 
