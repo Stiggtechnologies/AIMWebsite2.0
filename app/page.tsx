@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { buildMetadata } from '@/lib/seo';
 import { Briefcase, Car, Trophy, Heart, Building2, Shield, Activity, CreditCard, ArrowRight, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PersonaCTACard } from '@/components/cta/persona-cta-card';
@@ -7,6 +8,12 @@ import { PageTracker } from '@/components/providers/page-tracker';
 import { ReviewBlock } from '@/components/reviews/review-block';
 import { ReviewSchema } from '@/components/reviews/review-schema';
 import { supabase } from '@/lib/supabase';
+
+export const metadata = buildMetadata({
+  title: 'Physiotherapy and Injury Management in Edmonton',
+  description: 'Alberta Injury Management in Edmonton. Explore physiotherapy, injury rehabilitation and appointment request options at our Centre 87 clinic.',
+  path: '/',
+});
 
 async function getFeaturedReviews() {
   const { data: reviews } = await supabase
@@ -29,10 +36,10 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h1 className="text-4xl font-bold tracking-tight text-aim-navy sm:text-6xl">
-              Get Back to What Matters Most
+              Physiotherapy and Injury Management in Edmonton
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Physiotherapy and injury management in Edmonton. Goal-focused care to help you return to work, sport and daily life.
+              Get back to what matters most. Goal-focused care to help you return to work, sport and daily life.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-6">
               <Button
