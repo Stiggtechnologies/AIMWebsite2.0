@@ -6,8 +6,9 @@ export type StaffMember = {
   name: string;
   /** Title shown right after the name. Use the protected title only for College-registered physiotherapists. */
   title: string;
-  photo: string;
+  photo?: string;
   photoAlt: string;
+  initials?: string;
   summary: string;
   bio: string[];
   services: { label: string; href: string }[];
@@ -24,15 +25,17 @@ export const STAFF: StaffMember[] = [
     photo: '/team/anand-jim-john-sylem.jpg',
     photoAlt: 'Anand Jim John Sylem, physiotherapist at Alberta Injury Management in Edmonton',
     summary:
-      'Persistent pain physiotherapy following the principles of Cognitive Functional Therapy (CFT), a person-centred approach to persistent musculoskeletal pain.',
+      'Individualized physiotherapy for people living with persistent musculoskeletal pain, following the principles of Cognitive Functional Therapy (CFT).',
     bio: [
-      'Jim provides individualized physiotherapy with the aim of helping people living with persistent musculoskeletal pain better understand their symptoms, build confidence in their body, and take part in the activities that matter most to them.',
+      'Jim provides individualized physiotherapy for people living with persistent musculoskeletal pain, with the aim of helping them better understand their symptoms, build confidence in their body, and improve their ability to take part in the activities that matter most to them.',
+      'His approach follows the principles of Cognitive Functional Therapy (CFT), a person-centred approach used in the management of persistent musculoskeletal pain. CFT recognizes that pain is complex and can be influenced by a combination of physical, psychological, and lifestyle factors.',
+      'Through this collaborative process, Jim aims to help you better understand your pain, build confidence in your body\'s capabilities, and support your return to meaningful activities.',
     ],
     services: [
       { label: 'Persistent pain physiotherapy', href: '/persistent-pain-physiotherapy' },
       { label: 'Chronic pain rehabilitation', href: '/services/chronic-pain-rehabilitation' },
     ],
-    bookingHref: '/book?service=chronic-pain-rehabilitation',
+    bookingHref: '/book?service=chronic-pain-rehabilitation&practitioner=anand-jim-john-sylem',
     bookingLabel: 'Book a Persistent Pain Assessment',
   },
   {
@@ -55,8 +58,67 @@ export const STAFF: StaffMember[] = [
       { label: 'WCB rehabilitation', href: '/services/wcb-rehabilitation' },
       { label: 'MVA rehabilitation', href: '/services/mva-rehabilitation' },
     ],
-    bookingHref: '/book?service=physiotherapy',
+    bookingHref: '/book?service=physiotherapy&practitioner=gunjan-soni',
     bookingLabel: 'Book with Gunjan',
+  },
+  {
+    slug: 'samoya-copeland',
+    name: 'Samoya Copeland',
+    title: 'PT, Physiotherapist',
+    photoAlt: 'Samoya Copeland, physiotherapist at Alberta Injury Management in Edmonton',
+    initials: 'SC',
+    summary:
+      'Samoya Copeland provides physiotherapy, pelvic health physiotherapy, concussion rehabilitation, vestibular rehabilitation, shockwave therapy, and WCB and MVA rehabilitation at Alberta Injury Management.',
+    bio: [
+      'Samoya Copeland provides physiotherapy, pelvic health physiotherapy, concussion rehabilitation, vestibular rehabilitation, shockwave therapy, and WCB and MVA rehabilitation at Alberta Injury Management.',
+    ],
+    services: [
+      { label: 'Physiotherapy', href: '/services/physiotherapy' },
+      { label: 'Pelvic health physiotherapy', href: '/services/pelvic-floor-physiotherapy' },
+      { label: 'Concussion rehabilitation', href: '/services/concussion-rehabilitation' },
+      { label: 'Vestibular rehabilitation', href: '/services/vestibular-rehabilitation' },
+      { label: 'WCB rehabilitation', href: '/services/wcb-rehabilitation' },
+      { label: 'MVA rehabilitation', href: '/services/mva-rehabilitation' },
+    ],
+    bookingHref: '/book?service=physiotherapy&practitioner=samoya-copeland',
+    bookingLabel: 'Book with Samoya',
+  },
+  {
+    slug: 'kimoya-goslin',
+    name: 'Kimoya Goslin',
+    title: 'PT, Physiotherapist',
+    photoAlt: 'Kimoya Goslin, physiotherapist at Alberta Injury Management in Edmonton',
+    initials: 'KG',
+    summary: 'Kimoya Goslin provides pelvic health physiotherapy at Alberta Injury Management.',
+    bio: [
+      'Kimoya Goslin provides pelvic health physiotherapy at Alberta Injury Management.',
+    ],
+    services: [
+      { label: 'Pelvic health physiotherapy', href: '/services/pelvic-floor-physiotherapy' },
+    ],
+    bookingHref: '/book?service=pelvic-floor-physiotherapy&practitioner=kimoya-goslin',
+    bookingLabel: 'Book with Kimoya',
+  },
+  {
+    slug: 'carla-clacken',
+    name: 'Carla Clacken',
+    title: 'Registered Massage Therapist',
+    photoAlt: 'Carla Clacken, registered massage therapist at Alberta Injury Management in Edmonton',
+    initials: 'CC',
+    summary:
+      'Carla Clacken provides therapeutic massage, deep tissue massage, hot stone massage, cupping therapy, and pre/post-natal massage at Alberta Injury Management.',
+    bio: [
+      'Carla Clacken provides therapeutic massage, deep tissue massage, hot stone massage, cupping therapy, and pre/post-natal massage at Alberta Injury Management.',
+    ],
+    services: [
+      { label: 'Therapeutic massage', href: '/services/massage-therapy' },
+      { label: 'Deep tissue massage', href: '/services/massage-therapy' },
+      { label: 'Hot stone massage', href: '/services/massage-therapy' },
+      { label: 'Cupping therapy', href: '/services/massage-therapy' },
+      { label: 'Pre/post-natal massage', href: '/services/massage-therapy' },
+    ],
+    bookingHref: '/book?service=massage-therapy&practitioner=carla-clacken',
+    bookingLabel: 'Book with Carla',
   },
   {
     slug: 'annice-pappu',
@@ -91,6 +153,29 @@ const primaryBtn =
 const secondaryBtn =
   'inline-flex min-h-[44px] items-center rounded-md border border-aim-navy px-5 py-3 font-semibold text-aim-navy hover:bg-white';
 
+function StaffPhoto({
+  member: s,
+  size,
+  className,
+}: {
+  member: StaffMember;
+  size: number;
+  className: string;
+}) {
+  if (s.photo) {
+    return <Image src={s.photo} alt={s.photoAlt} width={size} height={size} className={className} />;
+  }
+  return (
+    <div
+      className={`${className} flex items-center justify-center bg-aim-steel-blue font-semibold tracking-wide text-aim-navy`}
+      style={{ width: size, height: size }}
+      aria-hidden="true"
+    >
+      {s.initials}
+    </div>
+  );
+}
+
 /** Short "Meet your clinician" card for service pages. */
 export function StaffCallout({ slug, profileHref }: { slug: string; profileHref?: string }) {
   const s = getStaff(slug);
@@ -99,7 +184,7 @@ export function StaffCallout({ slug, profileHref }: { slug: string; profileHref?
   return (
     <section aria-labelledby={`meet-${s.slug}`} className="bg-slate-50 py-14">
       <div className="mx-auto flex max-w-4xl flex-col items-start gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
-        <Image src={s.photo} alt={s.photoAlt} width={128} height={128} className="h-32 w-32 shrink-0 rounded-full object-cover shadow-md" />
+        <StaffPhoto member={s} size={128} className="h-32 w-32 shrink-0 rounded-full object-cover shadow-md" />
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-aim-teal">Meet your clinician</p>
           <h2 id={`meet-${s.slug}`} className="mt-1 text-2xl font-bold text-aim-navy">
@@ -121,7 +206,7 @@ export function StaffProfile({ member: s }: { member: StaffMember }) {
   return (
     <article id={s.slug} className="scroll-mt-24 rounded-2xl border border-aim-divider-gray/50 bg-white p-6 sm:p-8">
       <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-        <Image src={s.photo} alt={s.photoAlt} width={144} height={144} className="h-36 w-36 rounded-full object-cover shadow-md" />
+        <StaffPhoto member={s} size={144} className="h-36 w-36 rounded-full object-cover shadow-md" />
         <div>
           <h2 className="text-2xl font-bold text-aim-navy">{s.name}</h2>
           <p className="mt-1 font-semibold text-aim-teal">{s.title}</p>
@@ -135,7 +220,7 @@ export function StaffProfile({ member: s }: { member: StaffMember }) {
       </div>
       <div className="mt-6 flex flex-wrap gap-2">
         {s.services.map((svc) => (
-          <Link key={svc.href} href={svc.href} className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-aim-navy hover:bg-slate-200">
+          <Link key={`${svc.label}-${svc.href}`} href={svc.href} className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-aim-navy hover:bg-slate-200">
             {svc.label}
           </Link>
         ))}

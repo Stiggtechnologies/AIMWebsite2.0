@@ -98,9 +98,13 @@ export function BookingFlow({
   const searchParams = useSearchParams();
   const { personaType, trackFormStart, trackBookingConfirmation } = useTracking();
   const siteService = searchParams.get('service');
+  const sitePractitioner = searchParams.get('practitioner');
   const siteCondition = searchParams.get('condition');
   const siteLocation = searchParams.get('location') || DEFAULT_LOCATION.slug;
   const fromFreeSession = parseFreeSessionDate(searchParams.get('from_free_session'));
+  const hintedPractitioner = sitePractitioner
+    ? getBookingPractitioner(sitePractitioner, practitioners)
+    : undefined;
 
   const [step, setStep] = useState<Step>(1);
   const [filter, setFilter] = useState<DisciplineFilter>('all');
@@ -138,11 +142,15 @@ export function BookingFlow({
   }, []);
 
   useEffect(() => {
-    const hinted = disciplineFromServiceSlug(siteService, services);
-    if (hinted) setFilter(hinted);
+    if (hintedPractitioner) {
+      setFilter(hintedPractitioner.discipline);
+    } else {
+      const hinted = disciplineFromServiceSlug(siteService, services);
+      if (hinted) setFilter(hinted);
+    }
     const coverageHint = coverageHintFromServiceSlug(siteService);
     if (coverageHint) setCoverage(coverageHint);
-  }, [siteService, services]);
+  }, [siteService, services, hintedPractitioner]);
 
   const practitioner = practitionerId && practitionerId !== ANY_PRACTITIONER_ID
     ? getBookingPractitioner(practitionerId, practitioners)
@@ -172,10 +180,18 @@ export function BookingFlow({
 
   const visiblePractitioners = practitioners.filter((person) => {
     if (!isPractitionerBookable(person)) return false;
+    if (hintedPractitioner && person.id !== hintedPractitioner.id) return false;
     if (filter !== 'all' && person.discipline !== filter) return false;
     if (!siteService) return true;
     return servicesForPractitioner(person, services).some((item) => item.siteSlugs.includes(siteService));
   });
+  const stepOnePractitioners = hintedPractitioner
+    ? (visiblePractitioners.length
+        ? visiblePractitioners
+        : practitioners.filter((person) => person.id === hintedPractitioner.id && isPractitionerBookable(person)))
+    : (visiblePractitioners.length
+        ? visiblePractitioners
+        : practitioners.filter((p) => isPractitionerBookable(p) && (filter === 'all' || p.discipline === filter)));
 
   const restrictionSlug = siteService && SERVICE_BOOKING_RULES[siteService as ServiceSlug]
     ? (siteService as ServiceSlug)
@@ -370,8 +386,9 @@ export function BookingFlow({
               <StepOne
                 filter={filter}
                 onFilter={setFilter}
-                practitioners={visiblePractitioners.length ? visiblePractitioners : practitioners.filter((p) => isPractitionerBookable(p) && (filter === 'all' || p.discipline === filter))}
+                practitioners={stepOnePractitioners}
                 siteService={siteService}
+                hideAnyPicker={Boolean(hintedPractitioner)}
                 anyPickerOpen={anyPickerOpen}
                 onToggleAny={() => setAnyPickerOpen((open) => !open)}
                 anyServices={uniqueServicesForFilter(filter, practitioners, services)}
@@ -476,6 +493,7 @@ function StepOne({
   onFilter,
   practitioners,
   siteService,
+  hideAnyPicker,
   anyPickerOpen,
   onToggleAny,
   anyServices,
@@ -486,6 +504,7 @@ function StepOne({
   onFilter: (value: DisciplineFilter) => void;
   practitioners: BookingPractitioner[];
   siteService: string | null;
+  hideAnyPicker?: boolean;
   anyPickerOpen: boolean;
   onToggleAny: () => void;
   anyServices: BookingService[];
@@ -517,36 +536,38 @@ function StepOne({
         })}
       </div>
 
-      <section className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
-        <button
-          type="button"
-          onClick={onToggleAny}
-          className="flex w-full items-center gap-3 px-4 py-4 text-left sm:px-5"
-        >
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-aim-teal/15 text-aim-teal">
-            <Sparkles className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="font-semibold text-aim-navy">First available / Any practitioner</p>
-            <p className="text-sm text-aim-slate/75">See the soonest preferred opening for the visit you need.</p>
-          </div>
-          <ChevronRight className={cn('h-5 w-5 text-aim-slate/50 transition-transform', anyPickerOpen && 'rotate-90')} />
-        </button>
-        {anyPickerOpen && (
-          <div className="border-t border-aim-divider-gray/60 px-3 py-3 sm:px-4">
-            <div className="flex flex-col gap-2">
-              {groupServicesForDisplay(anyServices).map((group) => (
-                <ServiceGroupRow
-                  key={group.key}
-                  group={group}
-                  siteService={siteService}
-                  onSelect={(serviceId) => onSelect(ANY_PRACTITIONER_ID, serviceId)}
-                />
-              ))}
+      {!hideAnyPicker && (
+        <section className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
+          <button
+            type="button"
+            onClick={onToggleAny}
+            className="flex w-full items-center gap-3 px-4 py-4 text-left sm:px-5"
+          >
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-aim-teal/15 text-aim-teal">
+              <Sparkles className="h-6 w-6" aria-hidden="true" />
             </div>
-          </div>
-        )}
-      </section>
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-aim-navy">First available / Any practitioner</p>
+              <p className="text-sm text-aim-slate/75">See the soonest preferred opening for the visit you need.</p>
+            </div>
+            <ChevronRight className={cn('h-5 w-5 text-aim-slate/50 transition-transform', anyPickerOpen && 'rotate-90')} />
+          </button>
+          {anyPickerOpen && (
+            <div className="border-t border-aim-divider-gray/60 px-3 py-3 sm:px-4">
+              <div className="flex flex-col gap-2">
+                {groupServicesForDisplay(anyServices).map((group) => (
+                  <ServiceGroupRow
+                    key={group.key}
+                    group={group}
+                    siteService={siteService}
+                    onSelect={(serviceId) => onSelect(ANY_PRACTITIONER_ID, serviceId)}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       {practitioners.map((person) => (
         <PractitionerCard

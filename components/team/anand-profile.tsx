@@ -94,7 +94,7 @@ export function AnandCallout() {
           <p className="text-sm font-semibold uppercase tracking-wide text-aim-teal">Meet your clinician</p>
           <h2 id="meet-anand" className="mt-1 text-2xl font-bold text-aim-navy">Anand Jim John Sylem, PT</h2>
           <p className="mt-2 leading-7 text-aim-slate">
-            Persistent pain physiotherapy following the principles of Cognitive Functional Therapy (CFT): a person-centred approach that looks at your pain experience, movement, daily activities, and goals together.
+            Jim provides individualized physiotherapy for people living with persistent musculoskeletal pain. His approach follows the principles of Cognitive Functional Therapy (CFT), a person-centred approach used in the management of persistent musculoskeletal pain.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link href={ANAND_BOOKING_HREF} className={linkButton}>
