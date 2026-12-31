@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { BOOKING_HOURS_LABEL } from '@/lib/booking/schedule';
 import { MapPin, Phone, Mail, Clock, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -92,36 +93,12 @@ export default function MainHubLocationPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Clock className="h-5 w-5 text-aim-teal" />
-                  Hours of Operation
+                  Appointment Request Windows
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Monday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 5:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Tuesday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 7:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Wednesday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 5:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Thursday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 7:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Friday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 5:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Saturday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 12:30 PM</span>
-                  </div>
-                </div>
+                <p className="font-medium text-aim-deep-blue">{BOOKING_HOURS_LABEL}</p>
+                <p className="mt-2 text-sm text-aim-text-gray">Call to confirm current clinic opening hours, holiday hours and practitioner availability. These windows are preferred times for appointment requests, not a confirmed appointment.</p>
               </CardContent>
             </Card>
           </div>
@@ -157,8 +134,7 @@ export default function MainHubLocationPage() {
                 <h2 className="text-2xl font-bold mb-4">Central Intake Hub</h2>
                 <p className="text-lg mb-6 max-w-2xl mx-auto opacity-90">
                   Our Main Hub Clinic serves as the central coordination point for all AIM services.
-                  Whether you need care at this location or one of our satellite clinics, our team
-                  will ensure you receive the right treatment at the right location.
+                  Online appointment requests are for this clinic. Please contact our team to discuss current location and service availability.
                 </p>
                 <div className="flex flex-wrap gap-4 justify-center">
                   <Button asChild size="lg" variant="secondary">
