@@ -353,10 +353,10 @@ export function AIIntakeConversation() {
         if (matchedLocation) {
           setSelectedLocation(matchedLocation.slug);
           setCurrentStep('booking_confirmation');
-          addMessage('assistant', `Great! I\'ll book your appointment at ${matchedLocation.name}.\n\nConfirming your booking with:\n• Name: ${intakeData.patient_data.first_name} ${intakeData.patient_data.last_name}\n• Phone: ${intakeData.patient_data.phone}\n• Location: ${matchedLocation.name}\n• For: ${intakeData.injury_data.injury_type}\n\nProceed with booking? (Type "yes" to confirm, or "no" to cancel)`);
+          addMessage('assistant', `Great! I\'ll request an appointment at ${matchedLocation.name}.\n\nConfirming your booking with:\n• Name: ${intakeData.patient_data.first_name} ${intakeData.patient_data.last_name}\n• Phone: ${intakeData.patient_data.phone}\n• Location: ${matchedLocation.name}\n• For: ${intakeData.injury_data.injury_type}\n\nProceed with booking? (Type "yes" to confirm, or "no" to cancel)`);
         } else if (normalizedInput.includes('skip')) {
           setCurrentStep('complete');
-          addMessage('assistant', `✅ Your intake form has been submitted successfully!\n\nOur team will contact you at ${intakeData.patient_data.phone} within 24 hours to schedule your first appointment.\n\nThank you for choosing Alberta Injury Management!`);
+          addMessage('assistant', `✅ Your intake form has been submitted successfully!\n\nOur team will contact you at ${intakeData.patient_data.phone} to discuss scheduling.\n\nThank you for choosing Alberta Injury Management!`);
         } else {
           addMessage('assistant', `Please select a valid location:\n${LOCATIONS.map(loc => `• ${loc.name}`).join('\n')}\n\nOr type "skip" to skip booking and have our team call you.`);
         }
@@ -396,17 +396,13 @@ export function AIIntakeConversation() {
 
             const bookingData = await bookingResponse.json();
             setBookingRef(bookingData.booking_ref);
-            trackBookingConfirmation(
-              bookingData.booking_ref || 'unknown',
-              intakeData.injury_data.injury_type || 'intake',
-              selectedLocation || 'unknown'
-            );
+            trackBookingConfirmation();
             setCurrentStep('complete');
-            addMessage('assistant', `🎉 Your appointment has been booked!\n\nBooking Reference: ${bookingData.booking_ref}\nLocation: ${LOCATIONS.find(l => l.slug === selectedLocation)?.name}\n\nYou'll receive a confirmation call or text within 24 hours.\n\nThank you for choosing Alberta Injury Management!`);
+            addMessage('assistant', `Your appointment request has been received.\n\nBooking Reference: ${bookingData.booking_ref}\nLocation: ${LOCATIONS.find(l => l.slug === selectedLocation)?.name}\n\nThe clinic will contact you to confirm availability; this is not a booked appointment.\n\nThank you for choosing Alberta Injury Management!`);
           } catch (err) {
             console.error('Booking error:', err);
             setError('Booking failed. Our team will contact you to schedule.');
-            addMessage('assistant', 'I encountered an issue booking your appointment. No worries - our team will contact you within 24 hours to schedule your first visit.');
+            addMessage('assistant', 'I could not confirm receipt of the appointment request. Please call 780-250-8188 so the clinic can verify and help you schedule.');
             setCurrentStep('complete');
           } finally {
             setIsLoading(false);
