@@ -204,11 +204,11 @@ export default async function Home() {
               <div className="flex flex-col">
                 <dt className="flex items-center gap-x-3 text-base font-semibold leading-7 text-aim-navy">
                   <CheckCircle className="h-5 w-5 flex-none text-aim-teal" aria-hidden="true" />
-                  Fast Access to Care
+                  Appointment Requests
                 </dt>
                 <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-aim-slate">
                   <p className="flex-auto">
-                    Appointments are often available within a day or two, so care can start early.
+                    Contact our clinic to discuss your appointment needs and confirm current availability.
                   </p>
                 </dd>
               </div>
@@ -237,11 +237,11 @@ export default async function Home() {
               <div className="flex flex-col">
                 <dt className="flex items-center gap-x-3 text-base font-semibold leading-7 text-aim-navy">
                   <CheckCircle className="h-5 w-5 flex-none text-aim-teal" aria-hidden="true" />
-                  Convenient Locations
+                  Edmonton Clinic
                 </dt>
                 <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-aim-slate">
                   <p className="flex-auto">
-                    Multiple clinic locations across Alberta with flexible scheduling to fit your life.
+                    Visit our Centre 87 clinic in Edmonton. Please contact the clinic to confirm appointment options.
                   </p>
                 </dd>
               </div>
