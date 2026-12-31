@@ -55,8 +55,8 @@ export const STAFF: StaffMember[] = [
     services: [
       { label: 'Physiotherapy', href: '/services/physiotherapy' },
       { label: 'Sports injury rehabilitation', href: '/services/sports-injury-rehabilitation' },
-      { label: 'WCB rehabilitation', href: '/services/wcb-rehabilitation' },
-      { label: 'MVA rehabilitation', href: '/services/mva-rehabilitation' },
+      { label: 'Workers\' Compensation Board (WCB) rehabilitation', href: '/services/wcb-rehabilitation' },
+      { label: 'Motor vehicle accident (MVA) rehabilitation', href: '/services/mva-rehabilitation' },
     ],
     bookingHref: '/book?service=physiotherapy&practitioner=gunjan-soni',
     bookingLabel: 'Book with Gunjan',
@@ -70,15 +70,15 @@ export const STAFF: StaffMember[] = [
     summary:
       'Samoya Copeland provides physiotherapy, pelvic health physiotherapy, concussion rehabilitation, vestibular rehabilitation, shockwave therapy, and WCB and MVA rehabilitation at Alberta Injury Management.',
     bio: [
-      'Samoya Copeland provides physiotherapy, pelvic health physiotherapy, concussion rehabilitation, vestibular rehabilitation, shockwave therapy, and WCB and MVA rehabilitation at Alberta Injury Management.',
+      'Samoya Copeland provides physiotherapy, pelvic health physiotherapy, concussion rehabilitation, vestibular rehabilitation, shockwave therapy, and Workers\' Compensation Board (WCB) and motor vehicle accident (MVA) rehabilitation at Alberta Injury Management.',
     ],
     services: [
       { label: 'Physiotherapy', href: '/services/physiotherapy' },
       { label: 'Pelvic health physiotherapy', href: '/services/pelvic-floor-physiotherapy' },
       { label: 'Concussion rehabilitation', href: '/services/concussion-rehabilitation' },
       { label: 'Vestibular rehabilitation', href: '/services/vestibular-rehabilitation' },
-      { label: 'WCB rehabilitation', href: '/services/wcb-rehabilitation' },
-      { label: 'MVA rehabilitation', href: '/services/mva-rehabilitation' },
+      { label: 'Workers\' Compensation Board (WCB) rehabilitation', href: '/services/wcb-rehabilitation' },
+      { label: 'Motor vehicle accident (MVA) rehabilitation', href: '/services/mva-rehabilitation' },
     ],
     bookingHref: '/book?service=physiotherapy&practitioner=samoya-copeland',
     bookingLabel: 'Book with Samoya',
