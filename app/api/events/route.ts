@@ -30,6 +30,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Defence in depth for stale browser bundles: do not persist or forward
+    // patient-linked booking outcomes or raw AI-message analytics via this
+    // generic endpoint. The booking API's own CRM record remains authoritative.
+    if (['booking_confirm', 'booking_confirmed', 'ai_message'].includes(event_type)) {
+      return NextResponse.json(
+        { error: 'Patient-linked event analytics are on privacy hold' },
+        { status: 503, headers: getRateLimitHeaders(rateLimit) }
+      );
+    }
+
     // public.events allows insert and select for service_role only. Migration
     // 20260127091906 dropped the anon insert policy, so the anon client cannot
     // write this table. Same server client as /api/booking/confirm and
