@@ -68,7 +68,7 @@ export const BOOKING_SERVICES: BookingService[] = [
   { id: 'concussion-care', name: 'Concussion Care', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['concussion-rehabilitation'] },
   { id: 'sports-wcb-mva-rehab', name: 'Sports / Workers\' Compensation Board (WCB) / Motor Vehicle Accident (MVA) Rehab', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['sports-injury-rehabilitation', 'wcb-rehabilitation', 'mva-rehabilitation', 'performance-rehabilitation', 'work-conditioning'] },
   { id: 'wcb-mva-rehab', name: 'Workers\' Compensation Board (WCB) & Motor Vehicle Accident (MVA) Rehab', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['wcb-rehabilitation', 'mva-rehabilitation', 'work-conditioning'] },
-  { id: 'persistent-pain-cft', name: 'Persistent Pain Physiotherapy — Cognitive Functional Therapy (CFT)', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['chronic-pain-rehabilitation'] },
+  { id: 'persistent-pain-cft', name: 'Persistent Pain Physiotherapy — Cognitive Functional Therapy (CFT)', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['chronic-pain-rehabilitation', 'persistent-pain-physiotherapy'] },
   { id: 'chronic-pain-rehab', name: 'Chronic Pain Rehabilitation', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['chronic-pain-rehabilitation'] },
   { id: 'vestibular-dizziness', name: 'Dizziness & Vestibular Rehab', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['vestibular-rehabilitation'] },
   { id: 'vestibular-rehab', name: 'Vestibular Rehabilitation', durationMin: 60, discipline: 'physiotherapy', siteSlugs: ['vestibular-rehabilitation'] },

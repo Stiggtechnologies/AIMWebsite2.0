@@ -81,6 +81,7 @@ describe('booking catalog', () => {
   test('existing ?service= slugs still resolve to a discipline', () => {
     assert.equal(disciplineFromServiceSlug('physiotherapy'), 'physiotherapy');
     assert.equal(disciplineFromServiceSlug('chronic-pain-rehabilitation'), 'physiotherapy');
+    assert.equal(disciplineFromServiceSlug('persistent-pain-physiotherapy'), 'physiotherapy');
     assert.equal(disciplineFromServiceSlug('massage-therapy'), 'massage');
     assert.equal(disciplineFromServiceSlug('manual-osteopathy'), 'osteopathy');
     assert.equal(disciplineFromServiceSlug('pelvic-floor-physiotherapy'), 'physiotherapy');
