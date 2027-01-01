@@ -8,7 +8,7 @@ import { generateServiceSchema, generateTherapeuticProcedureSchema, generateFAQP
 import { ServiceCTA } from '@/components/cta/service-cta';
 import { ReviewBlock } from '@/components/reviews/review-block';
 import { ReviewSchema } from '@/components/reviews/review-schema';
-import { supabase } from '@/lib/supabase';
+import { loadSiteReviews } from '@/lib/reviews';
 
 export const metadata = {
   title: 'Performance Rehabilitation & Sports Injury Care | AIM Performance West',
@@ -16,15 +16,7 @@ export const metadata = {
 };
 
 async function getServiceReviews(serviceTag: string) {
-  const { data: reviews } = await supabase
-    .from('reviews')
-    .select('*')
-    .contains('service_tags', [serviceTag])
-    .eq('rating', 5)
-    .order('published_at', { ascending: false })
-    .limit(4);
-
-  return reviews || [];
+  return loadSiteReviews({ serviceTag, rating: 5, limit: 4 });
 }
 
 export default async function PerformanceRehabilitationPage() {
@@ -301,6 +293,7 @@ export default async function PerformanceRehabilitationPage() {
         </div>
       </div>
 
+      {reviews.length > 0 && (
       <div className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center mb-12">
@@ -317,6 +310,7 @@ export default async function PerformanceRehabilitationPage() {
           />
         </div>
       </div>
+      )}
 
       <div className="bg-aim-steel-blue py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">

@@ -1,7 +1,7 @@
 import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 import { Card, CardContent } from '@/components/ui/card';
 import { AlertTriangle, Star } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { loadSiteReviews } from '@/lib/reviews';
 import { AnandProfile } from '@/components/team/anand-profile';
 
 export const metadata = {
@@ -10,13 +10,8 @@ export const metadata = {
 };
 
 async function getTransparencyReview() {
-  const { data: reviews } = await supabase
-    .from('reviews')
-    .select('*')
-    .eq('show_in_transparency', true)
-    .limit(1);
-
-  return reviews?.[0] || null;
+  const reviews = await loadSiteReviews({ transparency: true, limit: 1 });
+  return reviews[0] || null;
 }
 
 export default async function AboutPage() {
