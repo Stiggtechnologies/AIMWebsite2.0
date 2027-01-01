@@ -6,7 +6,7 @@ import { MAIN_HUB_HOURS_SUMMARY } from '@/lib/clinic-hours';
 
 export function Footer() {
   return (
-    <footer className="bg-aim-navy text-white" aria-labelledby="footer-heading">
+    <footer className="bg-aim-navy pb-20 text-white" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
@@ -198,7 +198,7 @@ export function Footer() {
             <p className="text-xs leading-5 text-gray-400">
               &copy; {new Date().getFullYear()} Alberta Injury Management. All rights reserved.
             </p>
-            <div className="flex flex-col items-start gap-1 text-xs text-gray-400 md:items-end">
+            <div className="flex flex-col items-start gap-1 text-xs text-gray-400 md:items-end md:pr-16">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
                 <span>
