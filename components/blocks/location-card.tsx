@@ -28,7 +28,18 @@ export function LocationCard({ location }: { location: Location }) {
         {isOpen && location.hours.Monday && (
           <div className="flex items-start gap-2.5">
             <Clock className="mt-0.5 h-4 w-4 flex-shrink-0 text-aim-teal" />
-            <span>Mon–Fri {location.hours.Monday}</span>
+            <span>
+              {location.hours.Saturday &&
+              location.hours.Saturday !== 'Closed' &&
+              location.hours.Saturday === location.hours.Monday
+                ? `Mon–Sat ${location.hours.Monday}`
+                : `Mon–Fri ${location.hours.Monday}`}
+              {location.hours.Saturday &&
+              location.hours.Saturday !== 'Closed' &&
+              location.hours.Saturday !== location.hours.Monday
+                ? ` · Sat ${location.hours.Saturday}`
+                : ''}
+            </span>
           </div>
         )}
         {isOpen && location.parking && (

@@ -217,6 +217,7 @@ If user asks about coverage:
 → "Manual osteopathy is not covered by WCB or motor vehicle insurance. Coverage depends on individual extended health benefit plans. Our intake team can help you understand your coverage options."
 
 LOCATIONS:
+- Edmonton Main Hub: Unit 100, 4936 87 Street NW, Edmonton, AB. Open Monday to Saturday, 8:00 AM to 8:00 PM. Closed Sunday.
 - Edmonton West (AIM Performance West): 11420 170 St NW, Edmonton, AB
 
 INSURANCE ACCEPTED:

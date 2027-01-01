@@ -74,12 +74,12 @@ export const locations: Location[] = [
     postalCode: 'T6E 5W3',
     phone: '780-250-8188',
     hours: {
-      Monday: '7:00 AM – 7:00 PM',
-      Tuesday: '7:00 AM – 7:00 PM',
-      Wednesday: '7:00 AM – 7:00 PM',
-      Thursday: '7:00 AM – 7:00 PM',
-      Friday: '7:00 AM – 5:00 PM',
-      Saturday: '9:00 AM – 2:00 PM',
+      Monday: '8:00 AM – 8:00 PM',
+      Tuesday: '8:00 AM – 8:00 PM',
+      Wednesday: '8:00 AM – 8:00 PM',
+      Thursday: '8:00 AM – 8:00 PM',
+      Friday: '8:00 AM – 8:00 PM',
+      Saturday: '8:00 AM – 8:00 PM',
       Sunday: 'Closed',
     },
     services: [

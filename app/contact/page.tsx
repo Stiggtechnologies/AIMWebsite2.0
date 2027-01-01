@@ -6,6 +6,7 @@ import { ContactLeadForm } from '@/components/contact/contact-lead-form';
 import { GettingHere } from '@/components/blocks/getting-here';
 import { JsonLd, medicalClinicSchema } from '@/lib/seo';
 import { MAIN_HUB_GETTING_HERE } from '@/lib/content/getting-here';
+import { MAIN_HUB_HOURS_SUMMARY, MAIN_HUB_OPENING_HOURS_SPECIFICATION } from '@/lib/clinic-hours';
 import Link from 'next/link';
 
 export const metadata = buildMetadata({
@@ -34,6 +35,7 @@ export default function ContactPage({
           latitude: MAIN_HUB_GETTING_HERE.latitude,
           longitude: MAIN_HUB_GETTING_HERE.longitude,
           amenityFeature: [{ name: 'Free parking', value: true }],
+          openingHoursSpecification: MAIN_HUB_OPENING_HOURS_SPECIFICATION,
         })}
       />
       <HeroBlock
@@ -50,7 +52,7 @@ export default function ContactPage({
             <strong>Email:</strong> info@albertainjurymanagement.ca
           </p>
           <p>
-            <strong>Hours:</strong> Monday, Wednesday, Friday 9:00 AM - 5:00 PM | Tuesday, Thursday 9:00 AM - 7:00 PM | Saturday 9:00 AM - 12:30 PM
+            <strong>Hours:</strong> {MAIN_HUB_HOURS_SUMMARY}
           </p>
           <p>
             <strong>Address:</strong> {MAIN_HUB_GETTING_HERE.streetAddress}, {MAIN_HUB_GETTING_HERE.city}, {MAIN_HUB_GETTING_HERE.region} {MAIN_HUB_GETTING_HERE.postalCode}

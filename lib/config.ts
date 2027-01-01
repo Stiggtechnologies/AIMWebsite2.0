@@ -26,12 +26,13 @@ export const LOCATIONS = [
     latitude: 53.5212,
     longitude: -113.4696,
     hours: {
-      monday: "9:00 AM – 5:00 PM",
-      tuesday: "9:00 AM – 7:00 PM",
-      wednesday: "9:00 AM – 5:00 PM",
-      thursday: "9:00 AM – 7:00 PM",
-      friday: "9:00 AM – 5:00 PM",
-      saturday: "9:00 AM – 12:30 PM"
+      monday: "8:00 AM – 8:00 PM",
+      tuesday: "8:00 AM – 8:00 PM",
+      wednesday: "8:00 AM – 8:00 PM",
+      thursday: "8:00 AM – 8:00 PM",
+      friday: "8:00 AM – 8:00 PM",
+      saturday: "8:00 AM – 8:00 PM",
+      sunday: "Closed"
     },
     services: [
       "Physiotherapy",

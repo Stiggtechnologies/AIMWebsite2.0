@@ -3,6 +3,7 @@ import { HeroBlock } from '@/components/blocks/hero-block';
 import { Section, FeatureList, Prose } from '@/components/blocks/section';
 import { CtaStrip } from '@/components/blocks/cta-strip';
 import Link from 'next/link';
+import { MAIN_HUB_HOURS_SUMMARY } from '@/lib/clinic-hours';
 
 export const metadata = buildMetadata({
   title: 'New Patient Information & Checklist',
@@ -149,7 +150,7 @@ export default function NewPatientInfoPage() {
             <strong>Email:</strong> info@albertainjurymanagement.ca
           </p>
           <p>
-            <strong>Hours:</strong> Monday, Wednesday, Friday 9:00 AM - 5:00 PM | Tuesday, Thursday 9:00 AM - 7:00 PM | Saturday 9:00 AM - 12:30 PM
+            <strong>Hours:</strong> {MAIN_HUB_HOURS_SUMMARY}
           </p>
         </Prose>
       </Section>
