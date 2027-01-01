@@ -105,7 +105,7 @@ const intentPatterns: IntentPattern[] = [
     patterns: [/\b(hours|open|when|available|time)\b/i],
     intent: 'hours',
     responses: {
-      default: "We offer flexible scheduling to fit your needs. Hours vary by location. Please call us at (780) 250-8188 or use our online booking system to find a time that works for you.",
+      default: "The Edmonton clinic is open Monday to Saturday, 8:00 AM to 8:00 PM, and closed Sunday. Please call us at (780) 250-8188 or use our online booking system to find a time that works for you.",
     },
     actions: [
       { text: 'Book Online', href: '/book' },

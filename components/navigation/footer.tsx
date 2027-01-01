@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Phone, Mail, MapPin, Star } from 'lucide-react';
 import { MAIN_HUB_GETTING_HERE } from '@/lib/content/getting-here';
+import { MAIN_HUB_HOURS_SUMMARY } from '@/lib/clinic-hours';
 
 export function Footer() {
   return (
@@ -207,6 +208,7 @@ export function Footer() {
               <Link href="/contact#getting-here" className="hover:text-aim-teal transition-colors">
                 {MAIN_HUB_GETTING_HERE.footerLine}
               </Link>
+              <p>{MAIN_HUB_HOURS_SUMMARY}</p>
             </div>
           </div>
           <p className="mt-4 text-xs leading-5 text-gray-500">

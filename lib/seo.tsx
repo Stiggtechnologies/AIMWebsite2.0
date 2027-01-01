@@ -106,6 +106,12 @@ export function medicalClinicSchema(loc: {
   latitude?: number;
   longitude?: number;
   amenityFeature?: Array<{ name: string; value: boolean }>;
+  openingHoursSpecification?: ReadonlyArray<{
+    '@type': string;
+    dayOfWeek: readonly string[] | string;
+    opens: string;
+    closes: string;
+  }>;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -124,6 +130,9 @@ export function medicalClinicSchema(loc: {
     },
     ...(loc.latitude && loc.longitude
       ? { geo: { '@type': 'GeoCoordinates', latitude: loc.latitude, longitude: loc.longitude } }
+      : {}),
+    ...(loc.openingHoursSpecification
+      ? { openingHoursSpecification: loc.openingHoursSpecification }
       : {}),
     ...(loc.amenityFeature
       ? {

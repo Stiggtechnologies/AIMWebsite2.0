@@ -1,14 +1,22 @@
+import {
+  MAIN_HUB_BOOKING_HOURS_LABEL,
+  MAIN_HUB_CLOSE_MIN,
+  MAIN_HUB_OPEN_MIN,
+} from '../clinic-hours.ts';
+
 export const CLINIC_TIMEZONE = 'America/Edmonton';
 
-/** Minutes from midnight. December hours confirmed for the booking page. */
+const OPEN_DAY = { startMin: MAIN_HUB_OPEN_MIN, endMin: MAIN_HUB_CLOSE_MIN };
+
+/** Minutes from midnight. Monday to Saturday 8:00 AM–8:00 PM; closed Sunday. */
 const HOURS_BY_WEEKDAY: Record<number, { startMin: number; endMin: number } | null> = {
   0: null,
-  1: { startMin: 8 * 60 + 30, endMin: 16 * 60 + 30 }, // Mon 8:30–4:30
-  2: { startMin: 11 * 60, endMin: 19 * 60 }, // Tue 11–7
-  3: { startMin: 9 * 60, endMin: 17 * 60 }, // Wed 9–5
-  4: { startMin: 11 * 60, endMin: 19 * 60 }, // Thu 11–7
-  5: { startMin: 9 * 60, endMin: 17 * 60 }, // Fri 9–5
-  6: { startMin: 9 * 60, endMin: 12 * 60 }, // Sat 9–12
+  1: OPEN_DAY,
+  2: OPEN_DAY,
+  3: OPEN_DAY,
+  4: OPEN_DAY,
+  5: OPEN_DAY,
+  6: OPEN_DAY,
 };
 
 /** Inclusive holiday closures. Patients cannot request these dates. */
@@ -17,7 +25,7 @@ const HOLIDAY_CLOSURES: { start: string; end: string }[] = [
   { start: '2026-12-31', end: '2027-01-03' },
 ];
 
-export const BOOKING_HOURS_LABEL = 'Mon 8:30–4:30 · Tue & Thu 11–7 · Wed & Fri 9–5 · Sat 9–12';
+export const BOOKING_HOURS_LABEL = MAIN_HUB_BOOKING_HOURS_LABEL;
 
 export function isHolidayClosed(isoDate: string): boolean {
   return HOLIDAY_CLOSURES.some((range) => isoDate >= range.start && isoDate <= range.end);

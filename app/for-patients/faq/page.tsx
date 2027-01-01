@@ -3,6 +3,7 @@ import { HeroBlock } from '@/components/blocks/hero-block';
 import { Section } from '@/components/blocks/section';
 import { CtaStrip } from '@/components/blocks/cta-strip';
 import { FaqSection } from '@/components/blocks/faq-section';
+import { MAIN_HUB_HOURS_SUMMARY } from '@/lib/clinic-hours';
 
 export const metadata = buildMetadata({
   title: 'Patient FAQ',
@@ -14,6 +15,10 @@ const patientFaqs = [
   {
     q: 'How do I book an appointment?',
     a: 'You can book online at our website, call us at (780) 250-8188, or complete your intake form and we\'ll contact you to schedule. Most appointments are available within 24-48 hours.',
+  },
+  {
+    q: 'What are your clinic hours?',
+    a: MAIN_HUB_HOURS_SUMMARY,
   },
   {
     q: 'Do I need a referral from my doctor?',

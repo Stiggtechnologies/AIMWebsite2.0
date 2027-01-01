@@ -5,6 +5,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { GettingHere } from '@/components/blocks/getting-here';
 import { MAIN_HUB_GETTING_HERE } from '@/lib/content/getting-here';
+import {
+  MAIN_HUB_DAY_HOURS,
+  MAIN_HUB_OPENING_HOURS_SPECIFICATION,
+} from '@/lib/clinic-hours';
 
 export const metadata: Metadata = {
   title: 'Main Hub Clinic - Edmonton | Alberta Injury Management',
@@ -40,7 +44,8 @@ export default function MainHubLocationPage() {
     "telephone": "780-250-8188",
     "email": "info@albertainjurymanagement.ca",
     "areaServed": "Alberta",
-    "medicalSpecialty": "Physiotherapy"
+    "medicalSpecialty": "Physiotherapy",
+    "openingHoursSpecification": MAIN_HUB_OPENING_HOURS_SPECIFICATION
   };
 
   return (
@@ -112,30 +117,12 @@ export default function MainHubLocationPage() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Monday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 5:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Tuesday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 7:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Wednesday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 5:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Thursday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 7:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Friday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 5:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-aim-text-gray">Saturday</span>
-                    <span className="font-medium text-aim-deep-blue">9:00 AM – 12:30 PM</span>
-                  </div>
+                  {Object.entries(MAIN_HUB_DAY_HOURS).map(([day, hours]) => (
+                    <div key={day} className="flex justify-between">
+                      <span className="text-aim-text-gray">{day}</span>
+                      <span className="font-medium text-aim-deep-blue">{hours}</span>
+                    </div>
+                  ))}
                 </div>
               </CardContent>
             </Card>
