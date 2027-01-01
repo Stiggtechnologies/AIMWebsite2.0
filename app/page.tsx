@@ -6,17 +6,10 @@ import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 import { PageTracker } from '@/components/providers/page-tracker';
 import { ReviewBlock } from '@/components/reviews/review-block';
 import { ReviewSchema } from '@/components/reviews/review-schema';
-import { supabase } from '@/lib/supabase';
+import { loadSiteReviews } from '@/lib/reviews';
 
 async function getFeaturedReviews() {
-  const { data: reviews } = await supabase
-    .from('reviews')
-    .select('*')
-    .eq('is_featured', true)
-    .order('published_at', { ascending: false })
-    .limit(2);
-
-  return reviews || [];
+  return loadSiteReviews({ featured: true, limit: 2 });
 }
 
 export default async function Home() {
@@ -60,6 +53,7 @@ export default async function Home() {
         </div>
       </section>
 
+      {featuredReviews.length > 0 && (
       <section className="py-8 bg-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <ReviewBlock
@@ -70,6 +64,7 @@ export default async function Home() {
           />
         </div>
       </section>
+      )}
 
       <section className="py-16 sm:py-24 bg-white">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">

@@ -10,7 +10,7 @@ import { generateServiceSchema, generateTherapeuticProcedureSchema, generateFAQP
 import { ServiceCTA } from '@/components/cta/service-cta';
 import { ReviewBlock } from '@/components/reviews/review-block';
 import { ReviewSchema } from '@/components/reviews/review-schema';
-import { supabase } from '@/lib/supabase';
+import { loadSiteReviews } from '@/lib/reviews';
 import { CENTRAL_PHONE_DISPLAY, CENTRAL_PHONE_TEL } from '@/lib/config';
 
 export const metadata = {
@@ -19,15 +19,7 @@ export const metadata = {
 };
 
 async function getServiceReviews(serviceTag: string) {
-  const { data: reviews } = await supabase
-    .from('reviews')
-    .select('*')
-    .contains('service_tags', [serviceTag])
-    .eq('rating', 5)
-    .order('published_at', { ascending: false })
-    .limit(4);
-
-  return reviews || [];
+  return loadSiteReviews({ serviceTag, rating: 5, limit: 4 });
 }
 
 export default async function ManualOsteopathyPage() {

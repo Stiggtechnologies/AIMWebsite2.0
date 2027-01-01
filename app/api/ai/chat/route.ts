@@ -247,17 +247,12 @@ async function getReviewContext(
       return undefined;
     }
 
-    let query = supabase
-      .from('reviews')
-      .select('reviewer_name, excerpt, rating')
-      .eq('rating', 5)
-      .limit(2);
-
-    if (personaType && personaType !== 'undetermined') {
-      query = query.contains('persona_tags', [personaType]);
-    }
-
-    const { data: reviews } = await query;
+    const { loadSiteReviews } = await import('@/lib/reviews');
+    const reviews = await loadSiteReviews({
+      personaTag: personaType && personaType !== 'undetermined' ? personaType : null,
+      rating: 5,
+      limit: 2,
+    });
 
     if (!reviews || reviews.length === 0) {
       return undefined;

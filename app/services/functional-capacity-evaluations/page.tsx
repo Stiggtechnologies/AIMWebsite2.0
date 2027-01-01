@@ -9,7 +9,7 @@ import { generateServiceSchema, generateTherapeuticProcedureSchema, generateFAQP
 import { ServiceCTA } from '@/components/cta/service-cta';
 import { ReviewBlock } from '@/components/reviews/review-block';
 import { ReviewSchema } from '@/components/reviews/review-schema';
-import { supabase } from '@/lib/supabase';
+import { loadSiteReviews } from '@/lib/reviews';
 
 export const metadata = {
   title: 'Functional Capacity Evaluations (FCE) | Alberta Injury Management',
@@ -17,15 +17,7 @@ export const metadata = {
 };
 
 async function getWorkRelatedReviews() {
-  const { data: reviews } = await supabase
-    .from('reviews')
-    .select('*')
-    .contains('persona_tags', ['injured_worker'])
-    .eq('rating', 5)
-    .order('published_at', { ascending: false })
-    .limit(3);
-
-  return reviews || [];
+  return loadSiteReviews({ personaTag: 'injured_worker', rating: 5, limit: 3 });
 }
 
 export default async function FCEPage() {
@@ -224,6 +216,7 @@ export default async function FCEPage() {
         </div>
       </div>
 
+      {reviews.length > 0 && (
       <div className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center mb-12">
@@ -240,6 +233,7 @@ export default async function FCEPage() {
           />
         </div>
       </div>
+      )}
 
       <div className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
