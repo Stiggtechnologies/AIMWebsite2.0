@@ -11,22 +11,23 @@ import {
 } from '@/lib/clinic-hours';
 
 export const metadata: Metadata = {
-  title: 'Main Hub Clinic - Edmonton | Alberta Injury Management',
-  description: 'Visit our Main Hub Clinic in Edmonton. Central intake and administrative headquarters providing comprehensive injury management and rehabilitation services.',
+  title: 'Centre 87 Physiotherapy Clinic in Edmonton | Alberta Injury Management',
+  description: 'Find Alberta Injury Management’s Centre 87 clinic at Unit 100, 4936 87 Street NW in Edmonton. Contact the clinic for appointment information.',
+  alternates: { canonical: 'https://aimphysiotherapy.ca/locations/edmonton-main-hub' },
 };
 
 export default function MainHubLocationPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
-    "name": "Alberta Injury Management – Main Hub Clinic",
+    "@id": "https://aimphysiotherapy.ca/locations/edmonton-main-hub#clinic",
+    "name": "Alberta Injury Management – Centre 87",
     "url": "https://aimphysiotherapy.ca/locations/edmonton-main-hub",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Unit 100, 4936 87 Street NW",
       "addressLocality": "Edmonton",
       "addressRegion": "AB",
-      "postalCode": "T6E 5W3",
       "addressCountry": "CA"
     },
     "geo": {
@@ -41,7 +42,7 @@ export default function MainHubLocationPage() {
         "value": true
       }
     ],
-    "telephone": "780-250-8188",
+    "telephone": "+1-780-250-8188",
     "email": "info@albertainjurymanagement.ca",
     "areaServed": "Alberta",
     "medicalSpecialty": "Physiotherapy",
@@ -59,7 +60,7 @@ export default function MainHubLocationPage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold tracking-tight text-aim-deep-blue sm:text-5xl mb-4">
-              Main Hub Clinic
+              Centre 87 Physiotherapy Clinic in Edmonton
             </h1>
             <p className="text-xl text-aim-text-gray max-w-2xl mx-auto">
               Central intake and administrative headquarters for Alberta Injury Management

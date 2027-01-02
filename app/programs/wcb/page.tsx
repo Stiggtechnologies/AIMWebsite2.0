@@ -6,8 +6,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 
 export const metadata = {
-  title: 'WCB Rehabilitation Program | Alberta Injury Management',
-  description: 'WCB rehabilitation and return-to-work programs in Alberta. Direct billing, goal-focused treatment, and employer coordination for workplace injuries.',
+  title: 'WCB Rehabilitation Program in Edmonton | Alberta Injury Management',
+  description: 'Explore workplace injury rehabilitation and return-to-work support at Alberta Injury Management in Edmonton. Contact the clinic for current eligibility and appointment information.',
+  alternates: { canonical: 'https://aimphysiotherapy.ca/programs/wcb' },
+  openGraph: { url: 'https://aimphysiotherapy.ca/programs/wcb', title: 'WCB Rehabilitation Program in Edmonton | Alberta Injury Management', description: 'Explore workplace injury rehabilitation and return-to-work support at Alberta Injury Management in Edmonton. Contact the clinic for current eligibility and appointment information.' },
 };
 
 export default function WCBProgramPage() {

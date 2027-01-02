@@ -5,11 +5,13 @@ import { CtaStrip } from './cta-strip';
 import { FaqSection } from './faq-section';
 import { Section, FeatureList } from './section';
 import type { Service } from '@/lib/content/services';
+import { conditions } from '@/lib/content/conditions';
 import { locations } from '@/lib/content/locations';
 import { JsonLd, faqSchema } from '@/lib/seo';
 
-export function ServicePage({ service, afterHero }: { service: Service; afterHero?: ReactNode }) {
+export function ServicePage({ service, afterHero, headline }: { service: Service; afterHero?: ReactNode; headline?: string }) {
   const locationsOffering = locations.filter((l) => l.services.includes(service.slug));
+  const relatedConditions = conditions.filter((condition) => condition.relatedServices.includes(service.slug));
   const usesQuickIntake = ['chiropractic-care', 'manual-osteopathy', 'orthotics'].includes(service.slug);
   const bookingHref = usesQuickIntake
     ? `/intake/form?service=${service.slug}`
@@ -20,7 +22,7 @@ export function ServicePage({ service, afterHero }: { service: Service; afterHer
       <JsonLd data={faqSchema(service.faqs)} />
       <HeroBlock
         eyebrow="Service"
-        headline={service.name}
+        headline={headline ?? service.name}
         subheadline={service.positioning}
         primaryCta={{ label: bookingLabel, href: bookingHref }}
         secondaryCta={{ label: 'Find a Location', href: '/locations' }}
@@ -71,6 +73,20 @@ export function ServicePage({ service, afterHero }: { service: Service; afterHer
               </Link>
             ))}
           </div>
+        </Section>
+      )}
+
+      {relatedConditions.length > 0 && (
+        <Section heading="Related conditions and patient information">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {relatedConditions.map((condition) => (
+              <li key={condition.slug}>
+                <Link href={`/conditions/${condition.slug}`} className="font-semibold text-aim-navy underline underline-offset-4">
+                  {condition.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
 

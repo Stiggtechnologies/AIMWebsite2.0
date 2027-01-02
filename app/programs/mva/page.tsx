@@ -5,8 +5,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { LazyChatWidget } from '@/components/ai/lazy-chat-widget';
 
 export const metadata = {
-  title: 'MVA Recovery Program | Alberta Injury Management',
-  description: 'Motor vehicle accident rehabilitation in Alberta. Direct insurance billing for whiplash, soft tissue injuries, and post-concussion care.',
+  title: 'Motor Vehicle Accident Recovery in Edmonton | Alberta Injury Management',
+  description: 'Learn about motor vehicle accident rehabilitation at Alberta Injury Management in Edmonton. Contact the clinic to confirm assessment, insurance and appointment options.',
+  alternates: { canonical: 'https://aimphysiotherapy.ca/programs/mva' },
+  openGraph: { url: 'https://aimphysiotherapy.ca/programs/mva', title: 'Motor Vehicle Accident Recovery in Edmonton | Alberta Injury Management', description: 'Learn about motor vehicle accident rehabilitation at Alberta Injury Management in Edmonton. Contact the clinic to confirm assessment, insurance and appointment options.' },
 };
 
 export default function MVAProgramPage() {

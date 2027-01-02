@@ -6,8 +6,8 @@ import { notFound } from 'next/navigation';
 const SLUG = 'mva-rehabilitation';
 
 export const metadata = buildMetadata({
-  title: 'Motor Vehicle Accident Rehabilitation',
-  description: 'MVA Section B rehabilitation for whiplash, concussion, and post-collision recovery. Direct billing and claim coordination included.',
+  title: 'Motor Vehicle Accident Rehabilitation in Edmonton',
+  description: 'Explore motor vehicle accident rehabilitation at Alberta Injury Management in Edmonton. Contact the clinic to discuss assessment and current insurance requirements.',
   path: `/services/${SLUG}`,
 });
 

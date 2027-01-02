@@ -13,7 +13,9 @@ import { loadSiteReviews } from '@/lib/reviews';
 
 export const metadata = {
   title: 'Physiotherapy in Edmonton | Alberta Injury Management',
-  description: 'Physiotherapy in Edmonton. Coordinated care for injured workers, seniors, and active individuals.',
+  description: 'Physiotherapy in Edmonton. Explore appointment options at Alberta Injury Management’s Centre 87 clinic.',
+  alternates: { canonical: 'https://aimphysiotherapy.ca/services/physiotherapy' },
+  openGraph: { url: 'https://aimphysiotherapy.ca/services/physiotherapy', title: 'Physiotherapy in Edmonton | Alberta Injury Management', description: 'Physiotherapy in Edmonton. Explore appointment options at Alberta Injury Management’s Centre 87 clinic.' },
 };
 
 async function getServiceReviews(serviceTag: string) {

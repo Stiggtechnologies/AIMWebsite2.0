@@ -7,7 +7,7 @@ import { AnandCallout } from '@/components/team/anand-profile';
 const SLUG = 'chronic-pain-rehabilitation';
 
 export const metadata = buildMetadata({
-  title: 'Chronic Pain Rehabilitation',
+  title: 'Chronic Pain Rehabilitation in Edmonton',
   description: 'Pain-science informed chronic pain management using graded movement, education, and function-focused recovery strategies.',
   path: `/services/${SLUG}`,
 });

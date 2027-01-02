@@ -12,8 +12,10 @@ import { ReviewSchema } from '@/components/reviews/review-schema';
 import { loadSiteReviews } from '@/lib/reviews';
 
 export const metadata = {
-  title: 'WCB Physiotherapy & Rehabilitation | Alberta Injury Management',
-  description: 'WCB rehabilitation supporting injured workers, employers, and insurers across Alberta.',
+  title: 'WCB Physiotherapy and Rehabilitation in Edmonton | Alberta Injury Management',
+  description: 'Explore workplace injury physiotherapy and rehabilitation at Alberta Injury Management in Edmonton. Contact the clinic for appointment and claim information.',
+  alternates: { canonical: 'https://aimphysiotherapy.ca/services/wcb-rehabilitation' },
+  openGraph: { url: 'https://aimphysiotherapy.ca/services/wcb-rehabilitation', title: 'WCB Physiotherapy and Rehabilitation in Edmonton | Alberta Injury Management', description: 'Explore workplace injury physiotherapy and rehabilitation at Alberta Injury Management in Edmonton. Contact the clinic for appointment and claim information.' },
 };
 
 async function getServiceReviews(serviceTag: string) {

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!condition) return {};
 
   return buildMetadata({
-    title: condition.name,
+    title: `${condition.name} | Patient Information in Edmonton`,
     description: condition.shortDescription,
     path: `/conditions/${params.slug}`,
   });

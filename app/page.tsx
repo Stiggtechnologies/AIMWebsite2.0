@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { buildMetadata } from '@/lib/seo';
 import { Briefcase, Car, Trophy, Heart, Building2, Shield, Activity, CreditCard, ArrowRight, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PersonaCTACard } from '@/components/cta/persona-cta-card';
@@ -7,6 +8,12 @@ import { PageTracker } from '@/components/providers/page-tracker';
 import { ReviewBlock } from '@/components/reviews/review-block';
 import { ReviewSchema } from '@/components/reviews/review-schema';
 import { loadSiteReviews } from '@/lib/reviews';
+
+export const metadata = buildMetadata({
+  title: 'Physiotherapy and Injury Management in Edmonton',
+  description: 'Alberta Injury Management in Edmonton. Explore physiotherapy, injury rehabilitation and appointment request options at our Centre 87 clinic.',
+  path: '/',
+});
 
 async function getFeaturedReviews() {
   return loadSiteReviews({ featured: true, limit: 2 });
@@ -22,10 +29,10 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h1 className="text-4xl font-bold tracking-tight text-aim-navy sm:text-6xl">
-              Get Back to What Matters Most
+              Physiotherapy and Injury Management in Edmonton
             </h1>
             <p className="mt-6 text-lg leading-8 text-aim-slate">
-              Physiotherapy and injury management in Edmonton. Goal-focused care to help you return to work, sport and daily life.
+              Get back to what matters most. Goal-focused care to help you return to work, sport and daily life.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-x-6">
               <Button
@@ -192,11 +199,11 @@ export default async function Home() {
               <div className="flex flex-col">
                 <dt className="flex items-center gap-x-3 text-base font-semibold leading-7 text-aim-navy">
                   <CheckCircle className="h-5 w-5 flex-none text-aim-teal" aria-hidden="true" />
-                  Fast Access to Care
+                  Appointment Requests
                 </dt>
                 <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-aim-slate">
                   <p className="flex-auto">
-                    Appointments are often available within a day or two, so care can start early.
+                    Contact our clinic to discuss your appointment needs and confirm current availability.
                   </p>
                 </dd>
               </div>
@@ -225,11 +232,11 @@ export default async function Home() {
               <div className="flex flex-col">
                 <dt className="flex items-center gap-x-3 text-base font-semibold leading-7 text-aim-navy">
                   <CheckCircle className="h-5 w-5 flex-none text-aim-teal" aria-hidden="true" />
-                  Convenient Locations
+                  Edmonton Clinic
                 </dt>
                 <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-aim-slate">
                   <p className="flex-auto">
-                    Multiple clinic locations across Alberta with flexible scheduling to fit your life.
+                    Visit our Centre 87 clinic in Edmonton. Please contact the clinic to confirm appointment options.
                   </p>
                 </dd>
               </div>
